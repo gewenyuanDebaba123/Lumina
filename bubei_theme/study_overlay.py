@@ -97,6 +97,26 @@ def render_study_overlay_css() -> str:
   from { opacity: 0; transform: translateY(14px); }
   to   { opacity: 1; transform: translateY(0); }
 }
+@keyframes bbsGateRise {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes bbsGateSealRise {
+  from { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.92); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.bbs-gate-center.bbs-anim-screen .bbs-gold-seal-wrap {
+  animation: bbsGateSealRise 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.bbs-gate-center.bbs-anim-screen .bbs-gate-title {
+  animation: bbsGateRise 320ms cubic-bezier(0.22, 1, 0.36, 1) 45ms both;
+}
+.bbs-gate-center.bbs-anim-screen .bbs-gate-sub {
+  animation: bbsGateRise 300ms cubic-bezier(0.22, 1, 0.36, 1) 85ms both;
+}
+.bbs-gate-center.bbs-anim-screen .bbs-gate-btns {
+  animation: bbsGateRise 280ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
 
 .bbs-stage {
   position: relative;
@@ -1872,7 +1892,7 @@ def render_study_overlay_js() -> str:
   function enterPostRound() {
     clearTimeout(rightQuizTimer);
     hideSynPop();
-    stopAudio();
+    // Do NOT interrupt the last word's pronunciation when popping up the completion screen
     if (session && session.did) {
       pycmd('bubei:clear_round_state:' + session.did + ':' + session.mode);
     }
@@ -1894,6 +1914,7 @@ def render_study_overlay_js() -> str:
       session.screen = 'summary';
     }
     session._animMode = 'screen';
+    syncStudyToneFromImg();
     renderStage();
     session._animMode = 'none';
   }
