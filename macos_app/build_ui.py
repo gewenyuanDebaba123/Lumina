@@ -143,14 +143,14 @@ def patch_study_js_for_standalone(study_js: str) -> str:
     if (cap) cap.classList.add('hidden');
     const activeWp = document.querySelector('.bb-wp-layer.active');
     const bg = document.getElementById('bbs-bg-img');
-    if (activeWp && bg && activeWp.src) bg.src = activeWp.src;
+    if (activeWp && bg && activeWp.src && bg.src !== activeWp.src) bg.src = activeWp.src;
     syncStudyToneFromImg();
-    openStudyLayer();
     _stStart();
     renderStage();
     session._animMode = 'none';
+    openStudyLayer();
     if (session.prefs.auto_audio) {
-      speak(list[0].card.speak || list[0].card.word);
+      setTimeout(() => speak(list[0].card.speak || list[0].card.word), 220);
     }
   };
 

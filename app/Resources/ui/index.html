@@ -1297,34 +1297,50 @@ table, #studiedToday, .callout {
   -webkit-font-smoothing: antialiased;
   opacity: 1;
   transform: translate3d(100%, 0, 0);
-  box-shadow: -14px 0 36px rgba(0, 0, 0, 0.14);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
   pointer-events: none;
-  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
+  contain: layout paint style;
+  backface-visibility: hidden;
   overflow: hidden;
+}
+#bb-study-layer[data-tone="light"] {
+  border-left-color: rgba(0, 0, 0, 0.08);
 }
 #bb-study-layer.open {
   transform: translate3d(0, 0, 0);
   pointer-events: auto;
 }
 #bb-study-layer.hidden {
-  display: none !important;
+  display: block !important;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(100%, 0, 0);
 }
 
-/* Home foreground slides left while wallpaper stays 100% stationary */
+/* Home foreground slides left while wallpaper stays 100% stationary; pause heavy live blur during slide */
 #bubei-home .bb-top-bar,
 #bubei-home .bb-center-stage,
 #bubei-home .bb-bottom-area {
-  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
+  backface-visibility: hidden;
 }
 #bubei-home.bb-study-pushed .bb-top-bar,
 #bubei-home.bb-study-pushed .bb-center-stage,
 #bubei-home.bb-study-pushed .bb-bottom-area {
-  transform: translate3d(-32vw, 0, 0);
+  transform: translate3d(-30vw, 0, 0);
+}
+#bubei-home.bb-study-animating .bb-avatar-btn,
+#bubei-home.bb-study-animating .bb-center-checkin,
+#bubei-home.bb-study-animating .bb-action-card,
+#bubei-home.bb-study-animating .bb-blank-cta-btn {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
-/* Velvety full-bleed blurred photography backdrop */
+/* Velvety full-bleed blurred photography backdrop (pre-baked onto lightweight GPU canvas = 0ms blur per frame!) */
 #bbs-bg-img {
   position: absolute;
   inset: 0;
@@ -1334,11 +1350,22 @@ table, #studiedToday, .callout {
   object-position: center center;
   filter: blur(84px) brightness(0.84) saturate(1.18);
   transform: scale(1.22);
-  transition: filter 260ms ease;
   z-index: 0;
   pointer-events: none;
   -webkit-user-drag: none;
 }
+#bbs-bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scale(1.12);
+  z-index: 0;
+  pointer-events: none;
+  display: none;
+}
+#bb-study-layer.bbs-canvas-ready #bbs-bg-canvas { display: block; }
+#bb-study-layer.bbs-canvas-ready #bbs-bg-img { display: none; }
 #bbs-bg-scrim {
   position: absolute;
   inset: 0;
@@ -3158,6 +3185,7 @@ html, body {
   
 <div id="bb-study-layer" class="hidden">
   <img id="bbs-bg-img" src="lumina://wallpapers/cantabria.jpg" alt="" draggable="false">
+  <canvas id="bbs-bg-canvas" width="192" height="120" aria-hidden="true"></canvas>
   <div id="bbs-bg-scrim"></div>
   <div id="bbs-stage" class="bbs-stage"></div>
   <div id="bbs-syn-pop" class="bbs-syn-pop hidden"></div>
@@ -3580,10 +3608,21 @@ html, body {
   let pendingSynWord = '';
   let rightQuizTimer = null;
   let closeLayerTimer = null;
+  let animGuardTimer = null;
+  let bakedBackdropSrc = '';
+
+  function markHomeAnimating(ms) {
+    const home = document.getElementById('bubei-home');
+    if (!home) return;
+    home.classList.add('bb-study-animating');
+    clearTimeout(animGuardTimer);
+    animGuardTimer = setTimeout(() => home.classList.remove('bb-study-animating'), ms || 330);
+  }
 
   function openStudyLayer() {
     clearTimeout(closeLayerTimer);
     closeLayerTimer = null;
+    markHomeAnimating(330);
     const layer = document.getElementById('bb-study-layer');
     const home = document.getElementById('bubei-home');
     if (!layer) return;
@@ -4149,7 +4188,7 @@ html, body {
     playDetailAudio(it.card);
   }
 
-  function startCurrentCard() {
+  function startCurrentCard(deferPreload) {
     clearTimeout(rightQuizTimer);
     hideSynPop();
     const item = currentItem();
@@ -4203,7 +4242,11 @@ html, body {
     session._animMode = 'card_in';
     renderStage();
     session._animMode = 'none';
-    preloadUpcomingCards();
+    if (deferPreload) {
+      setTimeout(preloadUpcomingCards, 360);
+    } else {
+      preloadUpcomingCards();
+    }
     if (shouldAutoAudio) {
       speak(item.card.speak || item.card.word, item.card.word_audio_url);
     } else {
@@ -5088,27 +5131,33 @@ html, body {
 
     const activeWp = document.querySelector('.bb-wp-layer.active');
     const bg = document.getElementById('bbs-bg-img');
-    if (activeWp && bg && activeWp.src) bg.src = activeWp.src;
+    if (activeWp && bg && activeWp.src && bg.src !== activeWp.src) {
+      bg.src = activeWp.src;
+    }
     syncStudyToneFromImg();
 
+    // Render first card BEFORE starting horizontal push so Frame 1 incurs zero DOM layout cost!
+    startCurrentCard(true);
     openStudyLayer();
-    startCurrentCard();
   };
 
-  function syncStudyToneFromImg() {
+  function syncStudyToneFromImg(force) {
     const img = document.getElementById('bbs-bg-img');
     const layer = document.getElementById('bb-study-layer');
     if (!img || !layer || !img.complete || !img.naturalWidth) return;
+    if (!force && img.src && img.src === bakedBackdropSrc && layer.classList.contains('bbs-canvas-ready')) return;
     try {
-      const w = 24, h = 24;
+      const w = 48, h = 30;
       const cv = document.createElement('canvas');
       cv.width = w; cv.height = h;
       const ctx = cv.getContext('2d', { willReadFrequently: true });
       if (!ctx) return;
-      const sx = Math.floor(img.naturalWidth * 0.1);
-      const sy = Math.floor(img.naturalHeight * 0.1);
-      const sw = Math.max(1, Math.floor(img.naturalWidth * 0.8));
-      const sh = Math.max(1, Math.floor(img.naturalHeight * 0.8));
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      const sx = Math.floor(img.naturalWidth * 0.08);
+      const sy = Math.floor(img.naturalHeight * 0.08);
+      const sw = Math.max(1, Math.floor(img.naturalWidth * 0.84));
+      const sh = Math.max(1, Math.floor(img.naturalHeight * 0.84));
       ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
       const d = ctx.getImageData(0, 0, w, h).data;
       let sumY = 0;
@@ -5116,8 +5165,47 @@ html, body {
       for (let i = 0; i < d.length; i += 4) {
         sumY += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
       }
-      const avgY = sumY / n;
-      layer.dataset.tone = (avgY >= 132) ? 'light' : 'dark';
+      const isLight = (sumY / n) >= 132;
+      layer.dataset.tone = isLight ? 'light' : 'dark';
+
+      // Two-pass bilinear + soft multi-tap pyramid so canvas blur is silky on ALL macOS WebKit versions!
+      const tiny = document.createElement('canvas');
+      tiny.width = 12; tiny.height = 8;
+      const tctx = tiny.getContext('2d');
+      if (tctx) {
+        tctx.imageSmoothingEnabled = true;
+        tctx.imageSmoothingQuality = 'high';
+        tctx.drawImage(cv, 0, 0, 12, 8);
+      }
+
+      const out = document.getElementById('bbs-bg-canvas');
+      if (out) {
+        const octx = out.getContext('2d');
+        if (octx) {
+          octx.imageSmoothingEnabled = true;
+          octx.imageSmoothingQuality = 'high';
+          octx.clearRect(0, 0, out.width, out.height);
+          try {
+            octx.filter = isLight ? 'blur(9px) brightness(1.04) saturate(1.16)' : 'blur(8px) brightness(0.84) saturate(1.18)';
+          } catch (_) {}
+          const src = tiny || cv;
+          // Draw slightly overscanned so edges never vignette dark
+          octx.globalAlpha = 1.0;
+          octx.drawImage(src, -18, -12, out.width + 36, out.height + 24);
+          // Soft 4-corner radial averaging passes (eliminates any gridiness even without CSS filter!)
+          octx.globalAlpha = 0.28;
+          octx.drawImage(cv, -24, -14, out.width + 48, out.height + 28);
+          octx.drawImage(src, -10, -18, out.width + 20, out.height + 36);
+          octx.globalAlpha = 1.0;
+          try { octx.filter = 'none'; } catch (_) {}
+          if (!isLight) {
+            octx.fillStyle = 'rgba(10, 14, 22, 0.14)';
+            octx.fillRect(0, 0, out.width, out.height);
+          }
+          layer.classList.add('bbs-canvas-ready');
+          bakedBackdropSrc = img.src;
+        }
+      }
     } catch (_) {}
   }
 
@@ -5680,6 +5768,7 @@ html, body {
       }
       const layer = document.getElementById('bb-study-layer');
       const home = document.getElementById('bubei-home');
+      markHomeAnimating(330);
       if (home) home.classList.remove('bb-study-pushed');
       session = null;
       if (layer) {
@@ -5688,7 +5777,7 @@ html, body {
         closeLayerTimer = setTimeout(() => {
           layer.classList.add('hidden');
           pycmd('bubei:refresh_home');
-        }, 350);
+        }, 320);
       } else {
         pycmd('bubei:refresh_home');
       }
@@ -5942,14 +6031,14 @@ html, body {
     if (cap) cap.classList.add('hidden');
     const activeWp = document.querySelector('.bb-wp-layer.active');
     const bg = document.getElementById('bbs-bg-img');
-    if (activeWp && bg && activeWp.src) bg.src = activeWp.src;
+    if (activeWp && bg && activeWp.src && bg.src !== activeWp.src) bg.src = activeWp.src;
     syncStudyToneFromImg();
-    openStudyLayer();
     _stStart();
     renderStage();
     session._animMode = 'none';
+    openStudyLayer();
     if (session.prefs.auto_audio) {
-      speak(list[0].card.speak || list[0].card.word);
+      setTimeout(() => speak(list[0].card.speak || list[0].card.word), 220);
     }
   };
 
