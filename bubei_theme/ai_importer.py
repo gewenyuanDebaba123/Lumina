@@ -49,7 +49,7 @@ EXTRACTION_PROMPT = """你是一位专业的英语教学与雅思词库整理专
 """
 
 
-def compress_image_to_jpeg(path: Path, max_dim: int = 1600, quality: int = 80) -> bytes:
+def compress_image_to_jpeg(path: Path, max_dim: int = 2048, quality: int = 90) -> bytes:
     """Use macOS built-in sips to resize & compress any image format (incl. HEIC/PNG/WEBP) into a compact JPEG."""
     with tempfile.NamedTemporaryFile(suffix=".jpg", delete=False) as tf:
         tmp_out = tf.name
@@ -156,8 +156,11 @@ guard let nsImg = NSImage(contentsOfFile: args[1]),
 }
 let req = VNRecognizeTextRequest()
 req.recognitionLevel = .accurate
-req.recognitionLanguages = ["en-US", "zh-Hans"]
+req.recognitionLanguages = ["zh-Hans", "en-US"]
 req.usesLanguageCorrection = true
+if #available(macOS 13.0, *) {
+    req.automaticallyDetectsLanguage = true
+}
 let handler = VNImageRequestHandler(cgImage: cgImg, options: [:])
 try handler.perform([req])
 let results = req.results ?? []
@@ -311,11 +314,12 @@ def parse_lines_locally(text: str) -> list[dict[str, Any]]:
     """Heuristic local parser for word-meaning lines when no cloud API key is configured."""
     entries: list[dict[str, Any]] = []
     seen: set[str] = set()
+    pos_re = re.compile(r"\b(n|v|vt|vi|adj|adv|prep|conj|pron|num|art|int|phr|abbr)\b\.?", re.I)
     for raw in (text or "").splitlines():
         line = raw.strip()
         if not line:
             continue
-        line = re.sub(r"^\d+[\.\)、\s]+", "", line).strip()
+        line = re.sub(r"^\d+[\.\)、:\s]+", "", line).strip()
         if not line:
             continue
         eng = ""
@@ -328,31 +332,40 @@ def parse_lines_locally(text: str) -> list[dict[str, Any]]:
         else:
             m = re.search(r"[\u4e00-\u9fff]", line)
             if m:
-                eng = line[: m.start()].strip(" -:：,，")
+                eng = line[: m.start()].strip(" -:：,，;/[]()")
                 cn = line[m.start() :].strip()
             else:
-                if re.fullmatch(r"[A-Za-z][A-Za-z\-\s']{0,42}", line) and len(line.split()) <= 4:
-                    eng = line
+                # Fallback: extract leading English word/phrase even if trailing POS/punctuation exists
+                lm = re.match(r"^([A-Za-z][A-Za-z\-']*(?:\s+[A-Za-z][A-Za-z\-']*){0,3})\b", line)
+                if lm:
+                    eng = lm.group(1)
                     cn = ""
-        eng = re.sub(r"\s+", " ", eng).strip()
-        if not eng or not re.search(r"[A-Za-z]", eng):
-            continue
+        # Strip IPA like /.../ or [...] from English side
+        eng = re.sub(r"/[^/]+/|\[[^\]]+\]", " ", eng)
         pos = ""
-        pm = re.search(r"\b(n|v|vt|vi|adj|adv|prep|conj|phr)\.$", eng)
-        if pm:
-            pos = pm.group(0)
+        pm = pos_re.search(eng)
+        if pm and pm.start() > 0:
+            pos = pm.group(1).lower() + "."
             eng = eng[: pm.start()].strip()
+        eng = re.sub(r"[^A-Za-z\s'\-=]", " ", eng)
+        eng = re.sub(r"\s+", " ", eng).strip(" -'")
+        if not eng or len(eng) < 2 or not re.search(r"[A-Za-z]", eng):
+            continue
+        if len(eng.split()) > 5:
+            continue
         key = eng.lower()
         if key in seen:
             continue
         seen.add(key)
+        # Clean leading POS marker duplicated at start of cn
+        cn_clean = re.sub(r"^[;；,，\s]+", "", cn.strip())
         entries.append(
             {
                 "word": eng,
                 "syllables": eng,
                 "ipa": "",
                 "pos": pos,
-                "meaning": re.sub(r"\s+", "；", cn.strip()),
+                "meaning": re.sub(r"\s+", "；", cn_clean),
                 "note": "",
                 "speak": eng.replace("=", ","),
                 "example_en": "",
