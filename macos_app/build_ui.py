@@ -139,15 +139,13 @@ def patch_study_js_for_standalone(study_js: str) -> str:
     };
     const panel = document.getElementById('bb-panel');
     if (panel) panel.classList.add('hidden');
+    const cap = document.getElementById('bb-vb-capsule-anchor');
+    if (cap) cap.classList.add('hidden');
     const activeWp = document.querySelector('.bb-wp-layer.active');
     const bg = document.getElementById('bbs-bg-img');
     if (activeWp && bg && activeWp.src) bg.src = activeWp.src;
     syncStudyToneFromImg();
-    const ov = document.getElementById('bb-study-layer');
-    if (ov) {
-      ov.classList.remove('hidden');
-      requestAnimationFrame(() => ov.classList.add('open'));
-    }
+    openStudyLayer();
     _stStart();
     renderStage();
     session._animMode = 'none';

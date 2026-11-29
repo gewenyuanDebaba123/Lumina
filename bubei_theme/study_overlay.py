@@ -28,22 +28,38 @@ def render_study_overlay_css() -> str:
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
                "Hiragino Sans GB", "Helvetica Neue", sans-serif !important;
   -webkit-font-smoothing: antialiased;
-  opacity: 0;
+  opacity: 1;
+  transform: translate3d(100%, 0, 0);
+  box-shadow: -14px 0 36px rgba(0, 0, 0, 0.14);
   pointer-events: none;
-  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
   overflow: hidden;
 }
 #bb-study-layer.open {
-  opacity: 1;
+  transform: translate3d(0, 0, 0);
   pointer-events: auto;
 }
 #bb-study-layer.hidden {
   display: none !important;
 }
 
+/* Home foreground slides left while wallpaper stays 100% stationary */
+#bubei-home .bb-top-bar,
+#bubei-home .bb-center-stage,
+#bubei-home .bb-bottom-area {
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+#bubei-home.bb-study-pushed .bb-top-bar,
+#bubei-home.bb-study-pushed .bb-center-stage,
+#bubei-home.bb-study-pushed .bb-bottom-area {
+  transform: translate3d(-32vw, 0, 0);
+}
+
 /* Velvety full-bleed blurred photography backdrop */
 #bbs-bg-img {
-  position: fixed;
+  position: absolute;
   inset: 0;
   width: 100vw;
   height: 100vh;
@@ -57,7 +73,7 @@ def render_study_overlay_css() -> str:
   -webkit-user-drag: none;
 }
 #bbs-bg-scrim {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
@@ -1221,6 +1237,27 @@ def render_study_overlay_js() -> str:
   let session = null;
   let pendingSynWord = '';
   let rightQuizTimer = null;
+  let closeLayerTimer = null;
+
+  function openStudyLayer() {
+    clearTimeout(closeLayerTimer);
+    closeLayerTimer = null;
+    const layer = document.getElementById('bb-study-layer');
+    const home = document.getElementById('bubei-home');
+    if (!layer) return;
+    const alreadyOpen = !layer.classList.contains('hidden') && layer.classList.contains('open');
+    if (alreadyOpen) {
+      if (home) home.classList.add('bb-study-pushed');
+      return;
+    }
+    layer.classList.remove('hidden');
+    layer.classList.remove('open');
+    void layer.offsetWidth;
+    requestAnimationFrame(() => {
+      layer.classList.add('open');
+      if (home) home.classList.add('bb-study-pushed');
+    });
+  }
 
   function hideSynPop() {
     const pop = document.getElementById('bbs-syn-pop');
@@ -2711,11 +2748,7 @@ def render_study_overlay_js() -> str:
     if (activeWp && bg && activeWp.src) bg.src = activeWp.src;
     syncStudyToneFromImg();
 
-    const layer = document.getElementById('bb-study-layer');
-    if (layer) {
-      layer.classList.remove('hidden');
-      requestAnimationFrame(() => layer.classList.add('open'));
-    }
+    openStudyLayer();
     startCurrentCard();
   };
 
@@ -2817,7 +2850,7 @@ def render_study_overlay_js() -> str:
     },
     goPrefsFromTip() {
       api.exitToHome();
-      setTimeout(() => window.bbOpenPanel && window.bbOpenPanel('prefs'), 260);
+      setTimeout(() => window.bbOpenPanel && window.bbOpenPanel('prefs'), 360);
     },
     setTab(t) {
       if (!session) return;
@@ -3303,12 +3336,19 @@ def render_study_overlay_js() -> str:
         }
       }
       const layer = document.getElementById('bb-study-layer');
+      const home = document.getElementById('bubei-home');
+      if (home) home.classList.remove('bb-study-pushed');
+      session = null;
       if (layer) {
         layer.classList.remove('open');
-        setTimeout(() => layer.classList.add('hidden'), 240);
+        clearTimeout(closeLayerTimer);
+        closeLayerTimer = setTimeout(() => {
+          layer.classList.add('hidden');
+          pycmd('bubei:refresh_home');
+        }, 350);
+      } else {
+        pycmd('bubei:refresh_home');
       }
-      session = null;
-      pycmd('bubei:refresh_home');
     },
 
     onKey(e) {
