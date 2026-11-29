@@ -8,7 +8,10 @@ final class LuminaDB {
 
     let appSupportDir: URL
     let dbURL: URL
+    private let defaults: UserDefaults
     private let queue = DispatchQueue(label: "com.lumina.db")
+    private let syncQueue = DispatchQueue(label: "com.lumina.sync")
+    private var pushWorkItem: DispatchWorkItem?
     private var db: OpaquePointer?
 
     let dailyWords: [(String, String)] = [
@@ -26,13 +29,24 @@ final class LuminaDB {
         ("Celestial", "苍穹星辰的"), ("Driftwood", "随波远行的浮木"), ("Evensong", "暮色晚祷之声")
     ]
 
-    private init() {
-        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
-        appSupportDir = base.appendingPathComponent("Lumina", isDirectory: true)
+    init(customAppSupportDir: URL? = nil, defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        if let custom = customAppSupportDir {
+            appSupportDir = custom
+        } else {
+            let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
+            appSupportDir = base.appendingPathComponent("Lumina", isDirectory: true)
+        }
         try? FileManager.default.createDirectory(at: appSupportDir, withIntermediateDirectories: true)
         dbURL = appSupportDir.appendingPathComponent("lumina.sqlite")
         queue.sync {
             openAndMigrate()
+        }
+        if defaults.object(forKey: "lumina_sync_dir") == nil, let detected = detectDefaultSyncDir() {
+            defaults.set(detected.dir, forKey: "lumina_sync_dir")
+            if defaults.object(forKey: "lumina_sync_enabled") == nil {
+                defaults.set(true, forKey: "lumina_sync_enabled")
+            }
         }
     }
 
@@ -437,6 +451,7 @@ final class LuminaDB {
             var st = loadStateLocked()
             st["active_deck_id"] = deckId
             saveStateLocked(st)
+            scheduleCloudPush()
             return ["ok": true, "did": deckId, "count": entries.count, "title": title]
         }
     }
@@ -503,6 +518,7 @@ final class LuminaDB {
             var st = loadStateLocked()
             st["active_deck_id"] = deckId
             saveStateLocked(st)
+            scheduleCloudPush()
             return ["ok": true, "did": deckId, "added": added, "name": cleanName]
         }
     }
@@ -582,6 +598,7 @@ final class LuminaDB {
                 }
             }
             sqlite3_finalize(ins)
+            if newId > 0 { scheduleCloudPush() }
             return ["ok": newId > 0, "cid": newId, "existed": false]
         }
     }
@@ -594,6 +611,7 @@ final class LuminaDB {
                 st["active_deck_id"] = firstDeckIdLocked()
                 saveStateLocked(st)
             }
+            scheduleCloudPush()
             return true
         }
     }
@@ -602,12 +620,14 @@ final class LuminaDB {
         _ = updateState { st in
             st["active_deck_id"] = did
         }
+        scheduleCloudPush()
     }
 
     func setPerDay(did: Int, perDay: Int) {
         queue.sync {
             let v = max(1, min(999, perDay))
             execLocked("UPDATE decks SET per_day = \(v) WHERE id = \(did)")
+            scheduleCloudPush()
         }
     }
 
@@ -780,6 +800,7 @@ final class LuminaDB {
                 sqlite3_step(stmt)
             }
             sqlite3_finalize(stmt)
+            scheduleCloudPush()
         }
     }
 
@@ -793,6 +814,7 @@ final class LuminaDB {
                 list.sort()
                 st["checkins"] = list
                 saveStateLocked(st)
+                scheduleCloudPush()
             }
             return getStudyStatsLocked(st)
         }
@@ -1225,6 +1247,7 @@ final class LuminaDB {
 
             let summary = getDeckSummaryLocked()
             let stats = getStudyStatsLocked(loadStateLocked())
+            scheduleCloudPush()
             return [
                 "ok": true,
                 "cid": cid,
@@ -1244,6 +1267,7 @@ final class LuminaDB {
             execLocked("UPDATE cards SET mastered = 1, last_review_ts = \(Date().timeIntervalSince1970) WHERE id = \(cid)")
             let summary = getDeckSummaryLocked()
             let stats = getStudyStatsLocked(loadStateLocked())
+            scheduleCloudPush()
             return [
                 "ok": true,
                 "cid": cid,
@@ -1260,6 +1284,7 @@ final class LuminaDB {
             let cur = scalarIntLocked("SELECT mastered FROM cards WHERE id = \(cid)")
             let next = (cur == 0) ? 1 : 0
             execLocked("UPDATE cards SET mastered = \(next), last_review_ts = \(Date().timeIntervalSince1970) WHERE id = \(cid)")
+            scheduleCloudPush()
             return next == 1
         }
     }
@@ -1351,7 +1376,8 @@ final class LuminaDB {
                 "wp_pool_size": wpInfo.poolSize,
                 "daily_word": ["word": dw.0, "cn": dw.1],
                 "catalog": catalog,
-                "vocab": vocab
+                "vocab": vocab,
+                "sync": getSyncStatus()
             ]
         }
     }
@@ -1361,6 +1387,7 @@ final class LuminaDB {
             let cur = scalarIntLocked("SELECT starred FROM cards WHERE id = \(cid)")
             let next = (cur == 0) ? 1 : 0
             execLocked("UPDATE cards SET starred = \(next) WHERE id = \(cid)")
+            scheduleCloudPush()
             return next == 1
         }
     }
@@ -1374,6 +1401,7 @@ final class LuminaDB {
                 sqlite3_step(stmt)
             }
             sqlite3_finalize(stmt)
+            scheduleCloudPush()
         }
     }
 
@@ -1415,6 +1443,594 @@ final class LuminaDB {
                 openAndMigrate()
                 return false
             }
+        }
+    }
+
+    // MARK: - Cloud Folder Auto-Sync & Conflict-Free 2-Way SQLite Merge (iCloud Drive / Google Drive / Any Cloud Folder)
+
+    var deviceId: String {
+        if let existing = defaults.string(forKey: "lumina_device_id"), !existing.isEmpty {
+            return existing
+        }
+        let id = UUID().uuidString
+        defaults.set(id, forKey: "lumina_device_id")
+        return id
+    }
+
+    var deviceName: String {
+        return Host.current().localizedName ?? "Mac"
+    }
+
+    func detectDefaultSyncDir() -> (dir: String, provider: String)? {
+        let home = FileManager.default.homeDirectoryForCurrentUser
+        let icloudDocs = home.appendingPathComponent("Library/Mobile Documents/com~apple~CloudDocs", isDirectory: true)
+        var isDir: ObjCBool = false
+        if FileManager.default.fileExists(atPath: icloudDocs.path, isDirectory: &isDir), isDir.boolValue {
+            return (icloudDocs.appendingPathComponent("Lumina", isDirectory: true).path, "iCloud Drive")
+        }
+        let cloudStorage = home.appendingPathComponent("Library/CloudStorage", isDirectory: true)
+        if let entries = try? FileManager.default.contentsOfDirectory(atPath: cloudStorage.path) {
+            if let gd = entries.first(where: { $0.hasPrefix("GoogleDrive-") }) {
+                let gdRoot = cloudStorage.appendingPathComponent(gd, isDirectory: true)
+                for candidate in ["My Drive", "我的云端硬盘"] {
+                    let sub = gdRoot.appendingPathComponent(candidate, isDirectory: true)
+                    if FileManager.default.fileExists(atPath: sub.path, isDirectory: &isDir), isDir.boolValue {
+                        return (sub.appendingPathComponent("Lumina", isDirectory: true).path, "Google Drive")
+                    }
+                }
+                return (gdRoot.appendingPathComponent("Lumina", isDirectory: true).path, "Google Drive")
+            }
+            if let od = entries.first(where: { $0.hasPrefix("OneDrive") }) {
+                return (cloudStorage.appendingPathComponent(od).appendingPathComponent("Lumina").path, "OneDrive")
+            }
+        }
+        let dropbox = home.appendingPathComponent("Dropbox", isDirectory: true)
+        if FileManager.default.fileExists(atPath: dropbox.path, isDirectory: &isDir), isDir.boolValue {
+            return (dropbox.appendingPathComponent("Lumina", isDirectory: true).path, "Dropbox")
+        }
+        return nil
+    }
+
+    func detectProviderName(for path: String) -> String {
+        if path.isEmpty { return "未设置" }
+        if path.contains("com~apple~CloudDocs") || path.contains("Mobile Documents") { return "iCloud Drive" }
+        if path.contains("GoogleDrive") { return "Google Drive" }
+        if path.contains("OneDrive") { return "OneDrive" }
+        if path.contains("Dropbox") { return "Dropbox" }
+        return "自定义同步目录"
+    }
+
+    private func displaySyncPath(_ path: String) -> String {
+        guard !path.isEmpty else { return "" }
+        let prov = detectProviderName(for: path)
+        let last = URL(fileURLWithPath: path).lastPathComponent
+        if prov == "iCloud Drive" { return "iCloud Drive/\(last)" }
+        if prov == "Google Drive" { return "Google Drive/\(last)" }
+        let home = FileManager.default.homeDirectoryForCurrentUser.path
+        return path.hasPrefix(home) ? "~" + String(path.dropFirst(home.count)) : path
+    }
+
+    func getSyncStatus() -> [String: Any] {
+        let dir = defaults.string(forKey: "lumina_sync_dir") ?? ""
+        let enabled = !dir.isEmpty && (defaults.object(forKey: "lumina_sync_enabled") as? Bool ?? true)
+        let lastTs = defaults.double(forKey: "lumina_last_sync_ts")
+        return [
+            "enabled": enabled,
+            "dir": dir,
+            "display_dir": displaySyncPath(dir),
+            "provider": detectProviderName(for: dir),
+            "last_sync_ts": lastTs,
+            "device_name": deviceName
+        ]
+    }
+
+    func setSyncDir(_ path: String) {
+        let clean = path.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !clean.isEmpty else { return }
+        defaults.set(clean, forKey: "lumina_sync_dir")
+        defaults.set(true, forKey: "lumina_sync_enabled")
+        defaults.set(0.0, forKey: "lumina_last_pulled_ts")
+    }
+
+    func setSyncEnabled(_ enabled: Bool) {
+        defaults.set(enabled, forKey: "lumina_sync_enabled")
+    }
+
+    func scheduleCloudPush() {
+        let dir = defaults.string(forKey: "lumina_sync_dir") ?? ""
+        let enabled = !dir.isEmpty && (defaults.object(forKey: "lumina_sync_enabled") as? Bool ?? true)
+        guard enabled else { return }
+        syncQueue.async { [weak self] in
+            guard let self = self else { return }
+            self.pushWorkItem?.cancel()
+            let item = DispatchWorkItem { [weak self] in
+                _ = self?.pushToCloudSync(immediate: true)
+            }
+            self.pushWorkItem = item
+            self.syncQueue.asyncAfter(deadline: .now() + 2.5, execute: item)
+        }
+    }
+
+    @discardableResult
+    func pushToCloudSync(immediate: Bool = false) -> Bool {
+        if !immediate {
+            scheduleCloudPush()
+            return true
+        }
+        return syncQueue.sync {
+            pushWorkItem?.cancel()
+            pushWorkItem = nil
+            return pushToCloudSyncLocked()
+        }
+    }
+
+    private func pushToCloudSyncLocked() -> Bool {
+        let dir = defaults.string(forKey: "lumina_sync_dir") ?? ""
+        let enabled = !dir.isEmpty && (defaults.object(forKey: "lumina_sync_enabled") as? Bool ?? true)
+        guard enabled else { return false }
+
+        let syncDirURL = URL(fileURLWithPath: dir, isDirectory: true)
+        do {
+            try FileManager.default.createDirectory(at: syncDirURL, withIntermediateDirectories: true)
+        } catch {
+            return false
+        }
+
+        let tmpSnap = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("lumina-push-\(UUID().uuidString).sqlite")
+        defer { try? FileManager.default.removeItem(at: tmpSnap) }
+
+        var snapOk = false
+        queue.sync {
+            guard let srcDB = db else { return }
+            var destDB: OpaquePointer?
+            if sqlite3_open(tmpSnap.path, &destDB) == SQLITE_OK, let dest = destDB {
+                if let backup = sqlite3_backup_init(dest, "main", srcDB, "main") {
+                    sqlite3_backup_step(backup, -1)
+                    let rc = sqlite3_backup_finish(backup)
+                    if rc == SQLITE_OK {
+                        // Convert cloud snapshot to pure single-file rollback mode so read-only / cloud opens never need -wal/-shm
+                        sqlite3_exec(dest, "PRAGMA journal_mode=DELETE;", nil, nil, nil)
+                        snapOk = true
+                    }
+                }
+            }
+            if let dest = destDB { sqlite3_close(dest) }
+        }
+        guard snapOk else { return false }
+
+        let targetDB = syncDirURL.appendingPathComponent("lumina-sync.sqlite")
+        let hiddenTmpDB = syncDirURL.appendingPathComponent(".lumina-sync-\(UUID().uuidString).tmp")
+        do {
+            try FileManager.default.copyItem(at: tmpSnap, to: hiddenTmpDB)
+            _ = try FileManager.default.replaceItemAt(targetDB, withItemAt: hiddenTmpDB)
+        } catch {
+            try? FileManager.default.removeItem(at: hiddenTmpDB)
+            return false
+        }
+
+        let now = Date().timeIntervalSince1970
+        let meta: [String: Any] = [
+            "version": 1,
+            "updated_at": now,
+            "device_id": deviceId,
+            "device_name": deviceName
+        ]
+        if let metaData = try? JSONSerialization.data(withJSONObject: meta, options: [.prettyPrinted]) {
+            let targetMeta = syncDirURL.appendingPathComponent("sync-meta.json")
+            try? metaData.write(to: targetMeta, options: .atomic)
+        }
+
+        defaults.set(now, forKey: "lumina_last_sync_ts")
+        defaults.set(now, forKey: "lumina_last_pulled_ts")
+        return true
+    }
+
+    @discardableResult
+    func pullAndMergeFromCloudSync(force: Bool = false) -> [String: Any] {
+        return syncQueue.sync {
+            let dir = defaults.string(forKey: "lumina_sync_dir") ?? ""
+            let enabled = !dir.isEmpty && (defaults.object(forKey: "lumina_sync_enabled") as? Bool ?? true)
+            guard enabled else {
+                return ["ok": false, "merged": false, "action": "disabled"]
+            }
+
+            let syncDirURL = URL(fileURLWithPath: dir, isDirectory: true)
+            try? FileManager.default.createDirectory(at: syncDirURL, withIntermediateDirectories: true)
+            let remoteDBURL = syncDirURL.appendingPathComponent("lumina-sync.sqlite")
+            let remoteMetaURL = syncDirURL.appendingPathComponent("sync-meta.json")
+
+            // Trigger iCloud Drive download if files are cloud stubs
+            try? FileManager.default.startDownloadingUbiquitousItem(at: remoteMetaURL)
+            try? FileManager.default.startDownloadingUbiquitousItem(at: remoteDBURL)
+
+            if !FileManager.default.fileExists(atPath: remoteDBURL.path) {
+                let seeded = pushToCloudSyncLocked()
+                return ["ok": seeded, "merged": false, "action": "seeded", "provider": detectProviderName(for: dir)]
+            }
+
+            var remoteUpdatedAt = 0.0
+            var remoteDeviceId = ""
+            if let md = try? Data(contentsOf: remoteMetaURL),
+               let meta = try? JSONSerialization.jsonObject(with: md) as? [String: Any] {
+                remoteUpdatedAt = (meta["updated_at"] as? Double) ?? 0.0
+                remoteDeviceId = (meta["device_id"] as? String) ?? ""
+            }
+            let lastPulled = defaults.double(forKey: "lumina_last_pulled_ts")
+            if !force && remoteDeviceId == deviceId && remoteUpdatedAt > 0 && remoteUpdatedAt <= lastPulled {
+                return ["ok": true, "merged": false, "action": "up_to_date", "provider": detectProviderName(for: dir)]
+            }
+
+            let tmpPull = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("lumina-pull-\(UUID().uuidString).sqlite")
+            defer { try? FileManager.default.removeItem(at: tmpPull) }
+            do {
+                try FileManager.default.copyItem(at: remoteDBURL, to: tmpPull)
+            } catch {
+                return ["ok": false, "merged": false, "action": "copy_failed", "provider": detectProviderName(for: dir)]
+            }
+
+            var changedLocal = false
+            var pushBackNeeded = false
+            let mergeOk: Bool = queue.sync {
+                guard let localDB = db else { return false }
+                var remDB: OpaquePointer?
+                guard sqlite3_open_v2(tmpPull.path, &remDB, SQLITE_OPEN_READWRITE, nil) == SQLITE_OK,
+                      let rdb = remDB else {
+                    if remDB != nil { sqlite3_close(remDB) }
+                    return false
+                }
+                defer { sqlite3_close(rdb) }
+
+                execLocked("BEGIN IMMEDIATE TRANSACTION;")
+
+                // 1. Merge decks (match by non-empty book_id first, then lower(name))
+                var deckMap: [Int: Int] = [:]
+                var dStmt: OpaquePointer?
+                if sqlite3_prepare_v2(rdb, "SELECT id, name, book_id, color, tag, per_day, created_at FROM decks ORDER BY id ASC", -1, &dStmt, nil) == SQLITE_OK {
+                    while sqlite3_step(dStmt) == SQLITE_ROW {
+                        let rDid = Int(sqlite3_column_int64(dStmt, 0))
+                        let rName = colStr(dStmt, 1)
+                        let rBookId = colStr(dStmt, 2)
+                        let rColor = colStr(dStmt, 3)
+                        let rTag = colStr(dStmt, 4)
+                        let rPerDay = max(1, Int(sqlite3_column_int64(dStmt, 5)))
+                        let rCreated = Int(sqlite3_column_int64(dStmt, 6))
+
+                        var lDid = 0
+                        if !rBookId.isEmpty {
+                            var fStmt: OpaquePointer?
+                            if sqlite3_prepare_v2(localDB, "SELECT id FROM decks WHERE book_id = ? LIMIT 1", -1, &fStmt, nil) == SQLITE_OK {
+                                bindText(fStmt, 1, rBookId)
+                                if sqlite3_step(fStmt) == SQLITE_ROW { lDid = Int(sqlite3_column_int64(fStmt, 0)) }
+                            }
+                            sqlite3_finalize(fStmt)
+                        }
+                        if lDid == 0 {
+                            var fStmt: OpaquePointer?
+                            if sqlite3_prepare_v2(localDB, "SELECT id FROM decks WHERE lower(name) = lower(?) LIMIT 1", -1, &fStmt, nil) == SQLITE_OK {
+                                bindText(fStmt, 1, rName)
+                                if sqlite3_step(fStmt) == SQLITE_ROW { lDid = Int(sqlite3_column_int64(fStmt, 0)) }
+                            }
+                            sqlite3_finalize(fStmt)
+                        }
+
+                        if lDid == 0 {
+                            var iStmt: OpaquePointer?
+                            if sqlite3_prepare_v2(localDB, "INSERT INTO decks(name, book_id, color, tag, per_day, created_at) VALUES(?,?,?,?,?,?)", -1, &iStmt, nil) == SQLITE_OK {
+                                bindText(iStmt, 1, rName)
+                                bindText(iStmt, 2, rBookId)
+                                bindText(iStmt, 3, rColor)
+                                bindText(iStmt, 4, rTag)
+                                sqlite3_bind_int64(iStmt, 5, Int64(rPerDay))
+                                sqlite3_bind_int64(iStmt, 6, Int64(rCreated))
+                                if sqlite3_step(iStmt) == SQLITE_DONE {
+                                    lDid = Int(sqlite3_last_insert_rowid(localDB))
+                                    changedLocal = true
+                                }
+                            }
+                            sqlite3_finalize(iStmt)
+                        }
+                        if lDid > 0 { deckMap[rDid] = lDid }
+                    }
+                }
+                sqlite3_finalize(dStmt)
+
+                // Check if local has decks that remote lacks
+                let remDeckCount = deckMap.count
+                let locDeckCount = scalarIntLocked("SELECT COUNT(*) FROM decks")
+                if locDeckCount > remDeckCount { pushBackNeeded = true }
+
+                // 2. Merge cards per deck
+                var cardMap: [Int: Int] = [:]
+                for (rDid, lDid) in deckMap {
+                    // Load local cards map for O(1) lookup by lower(word)
+                    struct LocalCardMeta {
+                        let id: Int
+                        let lastRev: Double
+                        let reps: Int
+                        let starred: Int
+                        let mastered: Int
+                        let note: String
+                    }
+                    var localCards: [String: LocalCardMeta] = [:]
+                    var lcStmt: OpaquePointer?
+                    if sqlite3_prepare_v2(localDB, "SELECT id, word, last_review_ts, reps, starred, mastered, note FROM cards WHERE deck_id = ?", -1, &lcStmt, nil) == SQLITE_OK {
+                        sqlite3_bind_int64(lcStmt, 1, Int64(lDid))
+                        while sqlite3_step(lcStmt) == SQLITE_ROW {
+                            let cid = Int(sqlite3_column_int64(lcStmt, 0))
+                            let w = colStr(lcStmt, 1).lowercased()
+                            localCards[w] = LocalCardMeta(
+                                id: cid,
+                                lastRev: sqlite3_column_double(lcStmt, 2),
+                                reps: Int(sqlite3_column_int(lcStmt, 3)),
+                                starred: Int(sqlite3_column_int(lcStmt, 4)),
+                                mastered: Int(sqlite3_column_int(lcStmt, 5)),
+                                note: colStr(lcStmt, 6)
+                            )
+                        }
+                    }
+                    sqlite3_finalize(lcStmt)
+
+                    var rcStmt: OpaquePointer?
+                    let rcSQL = """
+                    SELECT id, word, speak, syllables, uk_ipa, us_ipa, pos, meaning, defs_json,
+                           example_en, example_cn, collocations_json, derivatives_json, synonyms_json,
+                           note, starred, mastered, state, stability, difficulty, reps, lapses,
+                           due_ts, last_review_ts, added_at
+                    FROM cards WHERE deck_id = ?
+                    """
+                    var insStmt: OpaquePointer?
+                    let insSQL = """
+                    INSERT INTO cards(deck_id, word, speak, syllables, uk_ipa, us_ipa, pos, meaning, defs_json,
+                        example_en, example_cn, collocations_json, derivatives_json, synonyms_json,
+                        note, starred, mastered, state, stability, difficulty, reps, lapses, due_ts, last_review_ts, added_at)
+                    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                    """
+                    _ = sqlite3_prepare_v2(localDB, insSQL, -1, &insStmt, nil)
+
+                    var updStmt: OpaquePointer?
+                    let updSQL = """
+                    UPDATE cards SET state=?, stability=?, difficulty=?, reps=?, lapses=?, due_ts=?, last_review_ts=?,
+                                     starred=?, mastered=?, note=?
+                    WHERE id=?
+                    """
+                    _ = sqlite3_prepare_v2(localDB, updSQL, -1, &updStmt, nil)
+
+                    var remSeen = Set<String>()
+                    if sqlite3_prepare_v2(rdb, rcSQL, -1, &rcStmt, nil) == SQLITE_OK {
+                        sqlite3_bind_int64(rcStmt, 1, Int64(rDid))
+                        while sqlite3_step(rcStmt) == SQLITE_ROW {
+                            let rCid = Int(sqlite3_column_int64(rcStmt, 0))
+                            let rWord = colStr(rcStmt, 1)
+                            let wKey = rWord.lowercased()
+                            remSeen.insert(wKey)
+
+                            let rNote = colStr(rcStmt, 14)
+                            let rStar = Int(sqlite3_column_int(rcStmt, 15))
+                            let rMaster = Int(sqlite3_column_int(rcStmt, 16))
+                            let rState = Int(sqlite3_column_int(rcStmt, 17))
+                            let rStab = sqlite3_column_double(rcStmt, 18)
+                            let rDiff = sqlite3_column_double(rcStmt, 19)
+                            let rReps = Int(sqlite3_column_int(rcStmt, 20))
+                            let rLapses = Int(sqlite3_column_int(rcStmt, 21))
+                            let rDue = sqlite3_column_double(rcStmt, 22)
+                            let rLastRev = sqlite3_column_double(rcStmt, 23)
+                            let rAdded = Int64(sqlite3_column_int64(rcStmt, 24))
+
+                            if let loc = localCards[wKey] {
+                                cardMap[rCid] = loc.id
+                                let remoteNewerFSRS = (rLastRev > loc.lastRev + 0.001) || (abs(rLastRev - loc.lastRev) <= 0.001 && rReps > loc.reps)
+                                let localNewerFSRS = (loc.lastRev > rLastRev + 0.001) || (abs(loc.lastRev - rLastRev) <= 0.001 && loc.reps > rReps)
+                                if localNewerFSRS || (loc.starred > rStar) || (loc.mastered > rMaster) || (!loc.note.isEmpty && rNote.isEmpty) {
+                                    pushBackNeeded = true
+                                }
+                                let mergedStar = max(loc.starred, rStar)
+                                let mergedMaster = max(loc.mastered, rMaster)
+                                let mergedNote = !loc.note.isEmpty ? loc.note : rNote
+                                if remoteNewerFSRS || mergedStar != loc.starred || mergedMaster != loc.mastered || mergedNote != loc.note {
+                                    if remoteNewerFSRS, let u = updStmt {
+                                        sqlite3_reset(u)
+                                        sqlite3_bind_int(u, 1, Int32(rState))
+                                        sqlite3_bind_double(u, 2, rStab)
+                                        sqlite3_bind_double(u, 3, rDiff)
+                                        sqlite3_bind_int(u, 4, Int32(rReps))
+                                        sqlite3_bind_int(u, 5, Int32(rLapses))
+                                        sqlite3_bind_double(u, 6, rDue)
+                                        sqlite3_bind_double(u, 7, rLastRev)
+                                        sqlite3_bind_int(u, 8, Int32(mergedStar))
+                                        sqlite3_bind_int(u, 9, Int32(mergedMaster))
+                                        bindText(u, 10, mergedNote)
+                                        sqlite3_bind_int64(u, 11, Int64(loc.id))
+                                        sqlite3_step(u)
+                                        changedLocal = true
+                                    } else {
+                                        var metaStmt: OpaquePointer?
+                                        if sqlite3_prepare_v2(localDB, "UPDATE cards SET starred=?, mastered=?, note=? WHERE id=?", -1, &metaStmt, nil) == SQLITE_OK {
+                                            sqlite3_bind_int(metaStmt, 1, Int32(mergedStar))
+                                            sqlite3_bind_int(metaStmt, 2, Int32(mergedMaster))
+                                            bindText(metaStmt, 3, mergedNote)
+                                            sqlite3_bind_int64(metaStmt, 4, Int64(loc.id))
+                                            sqlite3_step(metaStmt)
+                                            changedLocal = true
+                                        }
+                                        sqlite3_finalize(metaStmt)
+                                    }
+                                }
+                            } else if let ins = insStmt {
+                                sqlite3_reset(ins)
+                                sqlite3_bind_int64(ins, 1, Int64(lDid))
+                                bindText(ins, 2, rWord)
+                                bindText(ins, 3, colStr(rcStmt, 2))
+                                bindText(ins, 4, colStr(rcStmt, 3))
+                                bindText(ins, 5, colStr(rcStmt, 4))
+                                bindText(ins, 6, colStr(rcStmt, 5))
+                                bindText(ins, 7, colStr(rcStmt, 6))
+                                bindText(ins, 8, colStr(rcStmt, 7))
+                                bindText(ins, 9, colStr(rcStmt, 8))
+                                bindText(ins, 10, colStr(rcStmt, 9))
+                                bindText(ins, 11, colStr(rcStmt, 10))
+                                bindText(ins, 12, colStr(rcStmt, 11))
+                                bindText(ins, 13, colStr(rcStmt, 12))
+                                bindText(ins, 14, colStr(rcStmt, 13))
+                                bindText(ins, 15, rNote)
+                                sqlite3_bind_int(ins, 16, Int32(rStar))
+                                sqlite3_bind_int(ins, 17, Int32(rMaster))
+                                sqlite3_bind_int(ins, 18, Int32(rState))
+                                sqlite3_bind_double(ins, 19, rStab)
+                                sqlite3_bind_double(ins, 20, rDiff)
+                                sqlite3_bind_int(ins, 21, Int32(rReps))
+                                sqlite3_bind_int(ins, 22, Int32(rLapses))
+                                sqlite3_bind_double(ins, 23, rDue)
+                                sqlite3_bind_double(ins, 24, rLastRev)
+                                sqlite3_bind_int64(ins, 25, rAdded)
+                                if sqlite3_step(ins) == SQLITE_DONE {
+                                    cardMap[rCid] = Int(sqlite3_last_insert_rowid(localDB))
+                                    changedLocal = true
+                                }
+                            }
+                        }
+                    }
+                    sqlite3_finalize(rcStmt)
+                    sqlite3_finalize(insStmt)
+                    sqlite3_finalize(updStmt)
+
+                    if localCards.keys.contains(where: { !remSeen.contains($0) }) {
+                        pushBackNeeded = true
+                    }
+                }
+
+                // 3. Merge revlog (dedupe by card_id + ts)
+                var revStmt: OpaquePointer?
+                var revChk: OpaquePointer?
+                var revIns: OpaquePointer?
+                _ = sqlite3_prepare_v2(localDB, "SELECT 1 FROM revlog WHERE card_id = ? AND ts = ? LIMIT 1", -1, &revChk, nil)
+                _ = sqlite3_prepare_v2(localDB, "INSERT INTO revlog(card_id, deck_id, ease, duration_ms, ts) VALUES(?,?,?,?,?)", -1, &revIns, nil)
+                if sqlite3_prepare_v2(rdb, "SELECT card_id, deck_id, ease, duration_ms, ts FROM revlog", -1, &revStmt, nil) == SQLITE_OK {
+                    while sqlite3_step(revStmt) == SQLITE_ROW {
+                        let rCid = Int(sqlite3_column_int64(revStmt, 0))
+                        let rDid = Int(sqlite3_column_int64(revStmt, 1))
+                        guard let lCid = cardMap[rCid], let lDid = deckMap[rDid] else { continue }
+                        let ease = sqlite3_column_int(revStmt, 2)
+                        let dur = sqlite3_column_int(revStmt, 3)
+                        let ts = sqlite3_column_int64(revStmt, 4)
+                        var exists = false
+                        if let chk = revChk {
+                            sqlite3_reset(chk)
+                            sqlite3_bind_int64(chk, 1, Int64(lCid))
+                            sqlite3_bind_int64(chk, 2, ts)
+                            exists = (sqlite3_step(chk) == SQLITE_ROW)
+                        }
+                        if !exists, let ins = revIns {
+                            sqlite3_reset(ins)
+                            sqlite3_bind_int64(ins, 1, Int64(lCid))
+                            sqlite3_bind_int64(ins, 2, Int64(lDid))
+                            sqlite3_bind_int(ins, 3, ease)
+                            sqlite3_bind_int(ins, 4, dur)
+                            sqlite3_bind_int64(ins, 5, ts)
+                            if sqlite3_step(ins) == SQLITE_DONE { changedLocal = true }
+                        }
+                    }
+                }
+                sqlite3_finalize(revStmt)
+                sqlite3_finalize(revChk)
+                sqlite3_finalize(revIns)
+
+                // 4. Merge study_time (MAX per day)
+                var stStmt: OpaquePointer?
+                var stUpd: OpaquePointer?
+                var stChk: OpaquePointer?
+                _ = sqlite3_prepare_v2(localDB, "SELECT seconds FROM study_time WHERE day = ?", -1, &stChk, nil)
+                _ = sqlite3_prepare_v2(localDB, "INSERT INTO study_time(day, seconds) VALUES(?, ?) ON CONFLICT(day) DO UPDATE SET seconds = MAX(study_time.seconds, excluded.seconds)", -1, &stUpd, nil)
+                if sqlite3_prepare_v2(rdb, "SELECT day, seconds FROM study_time", -1, &stStmt, nil) == SQLITE_OK {
+                    while sqlite3_step(stStmt) == SQLITE_ROW {
+                        let day = colStr(stStmt, 0)
+                        let rSecs = Int(sqlite3_column_int64(stStmt, 1))
+                        var lSecs = 0
+                        if let chk = stChk {
+                            sqlite3_reset(chk)
+                            bindText(chk, 1, day)
+                            if sqlite3_step(chk) == SQLITE_ROW { lSecs = Int(sqlite3_column_int64(chk, 0)) }
+                        }
+                        if lSecs > rSecs { pushBackNeeded = true }
+                        if rSecs > lSecs, let u = stUpd {
+                            sqlite3_reset(u)
+                            bindText(u, 1, day)
+                            sqlite3_bind_int64(u, 2, Int64(rSecs))
+                            sqlite3_step(u)
+                            changedLocal = true
+                        }
+                    }
+                }
+                sqlite3_finalize(stStmt)
+                sqlite3_finalize(stChk)
+                sqlite3_finalize(stUpd)
+
+                // 5. Merge user_state (checkins union, search_history union, active_deck_id fallback)
+                var remKV: OpaquePointer?
+                if sqlite3_prepare_v2(rdb, "SELECT val FROM kv WHERE key = 'user_state'", -1, &remKV, nil) == SQLITE_OK {
+                    if sqlite3_step(remKV) == SQLITE_ROW {
+                        let raw = colStr(remKV, 0)
+                        if let d = raw.data(using: .utf8),
+                           let remSt = try? JSONSerialization.jsonObject(with: d) as? [String: Any] {
+                            var locSt = loadStateLocked()
+                            var stChanged = false
+
+                            let locCheckins = (locSt["checkins"] as? [String]) ?? []
+                            let remCheckins = (remSt["checkins"] as? [String]) ?? []
+                            let unionCheckins = Array(Set(locCheckins).union(remCheckins)).sorted()
+                            if unionCheckins != locCheckins.sorted() {
+                                locSt["checkins"] = unionCheckins
+                                stChanged = true
+                            }
+                            if unionCheckins.count > Set(remCheckins).count { pushBackNeeded = true }
+
+                            let locHist = (locSt["search_history"] as? [[String: Any]]) ?? []
+                            let remHist = (remSt["search_history"] as? [[String: Any]]) ?? []
+                            var mergedHist = locHist
+                            var seenHist = Set(locHist.compactMap { ($0["word"] as? String)?.lowercased() })
+                            for item in remHist {
+                                if let w = (item["word"] as? String)?.lowercased(), !seenHist.contains(w) {
+                                    seenHist.insert(w)
+                                    mergedHist.append(item)
+                                    stChanged = true
+                                }
+                            }
+                            if stChanged { locSt["search_history"] = Array(mergedHist.prefix(20)) }
+
+                            let locActive = (locSt["active_deck_id"] as? Int) ?? 0
+                            let remActive = (remSt["active_deck_id"] as? Int) ?? 0
+                            if locActive == 0, let mappedActive = deckMap[remActive], mappedActive > 0 {
+                                locSt["active_deck_id"] = mappedActive
+                                stChanged = true
+                            }
+
+                            if stChanged {
+                                saveStateLocked(locSt)
+                                changedLocal = true
+                            }
+                        }
+                    }
+                }
+                sqlite3_finalize(remKV)
+
+                execLocked("COMMIT;")
+                return true
+            }
+
+            if mergeOk {
+                let now = Date().timeIntervalSince1970
+                defaults.set(remoteUpdatedAt > 0 ? remoteUpdatedAt : now, forKey: "lumina_last_pulled_ts")
+                defaults.set(now, forKey: "lumina_last_sync_ts")
+                if pushBackNeeded || force {
+                    _ = pushToCloudSyncLocked()
+                }
+            }
+
+            return [
+                "ok": mergeOk,
+                "merged": changedLocal,
+                "action": changedLocal ? "merged" : "up_to_date",
+                "provider": detectProviderName(for: dir)
+            ]
         }
     }
 

@@ -70,16 +70,38 @@ final class LuminaAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate
     var window: NSWindow!
     var webView: WKWebView!
     private var badgeTimer: Timer?
+    private var lastActivePullAt: TimeInterval = 0
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         setupMainMenu()
         setupWindowAndWebView()
         updateDockBadge()
 
+        DispatchQueue.global(qos: .utility).async { [weak self] in
+            let res = LuminaDB.shared.pullAndMergeFromCloudSync()
+            if (res["merged"] as? Bool) == true {
+                self?.hydrateUI()
+            } else {
+                self?.evalJS("window._bbOnSyncUpdated && window._bbOnSyncUpdated(\(self?.jsonStr(LuminaDB.shared.getSyncStatus()) ?? "{}"));")
+            }
+        }
+
         badgeTimer = Timer.scheduledTimer(withTimeInterval: 60.0, repeats: true) { [weak self] _ in
             self?.updateDockBadge()
         }
         NSApp.activate(ignoringOtherApps: true)
+    }
+
+    func applicationDidBecomeActive(_ notification: Notification) {
+        let now = Date().timeIntervalSince1970
+        guard now - lastActivePullAt >= 12.0 else { return }
+        lastActivePullAt = now
+        DispatchQueue.global(qos: .utility).async { [weak self] in
+            let res = LuminaDB.shared.pullAndMergeFromCloudSync()
+            if (res["merged"] as? Bool) == true {
+                self?.hydrateUI()
+            }
+        }
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
@@ -89,6 +111,7 @@ final class LuminaAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate
     func applicationWillTerminate(_ notification: Notification) {
         AudioEngine.shared.stopPlayback()
         badgeTimer?.invalidate()
+        LuminaDB.shared.pushToCloudSync(immediate: true)
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
@@ -600,7 +623,67 @@ final class LuminaAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate
         case "dismiss_learn_dots_tip":
             _ = LuminaDB.shared.updateState { $0["learn_dots_tip_dismissed"] = true }
 
-        // ---- Local Backup & Vocab Export ----
+        // ---- Cloud Folder Auto-Sync & Local Backup / Vocab Export ----
+        case "sync_now":
+            DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+                let res = LuminaDB.shared.pullAndMergeFromCloudSync(force: true)
+                let ok = (res["ok"] as? Bool) ?? false
+                let prov = (res["provider"] as? String) ?? "云盘"
+                if ok {
+                    let act = (res["action"] as? String) ?? ""
+                    if act == "seeded" {
+                        self?.toast("已在 \(prov) 创建同步库 ✓")
+                    } else {
+                        self?.toast("已通过 \(prov) 完成双向同步 ✓")
+                    }
+                    self?.hydrateUI()
+                } else {
+                    self?.toast("同步未开启或云盘目录不可达，请检查设置")
+                }
+            }
+
+        case "pick_sync_dir":
+            DispatchQueue.main.async { [weak self] in
+                let panel = NSOpenPanel()
+                panel.title = "选择云盘同步目录（iCloud Drive / Google Drive / 任意同步文件夹）"
+                panel.canChooseFiles = false
+                panel.canChooseDirectories = true
+                panel.canCreateDirectories = true
+                panel.allowsMultipleSelection = false
+                let curDir = LuminaDB.shared.getSyncStatus()["dir"] as? String ?? ""
+                if !curDir.isEmpty {
+                    panel.directoryURL = URL(fileURLWithPath: curDir)
+                }
+                if panel.runModal() == .OK, let url = panel.url {
+                    var target = url
+                    if target.lastPathComponent != "Lumina" {
+                        let sub = target.appendingPathComponent("Lumina", isDirectory: true)
+                        if !FileManager.default.fileExists(atPath: target.appendingPathComponent("lumina-sync.sqlite").path) {
+                            target = sub
+                        }
+                    }
+                    LuminaDB.shared.setSyncDir(target.path)
+                    DispatchQueue.global(qos: .userInitiated).async {
+                        _ = LuminaDB.shared.pullAndMergeFromCloudSync(force: true)
+                        let prov = LuminaDB.shared.detectProviderName(for: target.path)
+                        self?.toast("同步目录已切换至 \(prov)/\(target.lastPathComponent) ✓")
+                        self?.hydrateUI()
+                    }
+                }
+            }
+
+        case "toggle_sync":
+            let enabled = (arg1 == "1")
+            LuminaDB.shared.setSyncEnabled(enabled)
+            if enabled {
+                DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+                    _ = LuminaDB.shared.pullAndMergeFromCloudSync(force: true)
+                    self?.hydrateUI()
+                }
+            } else {
+                hydrateUI()
+            }
+
         case "export_backup":
             DispatchQueue.main.async { [weak self] in
                 guard let data = LuminaDB.shared.exportBackupData() else {
@@ -630,6 +713,7 @@ final class LuminaAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate
                 panel.allowsMultipleSelection = false
                 if panel.runModal() == .OK, let url = panel.url {
                     if LuminaDB.shared.importBackupFile(from: url) {
+                        LuminaDB.shared.scheduleCloudPush()
                         self?.toast("备份已恢复 ✓")
                         self?.hydrateUI()
                     } else {
