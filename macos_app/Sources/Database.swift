@@ -1645,14 +1645,39 @@ final class LuminaDB {
             try? FileManager.default.createDirectory(at: syncDirURL, withIntermediateDirectories: true)
             let remoteDBURL = syncDirURL.appendingPathComponent("lumina-sync.sqlite")
             let remoteMetaURL = syncDirURL.appendingPathComponent("sync-meta.json")
+            let remoteStubURL = syncDirURL.appendingPathComponent(".lumina-sync.sqlite.icloud")
+            let remoteMetaStubURL = syncDirURL.appendingPathComponent(".sync-meta.json.icloud")
 
-            // Trigger iCloud Drive download if files are cloud stubs
+            // Trigger iCloud Drive download if files are cloud placeholders (.icloud stubs)
             try? FileManager.default.startDownloadingUbiquitousItem(at: remoteMetaURL)
             try? FileManager.default.startDownloadingUbiquitousItem(at: remoteDBURL)
+            if FileManager.default.fileExists(atPath: remoteMetaStubURL.path) {
+                try? FileManager.default.startDownloadingUbiquitousItem(at: remoteMetaStubURL)
+            }
+            if FileManager.default.fileExists(atPath: remoteStubURL.path) {
+                try? FileManager.default.startDownloadingUbiquitousItem(at: remoteStubURL)
+            }
 
             if !FileManager.default.fileExists(atPath: remoteDBURL.path) {
-                let seeded = pushToCloudSyncLocked()
-                return ["ok": seeded, "merged": false, "action": "seeded", "provider": detectProviderName(for: dir)]
+                if FileManager.default.fileExists(atPath: remoteStubURL.path) {
+                    for _ in 0..<40 {
+                        if FileManager.default.fileExists(atPath: remoteDBURL.path) { break }
+                        Thread.sleep(forTimeInterval: 0.2)
+                    }
+                    if !FileManager.default.fileExists(atPath: remoteDBURL.path) {
+                        return ["ok": false, "merged": false, "action": "icloud_downloading", "provider": detectProviderName(for: dir)]
+                    }
+                } else {
+                    let hasLocalData = queue.sync {
+                        scalarIntLocked("SELECT COUNT(*) FROM decks") > 0 || scalarIntLocked("SELECT COUNT(*) FROM study_time") > 0
+                    }
+                    if hasLocalData {
+                        let seeded = pushToCloudSyncLocked()
+                        return ["ok": seeded, "merged": false, "action": "seeded", "provider": detectProviderName(for: dir)]
+                    } else {
+                        return ["ok": true, "merged": false, "action": "empty_cloud", "provider": detectProviderName(for: dir)]
+                    }
+                }
             }
 
             var remoteUpdatedAt = 0.0
@@ -2005,9 +2030,17 @@ final class LuminaDB {
 
                             let locActive = (locSt["active_deck_id"] as? Int) ?? 0
                             let remActive = (remSt["active_deck_id"] as? Int) ?? 0
-                            if locActive == 0, let mappedActive = deckMap[remActive], mappedActive > 0 {
-                                locSt["active_deck_id"] = mappedActive
-                                stChanged = true
+                            if locActive == 0 {
+                                let mappedActive = (remActive > 0 ? deckMap[remActive] : nil) ?? deckMap.values.min()
+                                if let ma = mappedActive, ma > 0 {
+                                    locSt["active_deck_id"] = ma
+                                    stChanged = true
+                                }
+                                if let remWp = remSt["wallpaper"] as? String, !remWp.isEmpty,
+                                   (locSt["wallpaper"] as? String) != remWp {
+                                    locSt["wallpaper"] = remWp
+                                    stChanged = true
+                                }
                             }
 
                             if stChanged {

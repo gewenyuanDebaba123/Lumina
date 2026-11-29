@@ -797,15 +797,22 @@ final class LuminaAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate
             DispatchQueue.global(qos: .userInitiated).async { [weak self] in
                 let res = LuminaDB.shared.pullAndMergeFromCloudSync(force: true)
                 let ok = (res["ok"] as? Bool) ?? false
+                let merged = (res["merged"] as? Bool) ?? false
+                let act = (res["action"] as? String) ?? ""
                 let prov = (res["provider"] as? String) ?? "云盘"
                 if ok {
-                    let act = (res["action"] as? String) ?? ""
-                    if act == "seeded" {
-                        self?.toast("已在 \(prov) 创建同步库 ✓")
+                    if act == "empty_cloud" {
+                        self?.toast("云盘中暂无词书数据，请先在已有数据的 Mac 上打开新版 Lumina 同步")
+                    } else if act == "seeded" {
+                        self?.toast("已将本机词书与进度上传至 \(prov) ✓")
+                    } else if merged {
+                        self?.toast("已从 \(prov) 同步词书与进度 ✓")
                     } else {
                         self?.toast("已通过 \(prov) 完成双向同步 ✓")
                     }
                     self?.hydrateUI()
+                } else if act == "icloud_downloading" {
+                    self?.toast("iCloud 文件正在下载中，请稍候几秒再点「立即同步」")
                 } else {
                     self?.toast("同步未开启或云盘目录不可达，请检查设置")
                 }
