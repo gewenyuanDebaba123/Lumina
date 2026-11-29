@@ -1,0 +1,4496 @@
+{
+  "swift": {
+    "word": "swift",
+    "syllables": "swift",
+    "ipa": "/swɪft/",
+    "pos": "adj.",
+    "meaning": "快速的",
+    "note": "",
+    "speak": "swift",
+    "example_en": "The government promised a **swift** response to the sudden housing crisis.",
+    "example_cn": "政府承诺对突如其来的住房危机作出迅速回应。",
+    "collocations": [
+      [
+        "a swift response",
+        "迅速的回应"
+      ],
+      [
+        "take swift action",
+        "采取果断迅速的行动"
+      ],
+      [
+        "swift recovery",
+        "快速复苏"
+      ]
+    ],
+    "derivatives": [
+      "swiftly adv. 迅速地",
+      "swiftness n. 迅速，敏捷"
+    ],
+    "synonyms": [
+      "rapid",
+      "prompt",
+      "brisk",
+      "speedy"
+    ]
+  },
+  "sanitation": {
+    "word": "sanitation",
+    "syllables": "san·i·ta·tion",
+    "ipa": "/ˌsænɪˈteɪʃn/",
+    "pos": "n.",
+    "meaning": "公共卫生",
+    "note": "",
+    "speak": "sanitation",
+    "example_en": "Improved **sanitation** and clean drinking water dramatically reduced infectious diseases in cities.",
+    "example_cn": "改善的公共卫生设施和清洁饮用水大幅降低了城市的传染病发病率。",
+    "collocations": [
+      [
+        "public sanitation",
+        "公共卫生"
+      ],
+      [
+        "basic sanitation facilities",
+        "基本卫生设施"
+      ],
+      [
+        "poor sanitation",
+        "卫生条件差"
+      ]
+    ],
+    "derivatives": [
+      "sanitary adj. 卫生的，清洁的",
+      "sanitize v. 给……消毒"
+    ],
+    "synonyms": [
+      "hygiene",
+      "cleanliness",
+      "public health"
+    ]
+  },
+  "domesticate": {
+    "word": "domesticate",
+    "syllables": "do·mes·ti·cate",
+    "ipa": "/dəˈmestɪkeɪt/",
+    "pos": "v.",
+    "meaning": "驯养",
+    "note": "",
+    "speak": "domesticate",
+    "example_en": "Archaeologists believe dogs were the first wild animals that humans managed to **domesticate**.",
+    "example_cn": "考古学家认为，狗是人类最早成功驯养的野生动物。",
+    "collocations": [
+      [
+        "domesticate wild animals",
+        "驯养野生动物"
+      ],
+      [
+        "domesticated crops",
+        "人工栽培的农作物"
+      ]
+    ],
+    "derivatives": [
+      "domestication n. 驯化，驯养",
+      "domestic adj. 家养的；国内的"
+    ],
+    "synonyms": [
+      "tame",
+      "cultivate",
+      "train"
+    ]
+  },
+  "adolescence": {
+    "word": "adolescence",
+    "syllables": "ad·o·les·cence",
+    "ipa": "/ˌædəˈlesns/",
+    "pos": "n.",
+    "meaning": "青春期",
+    "note": "",
+    "speak": "adolescence",
+    "example_en": "Sleep patterns shift noticeably during **adolescence** due to biological changes in the brain.",
+    "example_cn": "由于大脑的生理变化，青春期的睡眠模式会出现明显改变。",
+    "collocations": [
+      [
+        "during adolescence",
+        "在青春期"
+      ],
+      [
+        "early adolescence",
+        "青春期早期"
+      ],
+      [
+        "transition to adolescence",
+        "步入青春期"
+      ]
+    ],
+    "derivatives": [
+      "adolescent n. 青少年 / adj. 青春期的"
+    ],
+    "synonyms": [
+      "teenage years",
+      "youth",
+      "puberty"
+    ]
+  },
+  "hedge": {
+    "word": "hedge",
+    "syllables": "hedge",
+    "ipa": "/hedʒ/",
+    "pos": "n.",
+    "meaning": "篱笆",
+    "note": "",
+    "speak": "hedge",
+    "example_en": "A thick evergreen **hedge** separates the cottage garden from the narrow country lane.",
+    "example_cn": "一道茂密的常青树篱笆把农舍花园和狭窄的乡间小路隔开。",
+    "collocations": [
+      [
+        "a privet hedge",
+        "女贞树篱"
+      ],
+      [
+        "trim the hedge",
+        "修剪篱笆"
+      ],
+      [
+        "hedge against inflation",
+        "对冲通胀风险"
+      ]
+    ],
+    "derivatives": [
+      "hedgerow n. 树篱，灌木篱墙"
+    ],
+    "synonyms": [
+      "fence",
+      "barrier",
+      "hedgerow"
+    ]
+  },
+  "ranch": {
+    "word": "ranch",
+    "syllables": "ranch",
+    "ipa": "/rɑːntʃ/",
+    "pos": "n.",
+    "meaning": "农场",
+    "note": "",
+    "speak": "ranch",
+    "example_en": "Her family has raised cattle on a sprawling **ranch** in Montana for three generations.",
+    "example_cn": "她们家三代人一直在蒙大拿州一座广阔的牧场上养牛。",
+    "collocations": [
+      [
+        "cattle ranch",
+        "养牛场"
+      ],
+      [
+        "run a ranch",
+        "经营农场/牧场"
+      ]
+    ],
+    "derivatives": [
+      "rancher n. 农场主，牧场主",
+      "ranching n. 牧场经营"
+    ],
+    "synonyms": [
+      "farm",
+      "homestead",
+      "pasture"
+    ]
+  },
+  "give rise to": {
+    "word": "give rise to",
+    "syllables": "give rise to",
+    "ipa": "/ɡɪv raɪz tuː/",
+    "pos": "phr.",
+    "meaning": "引起",
+    "note": "",
+    "speak": "give rise to",
+    "example_en": "Rapid urban expansion can **give rise to** severe traffic congestion and air pollution.",
+    "example_cn": "快速的城市扩张可能会引发严重的交通拥堵和空气污染。",
+    "collocations": [
+      [
+        "give rise to concerns",
+        "引起担忧"
+      ],
+      [
+        "give rise to conflict",
+        "引发冲突"
+      ],
+      [
+        "give rise to speculation",
+        "引发猜测"
+      ]
+    ],
+    "derivatives": [
+      "arise v. 产生，出现"
+    ],
+    "synonyms": [
+      "lead to",
+      "result in",
+      "trigger",
+      "cause"
+    ]
+  },
+  "transaction": {
+    "word": "transaction",
+    "syllables": "trans·ac·tion",
+    "ipa": "/trænˈzækʃn/",
+    "pos": "n.",
+    "meaning": "交易",
+    "note": "",
+    "speak": "transaction",
+    "example_en": "Contactless payment systems allow customers to complete a **transaction** in less than a second.",
+    "example_cn": "非接触式支付系统让顾客不到一秒即可完成一笔交易。",
+    "collocations": [
+      [
+        "financial transaction",
+        "金融交易"
+      ],
+      [
+        "online transaction",
+        "线上交易"
+      ],
+      [
+        "transaction fee",
+        "交易手续费"
+      ]
+    ],
+    "derivatives": [
+      "transact v. 办理，交易",
+      "transactional adj. 交易性的"
+    ],
+    "synonyms": [
+      "deal",
+      "exchange",
+      "trade"
+    ]
+  },
+  "deceive": {
+    "word": "deceive",
+    "syllables": "de·ceive",
+    "ipa": "/dɪˈsiːv/",
+    "pos": "v.",
+    "meaning": "欺骗",
+    "note": "",
+    "speak": "deceive",
+    "example_en": "Certain insects use bright colours to **deceive** predators into thinking they are poisonous.",
+    "example_cn": "某些昆虫会利用鲜艳的颜色欺骗捕食者，使其误以为自己有毒。",
+    "collocations": [
+      [
+        "deceive consumers",
+        "欺骗消费者"
+      ],
+      [
+        "deceive oneself",
+        "自欺欺人"
+      ]
+    ],
+    "derivatives": [
+      "deception n. 欺骗",
+      "deceptive adj. 欺骗性的",
+      "deceitful adj. 欺诈的"
+    ],
+    "synonyms": [
+      "mislead",
+      "trick",
+      "fool",
+      "delude"
+    ]
+  },
+  "deceptive": {
+    "word": "deceptive",
+    "syllables": "de·cep·tive",
+    "ipa": "/dɪˈseptɪv/",
+    "pos": "adj.",
+    "meaning": "欺骗性的",
+    "note": "",
+    "speak": "deceptive",
+    "example_en": "The calm surface of the glacial lake can be **deceptive**, hiding freezing currents underneath.",
+    "example_cn": "冰川湖平静的水面可能具有欺骗性，下面暗藏着冰冷的暗流。",
+    "collocations": [
+      [
+        "deceptive appearance",
+        "具有欺骗性的外表"
+      ],
+      [
+        "deceptive advertising",
+        "虚假广告"
+      ]
+    ],
+    "derivatives": [
+      "deceive v. 欺骗",
+      "deceptively adv. 表面上地，具有迷惑性地",
+      "deception n. 欺骗"
+    ],
+    "synonyms": [
+      "misleading",
+      "illusory",
+      "tricky"
+    ]
+  },
+  "stoneware": {
+    "word": "stoneware",
+    "syllables": "stone·ware",
+    "ipa": "/ˈstəʊnweə(r)/",
+    "pos": "n.",
+    "meaning": "石器",
+    "note": "",
+    "speak": "stoneware",
+    "example_en": "Fired at high temperatures, **stoneware** was durable enough to store grain and wine for decades.",
+    "example_cn": "经高温烧制的石器陶器十分耐用，足以储存谷物和葡萄酒数十年。",
+    "collocations": [
+      [
+        "glazed stoneware",
+        "上釉石器"
+      ],
+      [
+        "stoneware vessels",
+        "石器容器"
+      ]
+    ],
+    "derivatives": [
+      "earthenware n. 陶器",
+      "porcelain n. 瓷器"
+    ],
+    "synonyms": [
+      "ceramic",
+      "pottery",
+      "crockery"
+    ]
+  },
+  "parasite": {
+    "word": "parasite",
+    "syllables": "par·a·site",
+    "ipa": "/ˈpærəsaɪt/",
+    "pos": "n.",
+    "meaning": "寄生虫",
+    "note": "",
+    "speak": "parasite",
+    "example_en": "The study examines how a tiny marine **parasite** alters the behaviour of its host fish.",
+    "example_cn": "这项研究探讨了一种微小的海洋寄生虫如何改变宿主鱼类的行为。",
+    "collocations": [
+      [
+        "host and parasite",
+        "宿主与寄生虫"
+      ],
+      [
+        "intestinal parasite",
+        "肠道寄生虫"
+      ]
+    ],
+    "derivatives": [
+      "parasitic adj. 寄生的",
+      "parasitism n. 寄生现象"
+    ],
+    "synonyms": [
+      "leech",
+      "pest",
+      "freeloader"
+    ]
+  },
+  "bead": {
+    "word": "bead",
+    "syllables": "bead",
+    "ipa": "/biːd/",
+    "pos": "n.",
+    "meaning": "珠子",
+    "note": "",
+    "speak": "bead",
+    "example_en": "Excavations uncovered glass **beads** that served as an early form of trade currency.",
+    "example_cn": "考古发掘出了玻璃珠子，它们曾被用作早期的贸易货币。",
+    "collocations": [
+      [
+        "glass beads",
+        "玻璃珠"
+      ],
+      [
+        "a string of beads",
+        "一串珠子"
+      ],
+      [
+        "beads of sweat",
+        "汗珠"
+      ]
+    ],
+    "derivatives": [
+      "beaded adj. 缀满珠子的"
+    ],
+    "synonyms": [
+      "pellet",
+      "droplet",
+      "pearl"
+    ]
+  },
+  "meadow": {
+    "word": "meadow",
+    "syllables": "mead·ow",
+    "ipa": "/ˈmedəʊ/",
+    "pos": "n.",
+    "meaning": "草原",
+    "note": "",
+    "speak": "meadow",
+    "example_en": "Wildflowers bloomed across the alpine **meadow**, attracting dozens of native bee species.",
+    "example_cn": "野花在高山草甸上盛开，吸引了数十种本土蜜蜂。",
+    "collocations": [
+      [
+        "alpine meadow",
+        "高山草甸"
+      ],
+      [
+        "flower meadow",
+        "花海草原"
+      ],
+      [
+        "lush meadow",
+        "茂密的草地"
+      ]
+    ],
+    "derivatives": [
+      "meadowland n. 草地，牧场"
+    ],
+    "synonyms": [
+      "grassland",
+      "pasture",
+      "field"
+    ]
+  },
+  "prairie": {
+    "word": "prairie",
+    "syllables": "prai·rie",
+    "ipa": "/ˈpreəri/",
+    "pos": "n.",
+    "meaning": "大草原",
+    "note": "",
+    "speak": "prairie",
+    "example_en": "Millions of bison once roamed freely across the North American **prairie**.",
+    "example_cn": "数百万头野牛曾经在北美大草原上自由驰骋。",
+    "collocations": [
+      [
+        "North American prairie",
+        "北美大草原"
+      ],
+      [
+        "prairie grassland",
+        "大草原草地"
+      ]
+    ],
+    "derivatives": [
+      "prairie dog n. 草原犬鼠"
+    ],
+    "synonyms": [
+      "plains",
+      "steppe",
+      "savanna"
+    ]
+  },
+  "assault": {
+    "word": "assault",
+    "syllables": "as·sault",
+    "ipa": "/əˈsɔːlt/",
+    "pos": "n. / v.",
+    "meaning": "袭击",
+    "note": "",
+    "speak": "assault",
+    "example_en": "The fortress withstood a months-long **assault** before its food supplies finally ran out.",
+    "example_cn": "这座堡垒抵御了长达数月的袭击，直到粮食最终耗尽。",
+    "collocations": [
+      [
+        "launch an assault",
+        "发动袭击"
+      ],
+      [
+        "under assault",
+        "遭到攻击"
+      ],
+      [
+        "assault on the environment",
+        "对环境的破坏"
+      ]
+    ],
+    "derivatives": [
+      "assailant n. 袭击者"
+    ],
+    "synonyms": [
+      "attack",
+      "onslaught",
+      "strike"
+    ]
+  },
+  "aristocrat": {
+    "word": "aristocrat",
+    "syllables": "ar·is·to·crat",
+    "ipa": "/ˈærɪstəkræt/",
+    "pos": "n.",
+    "meaning": "贵族",
+    "note": "",
+    "speak": "aristocrat",
+    "example_en": "In eighteenth-century Europe, portraits were commissioned primarily by wealthy **aristocrats**.",
+    "example_cn": "在18世纪的欧洲，肖像画主要由富有的贵族委托绘制。",
+    "collocations": [
+      [
+        "wealthy aristocrat",
+        "富有的贵族"
+      ],
+      [
+        "landed aristocrat",
+        "有土地的贵族"
+      ]
+    ],
+    "derivatives": [
+      "aristocracy n. 贵族阶层",
+      "aristocratic adj. 贵族的"
+    ],
+    "synonyms": [
+      "noble",
+      "nobleman",
+      "patrician"
+    ]
+  },
+  "academy": {
+    "word": "academy",
+    "syllables": "a·cad·e·my",
+    "ipa": "/əˈkædəmi/",
+    "pos": "n.",
+    "meaning": "学院",
+    "note": "",
+    "speak": "academy",
+    "example_en": "Founded in 1660, the Royal **Academy** played a central role in advancing experimental science.",
+    "example_cn": "成立于1660年的皇家学院在推动实验科学发展方面发挥了核心作用。",
+    "collocations": [
+      [
+        "military academy",
+        "军事学院"
+      ],
+      [
+        "academy of sciences",
+        "科学院"
+      ]
+    ],
+    "derivatives": [
+      "academic adj. 学术的 / n. 学者",
+      "academia n. 学术界"
+    ],
+    "synonyms": [
+      "institute",
+      "college",
+      "conservatory"
+    ]
+  },
+  "prestigious": {
+    "word": "prestigious",
+    "syllables": "pres·ti·gious",
+    "ipa": "/preˈstɪdʒəs/",
+    "pos": "adj.",
+    "meaning": "有声望的",
+    "note": "",
+    "speak": "prestigious",
+    "example_en": "Winning the **prestigious** architectural prize opened doors to major international projects.",
+    "example_cn": "赢得这项享有盛誉的建筑奖项为承接重大国际项目打开了大门。",
+    "collocations": [
+      [
+        "prestigious university",
+        "著名学府"
+      ],
+      [
+        "prestigious award",
+        "享有声望的奖项"
+      ]
+    ],
+    "derivatives": [
+      "prestige n. 声望，威信"
+    ],
+    "synonyms": [
+      "renowned",
+      "esteemed",
+      "distinguished",
+      "eminent"
+    ]
+  },
+  "ideologically": {
+    "word": "ideologically",
+    "syllables": "i·de·o·log·i·cal·ly",
+    "ipa": "/ˌaɪdiəˈlɒdʒɪkli/",
+    "pos": "adv.",
+    "meaning": "意识形态上",
+    "note": "",
+    "speak": "ideologically",
+    "example_en": "The two newspapers covered the same policy from **ideologically** opposed viewpoints.",
+    "example_cn": "这两家报纸从意识形态对立的立场报道了同一项政策。",
+    "collocations": [
+      [
+        "ideologically driven",
+        "受意识形态驱动的"
+      ],
+      [
+        "ideologically opposed",
+        "意识形态对立的"
+      ]
+    ],
+    "derivatives": [
+      "ideology n. 意识形态",
+      "ideological adj. 意识形态的"
+    ],
+    "synonyms": [
+      "politically",
+      "philosophically",
+      "doctrinally"
+    ]
+  },
+  "innovative = original": {
+    "word": "innovative = original",
+    "syllables": "in·no·va·tive",
+    "ipa": "/ˈɪnəveɪtɪv/",
+    "pos": "adj.",
+    "meaning": "创新的",
+    "note": "",
+    "speak": "innovative, original",
+    "example_en": "Small startups often outperform giants by introducing **innovative** solutions to old problems.",
+    "example_cn": "小型初创企业常常通过为老问题提供创新方案而超越行业巨头。",
+    "collocations": [
+      [
+        "innovative approach",
+        "创新方法"
+      ],
+      [
+        "innovative design",
+        "原创设计"
+      ],
+      [
+        "original thinking",
+        "独创性思维"
+      ]
+    ],
+    "derivatives": [
+      "innovate v. 创新",
+      "innovation n. 创新",
+      "originality n. 原创性"
+    ],
+    "synonyms": [
+      "original",
+      "creative",
+      "groundbreaking",
+      "inventive"
+    ]
+  },
+  "break down": {
+    "word": "break down",
+    "syllables": "break down",
+    "ipa": "/breɪk daʊn/",
+    "pos": "phr.",
+    "meaning": "分解",
+    "note": "",
+    "speak": "break down",
+    "example_en": "Certain soil bacteria can **break down** plastic polymers into harmless organic compounds.",
+    "example_cn": "某些土壤细菌能够将塑料聚合物分解成无害的有机化合物。",
+    "collocations": [
+      [
+        "break down waste",
+        "分解废物"
+      ],
+      [
+        "break down barriers",
+        "打破壁垒"
+      ],
+      [
+        "break down complex data",
+        "拆解复杂数据"
+      ]
+    ],
+    "derivatives": [
+      "breakdown n. 分解；故障；细分"
+    ],
+    "synonyms": [
+      "decompose",
+      "disintegrate",
+      "analyse"
+    ]
+  },
+  "civilization": {
+    "word": "civilization",
+    "syllables": "civ·i·li·za·tion",
+    "ipa": "/ˌsɪvəlaɪˈzeɪʃn/",
+    "pos": "n.",
+    "meaning": "文明",
+    "note": "",
+    "speak": "civilization",
+    "example_en": "Reliable irrigation networks were vital to the rise of ancient Mesopotamian **civilization**.",
+    "example_cn": "可靠的灌溉系统对古美索不达米亚文明的兴起至关重要。",
+    "collocations": [
+      [
+        "ancient civilization",
+        "古代文明"
+      ],
+      [
+        "human civilization",
+        "人类文明"
+      ],
+      [
+        "collapse of civilization",
+        "文明的衰落"
+      ]
+    ],
+    "derivatives": [
+      "civilize v. 使开化",
+      "civilized adj. 文明的"
+    ],
+    "synonyms": [
+      "culture",
+      "society",
+      "era"
+    ]
+  },
+  "progress": {
+    "word": "progress",
+    "syllables": "prog·ress",
+    "ipa": "/ˈprəʊɡres/",
+    "pos": "n. / v.",
+    "meaning": "进步",
+    "note": "",
+    "speak": "progress",
+    "example_en": "Despite recent **progress** in battery technology, long-haul electric flight remains challenging.",
+    "example_cn": "尽管电池技术近期取得了进步，但远程电动飞行仍然面临挑战。",
+    "collocations": [
+      [
+        "make steady progress",
+        "取得稳步进展"
+      ],
+      [
+        "scientific progress",
+        "科学进步"
+      ],
+      [
+        "in progress",
+        "进行中"
+      ]
+    ],
+    "derivatives": [
+      "progressive adj. 渐进的；进步的",
+      "progression n. 发展，演进"
+    ],
+    "synonyms": [
+      "advancement",
+      "development",
+      "headway"
+    ]
+  },
+  "conspicuous": {
+    "word": "conspicuous",
+    "syllables": "con·spic·u·ous",
+    "ipa": "/kənˈspɪkjuəs/",
+    "pos": "adj.",
+    "meaning": "明显的",
+    "note": "",
+    "speak": "conspicuous",
+    "example_en": "Male peacocks display **conspicuous** tail feathers to attract mates despite higher predation risk.",
+    "example_cn": "雄孔雀展示显眼的尾羽以吸引配偶，尽管这会增加被捕食的风险。",
+    "collocations": [
+      [
+        "conspicuous consumption",
+        "炫耀性消费"
+      ],
+      [
+        "conspicuous by its absence",
+        "因缺席而格外引人注目"
+      ]
+    ],
+    "derivatives": [
+      "conspicuously adv. 明显地",
+      "inconspicuous adj. 不起眼的"
+    ],
+    "synonyms": [
+      "noticeable",
+      "prominent",
+      "obvious",
+      "striking"
+    ]
+  },
+  "rudimentary": {
+    "word": "rudimentary",
+    "syllables": "ru·di·men·ta·ry",
+    "ipa": "/ˌruːdɪˈmentri/",
+    "pos": "adj.",
+    "meaning": "基础的",
+    "note": "",
+    "speak": "rudimentary",
+    "example_en": "Early telescopes were **rudimentary** instruments, yet they transformed our view of the cosmos.",
+    "example_cn": "早期的望远镜虽然是基础简陋的仪器，却彻底改变了我们对宇宙的认知。",
+    "collocations": [
+      [
+        "rudimentary tools",
+        "简陋/基础的工具"
+      ],
+      [
+        "rudimentary knowledge",
+        "初步的知识"
+      ],
+      [
+        "rudimentary skills",
+        "基本技能"
+      ]
+    ],
+    "derivatives": [
+      "rudiments n. 基础知识，入门"
+    ],
+    "synonyms": [
+      "basic",
+      "elementary",
+      "primitive",
+      "fundamental"
+    ]
+  },
+  "compulsory": {
+    "word": "compulsory",
+    "syllables": "com·pul·so·ry",
+    "ipa": "/kəmˈpʌlsəri/",
+    "pos": "adj.",
+    "meaning": "强制的",
+    "note": "",
+    "speak": "compulsory",
+    "example_en": "Full-time schooling became **compulsory** for children under fourteen in the late nineteenth century.",
+    "example_cn": "十九世纪末，十四岁以下儿童接受全日制教育成为强制规定。",
+    "collocations": [
+      [
+        "compulsory education",
+        "义务教育"
+      ],
+      [
+        "compulsory attendance",
+        "强制出勤"
+      ],
+      [
+        "make sth compulsory",
+        "规定某事为强制性"
+      ]
+    ],
+    "derivatives": [
+      "compulsion n. 强制；冲动",
+      "compel v. 强迫"
+    ],
+    "synonyms": [
+      "mandatory",
+      "obligatory",
+      "required"
+    ]
+  },
+  "homogeneity": {
+    "word": "homogeneity",
+    "syllables": "ho·mo·ge·ne·i·ty",
+    "ipa": "/ˌhɒmədʒəˈniːəti/",
+    "pos": "n.",
+    "meaning": "同质",
+    "note": "",
+    "speak": "homogeneity",
+    "example_en": "Globalization has raised concerns about the growing cultural **homogeneity** of major cities.",
+    "example_cn": "全球化引发了人们对大城市日益加剧的文化同质化的担忧。",
+    "collocations": [
+      [
+        "cultural homogeneity",
+        "文化同质性"
+      ],
+      [
+        "genetic homogeneity",
+        "基因同质性"
+      ]
+    ],
+    "derivatives": [
+      "homogeneous adj. 同质的",
+      "homogenize v. 使均质化"
+    ],
+    "synonyms": [
+      "uniformity",
+      "sameness",
+      "consistency"
+    ]
+  },
+  "compatible": {
+    "word": "compatible",
+    "syllables": "com·pat·i·ble",
+    "ipa": "/kəmˈpætəbl/",
+    "pos": "adj.",
+    "meaning": "兼容的",
+    "note": "",
+    "speak": "compatible",
+    "example_en": "Economic growth must be made **compatible** with long-term environmental conservation.",
+    "example_cn": "经济增长必须与长期的环境保护相兼容。",
+    "collocations": [
+      [
+        "be compatible with",
+        "与……兼容/相符"
+      ],
+      [
+        "mutually compatible",
+        "相互兼容的"
+      ]
+    ],
+    "derivatives": [
+      "compatibility n. 兼容性",
+      "incompatible adj. 不兼容的"
+    ],
+    "synonyms": [
+      "consistent",
+      "harmonious",
+      "well-matched"
+    ]
+  },
+  "modification": {
+    "word": "modification",
+    "syllables": "mod·i·fi·ca·tion",
+    "ipa": "/ˌmɒdɪfɪˈkeɪʃn/",
+    "pos": "n.",
+    "meaning": "修改",
+    "note": "",
+    "speak": "modification",
+    "example_en": "With a few minor **modifications**, the existing bridge can safely carry light rail trains.",
+    "example_cn": "经过几处微小的修改，现有桥梁就能安全承载轻轨列车。",
+    "collocations": [
+      [
+        "genetic modification",
+        "基因改造"
+      ],
+      [
+        "minor modification",
+        "小幅修改"
+      ],
+      [
+        "undergo modification",
+        "经历改动"
+      ]
+    ],
+    "derivatives": [
+      "modify v. 修改，调整",
+      "modified adj. 改良的"
+    ],
+    "synonyms": [
+      "alteration",
+      "adjustment",
+      "revision",
+      "adaptation"
+    ]
+  },
+  "be at the mercy of": {
+    "word": "be at the mercy of",
+    "syllables": "be at the mercy of",
+    "ipa": "/biː æt ðə ˈmɜːsi ɒv/",
+    "pos": "phr.",
+    "meaning": "受制于",
+    "note": "",
+    "speak": "be at the mercy of",
+    "example_en": "Before modern weather forecasting, sailors were entirely **at the mercy of** sudden storms.",
+    "example_cn": "在现代天气预报出现之前，水手们完全受制于突如其来的风暴。",
+    "collocations": [
+      [
+        "at the mercy of nature",
+        "受制于大自然"
+      ],
+      [
+        "at the mercy of market forces",
+        "受市场力量摆布"
+      ]
+    ],
+    "derivatives": [
+      "merciful adj. 仁慈的",
+      "merciless adj. 无情的"
+    ],
+    "synonyms": [
+      "vulnerable to",
+      "controlled by",
+      "helpless before"
+    ]
+  },
+  "stay put": {
+    "word": "stay put",
+    "syllables": "stay put",
+    "ipa": "/steɪ pʊt/",
+    "pos": "phr.",
+    "meaning": "待在原地",
+    "note": "",
+    "speak": "stay put",
+    "example_en": "During the blizzard, hikers were advised to **stay put** inside the shelter until visibility improved.",
+    "example_cn": "暴风雪期间，徒步者被建议待在避难所原地不动，直到能见度好转。",
+    "collocations": [
+      [
+        "stay put for now",
+        "暂时待在原地"
+      ],
+      [
+        "refuse to stay put",
+        "不愿原地不动"
+      ]
+    ],
+    "derivatives": [],
+    "synonyms": [
+      "remain in place",
+      "stay still",
+      "not move"
+    ]
+  },
+  "lethargy": {
+    "word": "lethargy",
+    "syllables": "leth·ar·gy",
+    "ipa": "/ˈleθədʒi/",
+    "pos": "n.",
+    "meaning": "无精打采",
+    "note": "",
+    "speak": "lethargy",
+    "example_en": "Prolonged iron deficiency often causes persistent fatigue and **lethargy**.",
+    "example_cn": "长期缺铁往往会导致持续疲劳和无精打采。",
+    "collocations": [
+      [
+        "feelings of lethargy",
+        "萎靡不振的感觉"
+      ],
+      [
+        "sink into lethargy",
+        "陷入倦怠"
+      ]
+    ],
+    "derivatives": [
+      "lethargic adj. 无精打采的，昏昏欲睡的"
+    ],
+    "synonyms": [
+      "sluggishness",
+      "apathy",
+      "fatigue",
+      "listlessness"
+    ]
+  },
+  "presumably": {
+    "word": "presumably",
+    "syllables": "pre·sum·a·bly",
+    "ipa": "/prɪˈzjuːməbli/",
+    "pos": "adv.",
+    "meaning": "大概；可能",
+    "note": "",
+    "speak": "presumably",
+    "example_en": "The site was abandoned around 1200 BCE, **presumably** after a prolonged drought.",
+    "example_cn": "该遗址大约在公元前1200年被废弃，大概是经历了一场长期干旱之后。",
+    "collocations": [
+      [
+        "presumably because",
+        "大概是因为"
+      ],
+      [
+        "presumably intended for",
+        "据推测是用于"
+      ]
+    ],
+    "derivatives": [
+      "presume v. 推测，假定",
+      "presumption n. 假定"
+    ],
+    "synonyms": [
+      "probably",
+      "supposedly",
+      "apparently",
+      "likely"
+    ]
+  },
+  "still": {
+    "word": "still",
+    "syllables": "still",
+    "ipa": "/stɪl/",
+    "pos": "adj. / adv.",
+    "meaning": "静止的（地）",
+    "note": "",
+    "speak": "still",
+    "example_en": "The photographer waited until the water became completely **still** to capture the reflection.",
+    "example_cn": "摄影师一直等到水面完全静止，才拍下清晰的倒影。",
+    "collocations": [
+      [
+        "stand still",
+        "站着不动"
+      ],
+      [
+        "still water",
+        "静水"
+      ],
+      [
+        "keep still",
+        "保持静止"
+      ]
+    ],
+    "derivatives": [
+      "stillness n. 静止，寂静"
+    ],
+    "synonyms": [
+      "motionless",
+      "stationary",
+      "calm",
+      "static"
+    ]
+  },
+  "nocturnal": {
+    "word": "nocturnal",
+    "syllables": "noc·tur·nal",
+    "ipa": "/nɒkˈtɜːnl/",
+    "pos": "adj.",
+    "meaning": "夜行的",
+    "note": "",
+    "speak": "nocturnal",
+    "example_en": "Owls and bats are **nocturnal** creatures that rely on keen hearing rather than daylight vision.",
+    "example_cn": "猫头鹰和蝙蝠是夜行动物，它们依赖敏锐的听觉而非日光视力。",
+    "collocations": [
+      [
+        "nocturnal animals",
+        "夜行动物"
+      ],
+      [
+        "nocturnal habits",
+        "夜间活动习性"
+      ]
+    ],
+    "derivatives": [
+      "diurnal adj. 昼行的，白昼的（反义词）"
+    ],
+    "synonyms": [
+      "night-active",
+      "nightly",
+      "crepuscular"
+    ]
+  },
+  "pragmatic": {
+    "word": "pragmatic",
+    "syllables": "prag·mat·ic",
+    "ipa": "/præɡˈmætɪk/",
+    "pos": "adj.",
+    "meaning": "实用的；实际的",
+    "note": "",
+    "speak": "pragmatic",
+    "example_en": "City planners took a **pragmatic** approach, upgrading bus lanes before building a costly metro.",
+    "example_cn": "城市规划者采取了务实的做法，在修建昂贵的地铁前先升级公交专用道。",
+    "collocations": [
+      [
+        "pragmatic approach",
+        "务实的方法"
+      ],
+      [
+        "pragmatic solution",
+        "切实可行的方案"
+      ]
+    ],
+    "derivatives": [
+      "pragmatism n. 实用主义",
+      "pragmatically adv. 务实地"
+    ],
+    "synonyms": [
+      "practical",
+      "realistic",
+      "sensible",
+      "down-to-earth"
+    ]
+  },
+  "thanks to": {
+    "word": "thanks to",
+    "syllables": "thanks to",
+    "ipa": "/θæŋks tuː/",
+    "pos": "phr.",
+    "meaning": "由于",
+    "note": "",
+    "speak": "thanks to",
+    "example_en": "**Thanks to** satellite imaging, researchers can now track deforestation in real time.",
+    "example_cn": "由于有了卫星成像技术，研究人员现在可以实时追踪森林砍伐情况。",
+    "collocations": [
+      [
+        "thanks to advances in",
+        "多亏了……的进步"
+      ],
+      [
+        "thanks to the efforts of",
+        "归功于……的努力"
+      ]
+    ],
+    "derivatives": [],
+    "synonyms": [
+      "owing to",
+      "due to",
+      "because of",
+      "as a result of"
+    ]
+  },
+  "plunge": {
+    "word": "plunge",
+    "syllables": "plunge",
+    "ipa": "/plʌndʒ/",
+    "pos": "v. / n.",
+    "meaning": "猛冲",
+    "note": "",
+    "speak": "plunge",
+    "example_en": "Winter temperatures in the valley can **plunge** below minus twenty degrees overnight.",
+    "example_cn": "山谷中的冬季气温可能在一夜之间骤降至零下二十度以下。",
+    "collocations": [
+      [
+        "plunge into water",
+        "猛冲入水中"
+      ],
+      [
+        "prices plunge",
+        "价格暴跌"
+      ],
+      [
+        "take the plunge",
+        "迈出冒险一步"
+      ]
+    ],
+    "derivatives": [
+      "plunging adj. 骤降的；陡峭的"
+    ],
+    "synonyms": [
+      "dive",
+      "plummet",
+      "drop sharply",
+      "dash"
+    ]
+  },
+  "conceive": {
+    "word": "conceive",
+    "syllables": "con·ceive",
+    "ipa": "/kənˈsiːv/",
+    "pos": "v.",
+    "meaning": "构思，怀孕",
+    "note": "",
+    "speak": "conceive",
+    "example_en": "The architect first **conceived** the museum as a series of floating glass pavilions.",
+    "example_cn": "建筑师最初将这座博物馆构思为一系列漂浮的玻璃展馆。",
+    "collocations": [
+      [
+        "conceive an idea",
+        "构思一个想法"
+      ],
+      [
+        "hard to conceive",
+        "难以想象"
+      ],
+      [
+        "conceive a child",
+        "怀孕"
+      ]
+    ],
+    "derivatives": [
+      "concept n. 概念",
+      "conception n. 构想；受孕",
+      "conceivable adj. 可想象的"
+    ],
+    "synonyms": [
+      "envision",
+      "devise",
+      "imagine",
+      "formulate"
+    ]
+  },
+  "strait": {
+    "word": "strait",
+    "syllables": "strait",
+    "ipa": "/streɪt/",
+    "pos": "n.",
+    "meaning": "海峡",
+    "note": "",
+    "speak": "strait",
+    "example_en": "Cargo ships must navigate the narrow **strait** connecting the two inland seas.",
+    "example_cn": "货船必须驶过连接这两片内海的狭窄海峡。",
+    "collocations": [
+      [
+        "Bering Strait",
+        "白令海峡"
+      ],
+      [
+        "in dire straits",
+        "陷入困境"
+      ]
+    ],
+    "derivatives": [],
+    "synonyms": [
+      "channel",
+      "passage",
+      "sound",
+      "narrows"
+    ]
+  },
+  "detect": {
+    "word": "detect",
+    "syllables": "de·tect",
+    "ipa": "/dɪˈtekt/",
+    "pos": "v.",
+    "meaning": "察觉",
+    "note": "",
+    "speak": "detect",
+    "example_en": "New optical sensors can **detect** trace amounts of pollutants in drinking water.",
+    "example_cn": "新型光学传感器能够察觉饮用水中极微量的污染物。",
+    "collocations": [
+      [
+        "detect changes",
+        "察觉变化"
+      ],
+      [
+        "detect early signs",
+        "发现早期迹象"
+      ]
+    ],
+    "derivatives": [
+      "detection n. 检测，察觉",
+      "detector n. 探测器",
+      "detectable adj. 可察觉的"
+    ],
+    "synonyms": [
+      "spot",
+      "identify",
+      "discern",
+      "perceive"
+    ]
+  },
+  "conducive": {
+    "word": "conducive",
+    "syllables": "con·du·cive",
+    "ipa": "/kənˈdjuːsɪv/",
+    "pos": "adj.",
+    "meaning": "有助的",
+    "note": "",
+    "speak": "conducive",
+    "example_en": "Quiet, well-lit rooms are far more **conducive** to deep concentration than open offices.",
+    "example_cn": "安静、采光良好的房间比开放式办公室更有助于深度专注。",
+    "collocations": [
+      [
+        "be conducive to",
+        "有助于……"
+      ],
+      [
+        "conducive environment",
+        "有利的环境"
+      ]
+    ],
+    "derivatives": [],
+    "synonyms": [
+      "favorable",
+      "helpful",
+      "beneficial",
+      "promotive"
+    ]
+  },
+  "favorable": {
+    "word": "favorable",
+    "syllables": "fa·vor·a·ble",
+    "ipa": "/ˈfeɪvərəbl/",
+    "pos": "adj.",
+    "meaning": "有利的",
+    "note": "",
+    "speak": "favorable",
+    "example_en": "Mild springs and **favorable** rainfall produced the strongest harvest in twenty years.",
+    "example_cn": "温和的春季和有利的降雨带来了二十年来最好的收成。",
+    "collocations": [
+      [
+        "favorable conditions",
+        "有利条件"
+      ],
+      [
+        "favorable impression",
+        "好印象"
+      ],
+      [
+        "favorable outcome",
+        "理想的结果"
+      ]
+    ],
+    "derivatives": [
+      "favour/favor n. 偏爱；帮助",
+      "unfavourable adj. 不利的"
+    ],
+    "synonyms": [
+      "advantageous",
+      "beneficial",
+      "conducive",
+      "positive"
+    ]
+  },
+  "ice-free corridor": {
+    "word": "ice-free corridor",
+    "syllables": "ice-free cor·ri·dor",
+    "ipa": "/ˌaɪs friː ˈkɒrɪdɔː(r)/",
+    "pos": "n. phr.",
+    "meaning": "无冰的走廊",
+    "note": "",
+    "speak": "ice-free corridor",
+    "example_en": "Early migrants may have travelled south through an **ice-free corridor** between retreating glaciers.",
+    "example_cn": "早期迁徙者可能是穿过消退冰川之间一条无冰的走廊向南迁移的。",
+    "collocations": [
+      [
+        "inland ice-free corridor",
+        "内陆无冰走廊"
+      ],
+      [
+        "migration corridor",
+        "迁徙通道"
+      ]
+    ],
+    "derivatives": [],
+    "synonyms": [
+      "open passage",
+      "glacier-free route"
+    ]
+  },
+  "mapped": {
+    "word": "mapped",
+    "syllables": "mapped",
+    "ipa": "/mæpt/",
+    "pos": "v. / adj.",
+    "meaning": "映射",
+    "note": "",
+    "speak": "mapped",
+    "example_en": "Less than a quarter of the global ocean floor has been **mapped** in high resolution.",
+    "example_cn": "全球海底仅有不到四分之一被绘制成高分辨率地图。",
+    "collocations": [
+      [
+        "be mapped onto",
+        "映射到……上"
+      ],
+      [
+        "mapped out in detail",
+        "详细规划/标绘"
+      ]
+    ],
+    "derivatives": [
+      "map v. 绘制地图；映射",
+      "mapping n. 测绘；映射"
+    ],
+    "synonyms": [
+      "charted",
+      "plotted",
+      "projected"
+    ]
+  },
+  "rugged": {
+    "word": "rugged",
+    "syllables": "rug·ged",
+    "ipa": "/ˈrʌɡɪd/",
+    "pos": "adj.",
+    "meaning": "崎岖",
+    "note": "",
+    "speak": "rugged",
+    "example_en": "The expedition crossed **rugged** mountain terrain that no wheeled vehicle could traverse.",
+    "example_cn": "探险队穿越了任何轮式车辆都无法通行的崎岖山地地形。",
+    "collocations": [
+      [
+        "rugged coastline",
+        "崎岖的海岸线"
+      ],
+      [
+        "rugged terrain",
+        "崎岖地形"
+      ],
+      [
+        "rugged design",
+        "坚固耐用的设计"
+      ]
+    ],
+    "derivatives": [
+      "ruggedness n. 崎岖；坚固"
+    ],
+    "synonyms": [
+      "uneven",
+      "rocky",
+      "jagged",
+      "rough"
+    ]
+  },
+  "scantiest": {
+    "word": "scantiest",
+    "syllables": "scant·i·est",
+    "ipa": "/ˈskæntiɪst/",
+    "pos": "adj.",
+    "meaning": "最缺乏的，最少的（原文档：缺乏，吝啬）",
+    "note": "原形 scanty（缺乏的、不足的）的最高级",
+    "speak": "scantiest",
+    "example_en": "Historians reconstructed the trade route from the **scantiest** archaeological evidence.",
+    "example_cn": "历史学家凭着最为匮乏的考古证据重建了这条贸易路线。",
+    "collocations": [
+      [
+        "the scantiest evidence",
+        "极度匮乏的证据"
+      ],
+      [
+        "scanty resources",
+        "稀缺的资源"
+      ]
+    ],
+    "derivatives": [
+      "scanty adj. 缺乏的，不足的",
+      "scant adj. 极少的"
+    ],
+    "synonyms": [
+      "meagrest",
+      "sparsest",
+      "minimal",
+      "insufficient"
+    ]
+  },
+  "nonverbal": {
+    "word": "nonverbal",
+    "syllables": "non·ver·bal",
+    "ipa": "/ˌnɒnˈvɜːbl/",
+    "pos": "adj.",
+    "meaning": "非语言的",
+    "note": "",
+    "speak": "nonverbal",
+    "example_en": "Over half of emotional meaning in conversation is conveyed through **nonverbal** cues.",
+    "example_cn": "对话中超过一半的情感含义是通过非语言线索传递的。",
+    "collocations": [
+      [
+        "nonverbal communication",
+        "非语言交际"
+      ],
+      [
+        "nonverbal cues",
+        "非语言信号"
+      ]
+    ],
+    "derivatives": [
+      "verbal adj. 言语的，口头的"
+    ],
+    "synonyms": [
+      "unspoken",
+      "gestural",
+      "wordless"
+    ]
+  },
+  "gestures": {
+    "word": "gestures",
+    "syllables": "ges·tures",
+    "ipa": "/ˈdʒestʃəz/",
+    "pos": "n.",
+    "meaning": "手势",
+    "note": "",
+    "speak": "gestures",
+    "example_en": "Speakers naturally use hand **gestures** to emphasize key ideas and guide listeners' attention.",
+    "example_cn": "演讲者会自然地使用手势来强调重点并引导听众注意力。",
+    "collocations": [
+      [
+        "hand gestures",
+        "手势"
+      ],
+      [
+        "a goodwill gesture",
+        "善意的表示"
+      ],
+      [
+        "expressive gestures",
+        "富有表现力的手势"
+      ]
+    ],
+    "derivatives": [
+      "gesture v. 做手势",
+      "gestural adj. 手势的"
+    ],
+    "synonyms": [
+      "signals",
+      "motions",
+      "signs"
+    ]
+  },
+  "betray": {
+    "word": "betray",
+    "syllables": "be·tray",
+    "ipa": "/bɪˈtreɪ/",
+    "pos": "v.",
+    "meaning": "背叛",
+    "note": "",
+    "speak": "betray",
+    "example_en": "A brief flicker of hesitation in his voice **betrayed** his underlying nervousness.",
+    "example_cn": "他声音中一闪而过的犹豫流露/出卖了他内心的紧张。",
+    "collocations": [
+      [
+        "betray one's trust",
+        "辜负信任"
+      ],
+      [
+        "betray emotion",
+        "无意中流露情感"
+      ]
+    ],
+    "derivatives": [
+      "betrayal n. 背叛，出卖"
+    ],
+    "synonyms": [
+      "deceive",
+      "reveal",
+      "give away",
+      "let down"
+    ]
+  },
+  "innate": {
+    "word": "innate",
+    "syllables": "in·nate",
+    "ipa": "/ɪˈneɪt/",
+    "pos": "adj.",
+    "meaning": "先天，固有",
+    "note": "",
+    "speak": "innate",
+    "example_en": "Linguists debate whether humans possess an **innate** capacity for grammatical structure.",
+    "example_cn": "语言学家争论人类是否天生具备掌握语法结构的固有能力。",
+    "collocations": [
+      [
+        "innate ability",
+        "天生的能力"
+      ],
+      [
+        "innate curiosity",
+        "与生俱来的好奇心"
+      ]
+    ],
+    "derivatives": [
+      "innately adv. 天生地，固然地"
+    ],
+    "synonyms": [
+      "inborn",
+      "inherent",
+      "intrinsic",
+      "natural"
+    ]
+  },
+  "divergence": {
+    "word": "divergence",
+    "syllables": "di·ver·gence",
+    "ipa": "/daɪˈvɜːdʒəns/",
+    "pos": "n.",
+    "meaning": "差异，不同",
+    "note": "",
+    "speak": "divergence",
+    "example_en": "DNA comparisons revealed a clear evolutionary **divergence** between the two island bird species.",
+    "example_cn": "DNA 对比显示这两种岛屿鸟类之间存在明显的进化分歧。",
+    "collocations": [
+      [
+        "evolutionary divergence",
+        "进化分化"
+      ],
+      [
+        "divergence of opinion",
+        "意见分歧"
+      ]
+    ],
+    "derivatives": [
+      "diverge v. 分叉，偏离",
+      "divergent adj. 分歧的，发散的"
+    ],
+    "synonyms": [
+      "difference",
+      "deviation",
+      "split",
+      "disparity"
+    ]
+  },
+  "musculature": {
+    "word": "musculature",
+    "syllables": "mus·cu·la·ture",
+    "ipa": "/ˈmʌskjələtʃə(r)/",
+    "pos": "n.",
+    "meaning": "肌肉组织",
+    "note": "",
+    "speak": "musculature",
+    "example_en": "Chewing tough fibrous plants required a powerful jaw **musculature** in early herbivores.",
+    "example_cn": "咀嚼坚韧的纤维植物需要早期食草动物拥有强健的颌部肌肉组织。",
+    "collocations": [
+      [
+        "facial musculature",
+        "面部肌肉系统"
+      ],
+      [
+        "skeletal musculature",
+        "骨骼肌组织"
+      ]
+    ],
+    "derivatives": [
+      "muscle n. 肌肉",
+      "muscular adj. 肌肉的"
+    ],
+    "synonyms": [
+      "muscles",
+      "muscular system",
+      "physique"
+    ]
+  },
+  "to sum up": {
+    "word": "to sum up",
+    "syllables": "to sum up",
+    "ipa": "/tuː sʌm ʌp/",
+    "pos": "phr.",
+    "meaning": "总之",
+    "note": "",
+    "speak": "to sum up",
+    "example_en": "**To sum up**, investing in public transit lowers emissions while easing daily commutes.",
+    "example_cn": "总之，投资公共交通既能减少排放，又能缓解日常通勤压力。",
+    "collocations": [
+      [
+        "to sum up briefly",
+        "简而言之"
+      ],
+      [
+        "sum up the findings",
+        "总结研究发现"
+      ]
+    ],
+    "derivatives": [
+      "summary n. 总结",
+      "summarize v. 概括"
+    ],
+    "synonyms": [
+      "in summary",
+      "in conclusion",
+      "all in all"
+    ]
+  },
+  "allowance": {
+    "word": "allowance",
+    "syllables": "al·low·ance",
+    "ipa": "/əˈlaʊəns/",
+    "pos": "n.",
+    "meaning": "津贴",
+    "note": "",
+    "speak": "allowance",
+    "example_en": "Engineers must make an **allowance** for thermal expansion when designing steel railway tracks.",
+    "example_cn": "工程师在设计钢轨时必须为热胀冷缩留出余量。",
+    "collocations": [
+      [
+        "travel allowance",
+        "差旅津贴"
+      ],
+      [
+        "make allowance for",
+        "考虑到，留出余地"
+      ],
+      [
+        "monthly allowance",
+        "每月津贴"
+      ]
+    ],
+    "derivatives": [
+      "allow v. 允许；留出"
+    ],
+    "synonyms": [
+      "stipend",
+      "grant",
+      "allocation",
+      "margin"
+    ]
+  },
+  "substantiate": {
+    "word": "substantiate",
+    "syllables": "sub·stan·ti·ate",
+    "ipa": "/səbˈstænʃieɪt/",
+    "pos": "v.",
+    "meaning": "证实",
+    "note": "",
+    "speak": "substantiate",
+    "example_en": "Further clinical trials are needed to **substantiate** the researchers' initial claim.",
+    "example_cn": "需要进一步的临床试验来证实研究人员最初的说法。",
+    "collocations": [
+      [
+        "substantiate a claim",
+        "证实一项主张"
+      ],
+      [
+        "substantiate with evidence",
+        "用证据证明"
+      ]
+    ],
+    "derivatives": [
+      "substantiation n. 证实",
+      "unsubstantiated adj. 未经证实的"
+    ],
+    "synonyms": [
+      "verify",
+      "corroborate",
+      "confirm",
+      "validate"
+    ]
+  },
+  "preposterous": {
+    "word": "preposterous",
+    "syllables": "pre·pos·ter·ous",
+    "ipa": "/prɪˈpɒstərəs/",
+    "pos": "adj.",
+    "meaning": "荒谬的",
+    "note": "",
+    "speak": "preposterous",
+    "example_en": "At the time, the notion that continents slowly drift across the globe sounded **preposterous**.",
+    "example_cn": "在当时，大陆会在地球表面缓慢漂移的想法听起来十分荒谬。",
+    "collocations": [
+      [
+        "a preposterous idea",
+        "荒谬的想法"
+      ],
+      [
+        "utterly preposterous",
+        "荒唐透顶"
+      ]
+    ],
+    "derivatives": [
+      "preposterously adv. 荒谬地"
+    ],
+    "synonyms": [
+      "absurd",
+      "ridiculous",
+      "ludicrous",
+      "outlandish"
+    ]
+  },
+  "brake": {
+    "word": "brake",
+    "syllables": "brake",
+    "ipa": "/breɪk/",
+    "pos": "n. / v.",
+    "meaning": "刹车；阻碍",
+    "note": "",
+    "speak": "brake",
+    "example_en": "High interest rates acted as a **brake** on speculative real estate investment.",
+    "example_cn": "高利率对投机性房地产投资起到了刹车和阻碍作用。",
+    "collocations": [
+      [
+        "put a brake on",
+        "抑制，放缓"
+      ],
+      [
+        "apply the brakes",
+        "踩刹车"
+      ]
+    ],
+    "derivatives": [
+      "braking n. 制动"
+    ],
+    "synonyms": [
+      "curb",
+      "restraint",
+      "check",
+      "impediment"
+    ]
+  },
+  "entangle": {
+    "word": "entangle",
+    "syllables": "en·tan·gle",
+    "ipa": "/ɪnˈtæŋɡl/",
+    "pos": "v.",
+    "meaning": "缠结，使混乱",
+    "note": "",
+    "speak": "entangle",
+    "example_en": "Discarded fishing nets frequently **entangle** sea turtles and migrating whales.",
+    "example_cn": "废弃的渔网常常会缠住海龟和迁徙中的鲸鱼。",
+    "collocations": [
+      [
+        "become entangled in",
+        "卷入/缠结在……中"
+      ],
+      [
+        "entangled roots",
+        "盘根错节的树根"
+      ]
+    ],
+    "derivatives": [
+      "entanglement n. 缠结，纠葛"
+    ],
+    "synonyms": [
+      "tangle",
+      "snarl",
+      "ensnare",
+      "embroil"
+    ]
+  },
+  "intrude": {
+    "word": "intrude",
+    "syllables": "in·trude",
+    "ipa": "/ɪnˈtruːd/",
+    "pos": "v.",
+    "meaning": "侵入；闯入",
+    "note": "",
+    "speak": "intrude",
+    "example_en": "Artificial night lighting continues to **intrude** into protected wildlife reserves.",
+    "example_cn": "人造夜间照明不断侵入受保护的野生动物保护区。",
+    "collocations": [
+      [
+        "intrude upon privacy",
+        "侵犯隐私"
+      ],
+      [
+        "intrude into a habitat",
+        "闯入栖息地"
+      ]
+    ],
+    "derivatives": [
+      "intrusion n. 侵入，打扰",
+      "intrusive adj. 侵入性的",
+      "intruder n. 闯入者"
+    ],
+    "synonyms": [
+      "encroach",
+      "trespass",
+      "interfere",
+      "invade"
+    ]
+  },
+  "intact": {
+    "word": "intact",
+    "syllables": "in·tact",
+    "ipa": "/ɪnˈtækt/",
+    "pos": "adj.",
+    "meaning": "完整的",
+    "note": "",
+    "speak": "intact",
+    "example_en": "Remarkably, the sealed bronze jar was discovered completely **intact** after two millennia.",
+    "example_cn": "令人惊叹的是，这只密封的青铜罐在两千年后被发现时依然完好无损。",
+    "collocations": [
+      [
+        "remain intact",
+        "保持完整"
+      ],
+      [
+        "largely intact",
+        "基本完好"
+      ],
+      [
+        "intact ecosystem",
+        "完整的生态系统"
+      ]
+    ],
+    "derivatives": [],
+    "synonyms": [
+      "unharmed",
+      "undamaged",
+      "whole",
+      "unbroken"
+    ]
+  },
+  "deprive": {
+    "word": "deprive",
+    "syllables": "de·prive",
+    "ipa": "/dɪˈpraɪv/",
+    "pos": "v.",
+    "meaning": "剥夺",
+    "note": "",
+    "speak": "deprive",
+    "example_en": "Dense algae blooms can **deprive** lake water of the dissolved oxygen fish need to survive.",
+    "example_cn": "密集的藻类爆发会剥夺湖水中鱼类赖以生存的溶解氧。",
+    "collocations": [
+      [
+        "deprive sb/sth of",
+        "剥夺……的……"
+      ],
+      [
+        "sleep-deprived",
+        "睡眠不足的"
+      ]
+    ],
+    "derivatives": [
+      "deprivation n. 剥夺，匮乏",
+      "deprived adj. 贫困的，缺乏的"
+    ],
+    "synonyms": [
+      "strip",
+      "rob",
+      "deny",
+      "divest"
+    ]
+  },
+  "relic": {
+    "word": "relic",
+    "syllables": "rel·ic",
+    "ipa": "/ˈrelɪk/",
+    "pos": "n.",
+    "meaning": "遗迹；遗物",
+    "note": "",
+    "speak": "relic",
+    "example_en": "The medieval aqueduct survives as a striking architectural **relic** of the Roman Empire.",
+    "example_cn": "这座中世纪渡槽作为罗马帝国令人瞩目的建筑遗迹留存至今。",
+    "collocations": [
+      [
+        "ancient relic",
+        "古代遗物"
+      ],
+      [
+        "cultural relic",
+        "文物"
+      ],
+      [
+        "a relic of the past",
+        "过去的遗迹"
+      ]
+    ],
+    "derivatives": [],
+    "synonyms": [
+      "artifact",
+      "remnant",
+      "vestige",
+      "antique"
+    ]
+  },
+  "pasture": {
+    "word": "pasture",
+    "syllables": "pas·ture",
+    "ipa": "/ˈpɑːstʃə(r)/",
+    "pos": "n. / v.",
+    "meaning": "牧场，放牧",
+    "note": "",
+    "speak": "pasture",
+    "example_en": "Overgrazing gradually turned fertile upland **pasture** into barren scrubland.",
+    "example_cn": "过度放牧逐渐将肥沃的高地牧场变成了贫瘠的灌木荒地。",
+    "collocations": [
+      [
+        "graze on pasture",
+        "在牧场上吃草"
+      ],
+      [
+        "alpine pasture",
+        "高山牧场"
+      ]
+    ],
+    "derivatives": [
+      "pastoral adj. 牧区的；田园的"
+    ],
+    "synonyms": [
+      "meadow",
+      "grazing land",
+      "grassland"
+    ]
+  },
+  "overhaul": {
+    "word": "overhaul",
+    "syllables": "o·ver·haul",
+    "ipa": "/ˌəʊvəˈhɔːl/",
+    "pos": "v. / n.",
+    "meaning": "彻底检修",
+    "note": "",
+    "speak": "overhaul",
+    "example_en": "The outdated power grid requires a complete **overhaul** to handle renewable energy surges.",
+    "example_cn": "老旧的电网需要彻底检修和革新，以应对可再生能源的波动。",
+    "collocations": [
+      [
+        "complete overhaul",
+        "彻底检修/全面改革"
+      ],
+      [
+        "overhaul the system",
+        "全面改造系统"
+      ]
+    ],
+    "derivatives": [],
+    "synonyms": [
+      "renovate",
+      "revamp",
+      "reconstruct",
+      "modernize"
+    ]
+  },
+  "repulse": {
+    "word": "repulse",
+    "syllables": "re·pulse",
+    "ipa": "/rɪˈpʌls/",
+    "pos": "v.",
+    "meaning": "驱逐，憎恶",
+    "note": "",
+    "speak": "repulse",
+    "example_en": "Bitter compounds in the bark help the tree **repulse** wood-boring beetles.",
+    "example_cn": "树皮中的苦味化合物能帮助树木驱逐蛀木甲虫。",
+    "collocations": [
+      [
+        "repulse an attack",
+        "击退进攻"
+      ],
+      [
+        "be repulsed by",
+        "对……感到憎恶"
+      ]
+    ],
+    "derivatives": [
+      "repulsive adj. 令人厌恶的",
+      "repulsion n. 排斥，反感"
+    ],
+    "synonyms": [
+      "repel",
+      "drive back",
+      "disgust",
+      "ward off"
+    ]
+  },
+  "absurd": {
+    "word": "absurd",
+    "syllables": "ab·surd",
+    "ipa": "/əbˈsɜːd/",
+    "pos": "adj.",
+    "meaning": "荒谬的",
+    "note": "",
+    "speak": "absurd",
+    "example_en": "Critics dismissed the proposal to tow icebergs across the equator as **absurd**.",
+    "example_cn": "批评人士认为把冰山拖过赤道的提议十分荒谬。",
+    "collocations": [
+      [
+        "utterly absurd",
+        "完全荒谬的"
+      ],
+      [
+        "absurd claim",
+        "荒唐的说法"
+      ]
+    ],
+    "derivatives": [
+      "absurdity n. 荒谬",
+      "absurdly adv. 荒唐地"
+    ],
+    "synonyms": [
+      "ridiculous",
+      "preposterous",
+      "illogical",
+      "farcical"
+    ]
+  },
+  "static": {
+    "word": "static",
+    "syllables": "stat·ic",
+    "ipa": "/ˈstætɪk/",
+    "pos": "adj.",
+    "meaning": "静止的",
+    "note": "",
+    "speak": "static",
+    "example_en": "Languages are never **static**; they evolve continuously through contact and migration.",
+    "example_cn": "语言从来不是静止不变的；它们在交流与迁徙中持续演变。",
+    "collocations": [
+      [
+        "remain static",
+        "保持静止不变"
+      ],
+      [
+        "static image",
+        "静态图像"
+      ],
+      [
+        "static electricity",
+        "静电"
+      ]
+    ],
+    "derivatives": [
+      "statically adv. 静态地",
+      "stasis n. 停滞"
+    ],
+    "synonyms": [
+      "stationary",
+      "unchanging",
+      "fixed",
+      "immobile"
+    ]
+  },
+  "overshadow": {
+    "word": "overshadow",
+    "syllables": "o·ver·shad·ow",
+    "ipa": "/ˌəʊvəˈʃædəʊ/",
+    "pos": "v.",
+    "meaning": "使失去色彩",
+    "note": "",
+    "speak": "overshadow",
+    "example_en": "Her groundbreaking work in crystallography was long **overshadowed** by her more famous peers.",
+    "example_cn": "她在晶体学领域的开创性工作长期以来被更著名的同行掩盖了光芒。",
+    "collocations": [
+      [
+        "be overshadowed by",
+        "相形见绌；被……掩盖"
+      ],
+      [
+        "overshadow an achievement",
+        "使某项成就黯然失色"
+      ]
+    ],
+    "derivatives": [],
+    "synonyms": [
+      "eclipse",
+      "outshine",
+      "dwarf",
+      "dim"
+    ]
+  },
+  "debris": {
+    "word": "debris",
+    "syllables": "de·bris",
+    "ipa": "/ˈdebriː/",
+    "pos": "n.",
+    "meaning": "碎片",
+    "note": "",
+    "speak": "debris",
+    "example_en": "Orbiting space **debris** poses an escalating collision hazard to active communications satellites.",
+    "example_cn": "绕地轨道上的太空碎片对在轨通信卫星构成了日益严重的碰撞威胁。",
+    "collocations": [
+      [
+        "space debris",
+        "太空碎片"
+      ],
+      [
+        "marine debris",
+        "海洋垃圾碎片"
+      ],
+      [
+        "clear the debris",
+        "清理瓦砾碎片"
+      ]
+    ],
+    "derivatives": [],
+    "synonyms": [
+      "rubble",
+      "fragments",
+      "wreckage",
+      "remains"
+    ]
+  },
+  "whereas": {
+    "word": "whereas",
+    "syllables": "where·as",
+    "ipa": "/ˌweərˈæz/",
+    "pos": "conj.",
+    "meaning": "然而",
+    "note": "",
+    "speak": "whereas",
+    "example_en": "Solar output peaks at midday, **whereas** wind energy often strengthens after sunset.",
+    "example_cn": "太阳能发电在正午达到峰值，然而风能往往在日落后增强。",
+    "collocations": [
+      [
+        "A ..., whereas B ...",
+        "A……，然而B……"
+      ]
+    ],
+    "derivatives": [],
+    "synonyms": [
+      "while",
+      "in contrast",
+      "conversely"
+    ]
+  },
+  "parchment": {
+    "word": "parchment",
+    "syllables": "parch·ment",
+    "ipa": "/ˈpɑːtʃmənt/",
+    "pos": "n.",
+    "meaning": "羊皮纸",
+    "note": "",
+    "speak": "parchment",
+    "example_en": "Before paper reached Europe, monastic scribes copied manuscripts onto durable animal-skin **parchment**.",
+    "example_cn": "在纸张传入欧洲之前，修道院抄写员将手稿抄写在耐用的羊皮纸上。",
+    "collocations": [
+      [
+        "parchment scroll",
+        "羊皮纸卷轴"
+      ],
+      [
+        "parchment manuscript",
+        "羊皮纸手稿"
+      ]
+    ],
+    "derivatives": [],
+    "synonyms": [
+      "vellum",
+      "scroll",
+      "manuscript"
+    ]
+  },
+  "eventually": {
+    "word": "eventually",
+    "syllables": "e·ven·tu·al·ly",
+    "ipa": "/ɪˈventʃuəli/",
+    "pos": "adv.",
+    "meaning": "最后",
+    "note": "",
+    "speak": "eventually",
+    "example_en": "After years of erosion, the coastal arch will **eventually** collapse into the sea.",
+    "example_cn": "经过多年的侵蚀，这座海岸拱门最终会坍塌坠入大海。",
+    "collocations": [
+      [
+        "eventually lead to",
+        "最终导致"
+      ],
+      [
+        "eventually succeed",
+        "最终成功"
+      ]
+    ],
+    "derivatives": [
+      "eventual adj. 最终的"
+    ],
+    "synonyms": [
+      "ultimately",
+      "finally",
+      "in the end"
+    ]
+  },
+  "supplant": {
+    "word": "supplant",
+    "syllables": "sup·plant",
+    "ipa": "/səˈplɑːnt/",
+    "pos": "v.",
+    "meaning": "代替",
+    "note": "",
+    "speak": "supplant",
+    "example_en": "Within two decades, streaming platforms largely **supplanted** physical DVDs in home entertainment.",
+    "example_cn": "短短二十年间，流媒体平台在家庭娱乐中基本取代了实体 DVD。",
+    "collocations": [
+      [
+        "supplant traditional methods",
+        "取代传统方法"
+      ],
+      [
+        "be supplanted by",
+        "被……所替代"
+      ]
+    ],
+    "derivatives": [],
+    "synonyms": [
+      "replace",
+      "supersede",
+      "displace",
+      "take over from"
+    ]
+  },
+  "practitioner": {
+    "word": "practitioner",
+    "syllables": "prac·ti·tion·er",
+    "ipa": "/prækˈtɪʃənə(r)/",
+    "pos": "n.",
+    "meaning": "实践者",
+    "note": "",
+    "speak": "practitioner",
+    "example_en": "The conference brings together academic researchers and medical **practitioners** to share new findings.",
+    "example_cn": "此次会议汇集了学术研究人员和临床实践者，共同分享最新成果。",
+    "collocations": [
+      [
+        "general practitioner (GP)",
+        "全科医生"
+      ],
+      [
+        "skilled practitioner",
+        "资深从业者/实践者"
+      ]
+    ],
+    "derivatives": [
+      "practice n./v. 实践",
+      "practical adj. 实际的"
+    ],
+    "synonyms": [
+      "professional",
+      "specialist",
+      "clinician"
+    ]
+  },
+  "lagoon": {
+    "word": "lagoon",
+    "syllables": "la·goon",
+    "ipa": "/ləˈɡuːn/",
+    "pos": "n.",
+    "meaning": "泻湖",
+    "note": "",
+    "speak": "lagoon",
+    "example_en": "A ring of coral reefs shields the shallow turquoise **lagoon** from open-ocean swells.",
+    "example_cn": "一圈珊瑚礁为浅浅的碧绿色泻湖挡住了外海的涌浪。",
+    "collocations": [
+      [
+        "coastal lagoon",
+        "海岸泻湖"
+      ],
+      [
+        "Venetian Lagoon",
+        "威尼斯泻湖"
+      ]
+    ],
+    "derivatives": [],
+    "synonyms": [
+      "inlet",
+      "bay",
+      "estuary",
+      "pool"
+    ]
+  },
+  "igneous": {
+    "word": "igneous",
+    "syllables": "ig·ne·ous",
+    "ipa": "/ˈɪɡniəs/",
+    "pos": "adj.",
+    "meaning": "火成的",
+    "note": "⚠️ 原文档拼作 ingenious（精巧的/有独创性的）；“火成的”正确拼写为 igneous（如 igneous rock 火成岩）",
+    "speak": "igneous",
+    "example_en": "Basalt and granite are common **igneous** rocks formed when molten magma cools and solidifies.",
+    "example_cn": "玄武岩和花岗岩是熔融岩浆冷却凝固后形成的常见火成岩。",
+    "collocations": [
+      [
+        "igneous rock",
+        "火成岩"
+      ],
+      [
+        "igneous intrusion",
+        "火成岩侵入体"
+      ]
+    ],
+    "derivatives": [
+      "ignite v. 点燃",
+      "ignition n. 点火"
+    ],
+    "synonyms": [
+      "volcanic",
+      "magmatic",
+      "plutonic"
+    ]
+  },
+  "metallurgy": {
+    "word": "metallurgy",
+    "syllables": "me·tal·lur·gy",
+    "ipa": "/məˈtælədʒi/",
+    "pos": "n.",
+    "meaning": "冶金术",
+    "note": "",
+    "speak": "metallurgy",
+    "example_en": "Advances in Bronze Age **metallurgy** enabled artisans to forge sharper, stronger tools.",
+    "example_cn": "青铜时代冶金术的进步使工匠得以锻造出更锋利、更坚固的工具。",
+    "collocations": [
+      [
+        "ancient metallurgy",
+        "古代冶金术"
+      ],
+      [
+        "iron metallurgy",
+        "炼铁冶金技术"
+      ]
+    ],
+    "derivatives": [
+      "metallurgical adj. 冶金学的",
+      "metallurgist n. 冶金学家"
+    ],
+    "synonyms": [
+      "metalworking",
+      "smelting",
+      "forging"
+    ]
+  },
+  "contract": {
+    "word": "contract",
+    "syllables": "con·tract",
+    "ipa": "/kənˈtrækt/ (v.) · /ˈkɒntrækt/ (n.)",
+    "pos": "v. / n.",
+    "meaning": "收缩；合同",
+    "note": "",
+    "speak": "contract",
+    "example_en": "Metals expand when heated and **contract** as they cool down.",
+    "example_cn": "金属受热膨胀，遇冷收缩。",
+    "collocations": [
+      [
+        "expand and contract",
+        "热胀冷缩"
+      ],
+      [
+        "sign a contract",
+        "签订合同"
+      ],
+      [
+        "contract a disease",
+        "感染疾病"
+      ]
+    ],
+    "derivatives": [
+      "contraction n. 收缩",
+      "contractor n. 承包商"
+    ],
+    "synonyms": [
+      "shrink",
+      "narrow",
+      "agreement",
+      "compact"
+    ]
+  },
+  "delicate": {
+    "word": "delicate",
+    "syllables": "del·i·cate",
+    "ipa": "/ˈdelɪkət/",
+    "pos": "adj.",
+    "meaning": "精巧的",
+    "note": "",
+    "speak": "delicate",
+    "example_en": "Restoring the **delicate** silk tapestry required months of painstaking needlework under microscopes.",
+    "example_cn": "修复这幅精巧脆弱的丝绸挂毯需要在显微镜下耗时数月精心缝补。",
+    "collocations": [
+      [
+        "delicate balance",
+        "微妙的平衡"
+      ],
+      [
+        "delicate craftsmanship",
+        "精巧工艺"
+      ],
+      [
+        "delicate ecosystem",
+        "脆弱的生态系统"
+      ]
+    ],
+    "derivatives": [
+      "delicately adv. 精致地，小心地",
+      "delicacy n. 精致；佳肴"
+    ],
+    "synonyms": [
+      "fragile",
+      "exquisite",
+      "intricate",
+      "fine"
+    ]
+  },
+  "restrain": {
+    "word": "restrain",
+    "syllables": "re·strain",
+    "ipa": "/rɪˈstreɪn/",
+    "pos": "v.",
+    "meaning": "抑制",
+    "note": "",
+    "speak": "restrain",
+    "example_en": "Strict zoning laws were passed to **restrain** unregulated commercial development along the coast.",
+    "example_cn": "当局通过了严格的分区法，以抑制沿海地区无序的商业开发。",
+    "collocations": [
+      [
+        "restrain growth",
+        "抑制增长"
+      ],
+      [
+        "restrain oneself",
+        "克制自己"
+      ]
+    ],
+    "derivatives": [
+      "restraint n. 克制，约束",
+      "unrestrained adj. 无节制的"
+    ],
+    "synonyms": [
+      "curb",
+      "hold back",
+      "check",
+      "contain"
+    ]
+  },
+  "vanish": {
+    "word": "vanish",
+    "syllables": "van·ish",
+    "ipa": "/ˈvænɪʃ/",
+    "pos": "v.",
+    "meaning": "消失",
+    "note": "",
+    "speak": "vanish",
+    "example_en": "Dozens of local dialects could **vanish** completely within the next half-century.",
+    "example_cn": "数十种地方方言可能会在未来半个世纪内彻底消失。",
+    "collocations": [
+      [
+        "vanish without a trace",
+        "消失得无影无踪"
+      ],
+      [
+        "vanishing species",
+        "濒临消失的物种"
+      ]
+    ],
+    "derivatives": [
+      "vanishing adj. 正在消失的"
+    ],
+    "synonyms": [
+      "disappear",
+      "fade away",
+      "evaporate",
+      "cease to exist"
+    ]
+  },
+  "eavesdrop": {
+    "word": "eavesdrop",
+    "syllables": "eaves·drop",
+    "ipa": "/ˈiːvzdrɒp/",
+    "pos": "v.",
+    "meaning": "窃听",
+    "note": "",
+    "speak": "eavesdrop",
+    "example_en": "Biologists discovered that some small birds **eavesdrop** on the alarm calls of other species.",
+    "example_cn": "生物学家发现，一些小型鸟类会窃听其他物种发出的警报叫声。",
+    "collocations": [
+      [
+        "eavesdrop on calls",
+        "窃听叫声/通话"
+      ],
+      [
+        "acoustic eavesdropping",
+        "声音窃听"
+      ]
+    ],
+    "derivatives": [
+      "eavesdropper n. 窃听者"
+    ],
+    "synonyms": [
+      "overhear",
+      "listen in",
+      "spy on"
+    ]
+  },
+  "signaler": {
+    "word": "signaler",
+    "syllables": "sig·nal·er",
+    "ipa": "/ˈsɪɡnələ(r)/",
+    "pos": "n.",
+    "meaning": "信号源",
+    "note": "",
+    "speak": "signaler",
+    "example_en": "In animal communication, the **signaler** emits a cue while nearby receivers interpret its meaning.",
+    "example_cn": "在动物交流中，信号源发出提示信号，而附近的接收者解读其含义。",
+    "collocations": [
+      [
+        "acoustic signaler",
+        "声学信号发出者"
+      ],
+      [
+        "signaler and receiver",
+        "信号源与接收者"
+      ]
+    ],
+    "derivatives": [
+      "signal n./v. 信号；发信号"
+    ],
+    "synonyms": [
+      "sender",
+      "transmitter",
+      "emitter"
+    ]
+  },
+  "recipient": {
+    "word": "recipient",
+    "syllables": "re·cip·i·ent",
+    "ipa": "/rɪˈsɪpiənt/",
+    "pos": "n.",
+    "meaning": "收件人",
+    "note": "",
+    "speak": "recipient",
+    "example_en": "The scholarship **recipient** will spend a year conducting marine biology fieldwork in Iceland.",
+    "example_cn": "该奖学金获得者将在冰岛进行为期一年的海洋生物学实地研究。",
+    "collocations": [
+      [
+        "grant recipient",
+        "资助获得者"
+      ],
+      [
+        "intended recipient",
+        "预期收件人/接收者"
+      ]
+    ],
+    "derivatives": [
+      "receive v. 收到",
+      "reception n. 接收"
+    ],
+    "synonyms": [
+      "receiver",
+      "beneficiary",
+      "addressee"
+    ]
+  },
+  "conspiratorial": {
+    "word": "conspiratorial",
+    "syllables": "con·spir·a·to·ri·al",
+    "ipa": "/kənˌspɪrəˈtɔːriəl/",
+    "pos": "adj.",
+    "meaning": "阴谋的",
+    "note": "",
+    "speak": "conspiratorial",
+    "example_en": "They spoke in low, **conspiratorial** whispers so no one else in the library could hear.",
+    "example_cn": "他们压低声音神秘兮兮地窃窃私语，不让图书馆里的其他人听到。",
+    "collocations": [
+      [
+        "conspiratorial whisper",
+        "密谋般的低语"
+      ],
+      [
+        "conspiratorial tone",
+        "阴谋般的语气"
+      ]
+    ],
+    "derivatives": [
+      "conspire v. 密谋",
+      "conspiracy n. 阴谋"
+    ],
+    "synonyms": [
+      "secretive",
+      "collusive",
+      "clandestine"
+    ]
+  },
+  "preening": {
+    "word": "preening",
+    "syllables": "preen·ing",
+    "ipa": "/ˈpriːnɪŋ/",
+    "pos": "n. / v.",
+    "meaning": "梳理",
+    "note": "",
+    "speak": "preening",
+    "example_en": "Waterbirds spend hours **preening** their feathers with natural oils to keep them waterproof.",
+    "example_cn": "水鸟会花数小时用天然油脂梳理羽毛，以保持羽毛防水。",
+    "collocations": [
+      [
+        "social preening",
+        "社交理毛"
+      ],
+      [
+        "preen feathers",
+        "梳理羽毛"
+      ]
+    ],
+    "derivatives": [
+      "preen v. （鸟）梳理羽毛；打扮"
+    ],
+    "synonyms": [
+      "grooming",
+      "tidying",
+      "smoothing"
+    ]
+  },
+  "handicap": {
+    "word": "handicap",
+    "syllables": "hand·i·cap",
+    "ipa": "/ˈhændikæp/",
+    "pos": "n. / v.",
+    "meaning": "障碍",
+    "note": "",
+    "speak": "handicap",
+    "example_en": "Lack of broadband infrastructure remains a major **handicap** for rural small businesses.",
+    "example_cn": "缺乏宽带基础设施仍然是农村小型企业的一大障碍。",
+    "collocations": [
+      [
+        "severe handicap",
+        "严重障碍"
+      ],
+      [
+        "at a handicap",
+        "处于不利地位"
+      ]
+    ],
+    "derivatives": [
+      "handicapped adj. 有障碍的"
+    ],
+    "synonyms": [
+      "obstacle",
+      "disadvantage",
+      "hindrance",
+      "impediment"
+    ]
+  },
+  "adept": {
+    "word": "adept",
+    "syllables": "a·dept",
+    "ipa": "/əˈdept/",
+    "pos": "adj.",
+    "meaning": "熟练的",
+    "note": "",
+    "speak": "adept",
+    "example_en": "Octopuses are remarkably **adept** at unscrewing jars and mimicking the texture of nearby rocks.",
+    "example_cn": "章鱼非常擅长拧开罐子，并能模仿周围岩石的纹理。",
+    "collocations": [
+      [
+        "be adept at",
+        "擅长于……"
+      ],
+      [
+        "highly adept",
+        "极为熟练的"
+      ]
+    ],
+    "derivatives": [
+      "adeptly adv. 熟练地",
+      "adeptness n. 娴熟"
+    ],
+    "synonyms": [
+      "skilled",
+      "proficient",
+      "expert",
+      "accomplished"
+    ]
+  },
+  "proficient": {
+    "word": "proficient",
+    "syllables": "pro·fi·cient",
+    "ipa": "/prəˈfɪʃnt/",
+    "pos": "adj.",
+    "meaning": "熟练的；精通的",
+    "note": "",
+    "speak": "proficient",
+    "example_en": "Apprentices typically need three years of studio training to become **proficient** in glassblowing.",
+    "example_cn": "学徒通常需要三年的工作室训练才能精通玻璃吹制技艺。",
+    "collocations": [
+      [
+        "proficient in",
+        "精通/熟练掌握……"
+      ],
+      [
+        "language proficiency",
+        "语言熟练度"
+      ]
+    ],
+    "derivatives": [
+      "proficiency n. 熟练，精通",
+      "proficiently adv. 熟练地"
+    ],
+    "synonyms": [
+      "skilled",
+      "adept",
+      "competent",
+      "accomplished"
+    ]
+  },
+  "collaboration": {
+    "word": "collaboration",
+    "syllables": "col·lab·o·ra·tion",
+    "ipa": "/kəˌlæbəˈreɪʃn/",
+    "pos": "n.",
+    "meaning": "合作",
+    "note": "",
+    "speak": "collaboration",
+    "example_en": "The vaccine was developed through close **collaboration** between laboratories on four continents.",
+    "example_cn": "这种疫苗是通过四大洲实验室之间的紧密合作研发出来的。",
+    "collocations": [
+      [
+        "in collaboration with",
+        "与……合作"
+      ],
+      [
+        "international collaboration",
+        "国际合作"
+      ]
+    ],
+    "derivatives": [
+      "collaborate v. 合作",
+      "collaborative adj. 协作的",
+      "collaborator n. 合作者"
+    ],
+    "synonyms": [
+      "cooperation",
+      "partnership",
+      "teamwork"
+    ]
+  },
+  "mute": {
+    "word": "mute",
+    "syllables": "mute",
+    "ipa": "/mjuːt/",
+    "pos": "adj. / v.",
+    "meaning": "缄默的；哑的",
+    "note": "",
+    "speak": "mute",
+    "example_en": "The thick layer of snow had a **mute**, hushed effect on the usually busy city streets.",
+    "example_cn": "厚厚的积雪让平日繁忙的城市街道陷入一片缄默寂静。",
+    "collocations": [
+      [
+        "remain mute",
+        "保持沉默"
+      ],
+      [
+        "mute the sound",
+        "静音"
+      ],
+      [
+        "muted colours",
+        "柔和暗淡的色调"
+      ]
+    ],
+    "derivatives": [
+      "mutely adv. 默默地"
+    ],
+    "synonyms": [
+      "silent",
+      "speechless",
+      "hushed",
+      "quiet"
+    ]
+  },
+  "anchor": {
+    "word": "anchor",
+    "syllables": "an·chor",
+    "ipa": "/ˈæŋkə(r)/",
+    "pos": "v. / n.",
+    "meaning": "泊船；使固定",
+    "note": "",
+    "speak": "anchor",
+    "example_en": "Deep taproots firmly **anchor** desert shrubs against fierce sandstorms.",
+    "example_cn": "深扎的主根将沙漠灌木牢牢固定住，以抵御猛烈的沙尘暴。",
+    "collocations": [
+      [
+        "drop anchor",
+        "抛锚泊船"
+      ],
+      [
+        "anchor sth firmly",
+        "牢固固定某物"
+      ]
+    ],
+    "derivatives": [
+      "anchorage n. 停泊处；固定"
+    ],
+    "synonyms": [
+      "fasten",
+      "secure",
+      "moor",
+      "fix"
+    ]
+  },
+  "integrate": {
+    "word": "integrate",
+    "syllables": "in·te·grate",
+    "ipa": "/ˈɪntɪɡreɪt/",
+    "pos": "v.",
+    "meaning": "使整合",
+    "note": "",
+    "speak": "integrate",
+    "example_en": "Modern schools aim to **integrate** digital literacy smoothly into traditional coursework.",
+    "example_cn": "现代学校旨在将数字素养顺畅地整合到传统课程之中。",
+    "collocations": [
+      [
+        "integrate A into B",
+        "将A融入B"
+      ],
+      [
+        "fully integrated system",
+        "完全整合的系统"
+      ]
+    ],
+    "derivatives": [
+      "integration n. 整合，融合",
+      "integrated adj. 综合的"
+    ],
+    "synonyms": [
+      "combine",
+      "merge",
+      "incorporate",
+      "unify"
+    ]
+  },
+  "metabolism": {
+    "word": "metabolism",
+    "syllables": "me·tab·o·lism",
+    "ipa": "/məˈtæbəlɪzəm/",
+    "pos": "n.",
+    "meaning": "新陈代谢",
+    "note": "",
+    "speak": "metabolism",
+    "example_en": "During winter hibernation, a bear's **metabolism** slows dramatically to conserve energy.",
+    "example_cn": "冬季冬眠期间，熊的新陈代谢会大幅放缓以保存能量。",
+    "collocations": [
+      [
+        "metabolic rate",
+        "代谢率"
+      ],
+      [
+        "slow down metabolism",
+        "减缓新陈代谢"
+      ]
+    ],
+    "derivatives": [
+      "metabolic adj. 新陈代谢的",
+      "metabolize v. 代谢"
+    ],
+    "synonyms": [
+      "energy conversion",
+      "physiological processing"
+    ]
+  },
+  "buoyancy": {
+    "word": "buoyancy",
+    "syllables": "buoy·an·cy",
+    "ipa": "/ˈbɔɪənsi/",
+    "pos": "n.",
+    "meaning": "浮力",
+    "note": "",
+    "speak": "buoyancy",
+    "example_en": "Many fish adjust the gas volume inside their swim bladders to maintain neutral **buoyancy**.",
+    "example_cn": "许多鱼类通过调节鱼鳔内的气体体积来保持中性浮力。",
+    "collocations": [
+      [
+        "neutral buoyancy",
+        "中性浮力"
+      ],
+      [
+        "economic buoyancy",
+        "经济活力"
+      ]
+    ],
+    "derivatives": [
+      "buoyant adj. 有浮力的；充满活力的",
+      "buoy n. 浮标"
+    ],
+    "synonyms": [
+      "floatability",
+      "uplift",
+      "resilience"
+    ]
+  },
+  "adorn": {
+    "word": "adorn",
+    "syllables": "a·dorn",
+    "ipa": "/əˈdɔːn/",
+    "pos": "v.",
+    "meaning": "装饰",
+    "note": "",
+    "speak": "adorn",
+    "example_en": "Intricate geometric mosaics **adorn** the vaulted ceilings of the ancient bathhouse.",
+    "example_cn": "繁复的几何马赛克装饰着这座古老浴场的拱形天花板。",
+    "collocations": [
+      [
+        "be adorned with",
+        "用……装饰"
+      ],
+      [
+        "adorn the walls",
+        "装点墙壁"
+      ]
+    ],
+    "derivatives": [
+      "adornment n. 装饰品，装扮"
+    ],
+    "synonyms": [
+      "decorate",
+      "ornament",
+      "embellish",
+      "beautify"
+    ]
+  },
+  "scenario": {
+    "word": "scenario",
+    "syllables": "sce·nar·i·o",
+    "ipa": "/səˈnɑːriəʊ/",
+    "pos": "n.",
+    "meaning": "场景，脚本",
+    "note": "",
+    "speak": "scenario",
+    "example_en": "Climate models simulate a worst-case **scenario** in which polar ice melts twice as fast.",
+    "example_cn": "气候模型模拟了一种最坏情况的场景：极地冰川融化速度翻倍。",
+    "collocations": [
+      [
+        "worst-case scenario",
+        "最坏情况"
+      ],
+      [
+        "likely scenario",
+        "可能发生的情景"
+      ]
+    ],
+    "derivatives": [],
+    "synonyms": [
+      "situation",
+      "sequence",
+      "case",
+      "projection"
+    ]
+  },
+  "browse": {
+    "word": "browse",
+    "syllables": "browse",
+    "ipa": "/braʊz/",
+    "pos": "v.",
+    "meaning": "浏览",
+    "note": "",
+    "speak": "browse",
+    "example_en": "Giraffes **browse** on tender acacia leaves high above the reach of other grazers.",
+    "example_cn": "长颈鹿采食高处鲜嫩的金合欢树叶，其他食草动物根本够不着。",
+    "collocations": [
+      [
+        "browse the web",
+        "浏览网页"
+      ],
+      [
+        "browse through books",
+        "翻阅书籍"
+      ],
+      [
+        "browse on leaves",
+        "啃食树叶"
+      ]
+    ],
+    "derivatives": [
+      "browser n. 浏览器；食嫩叶动物"
+    ],
+    "synonyms": [
+      "skim",
+      "peruse",
+      "scan",
+      "graze"
+    ]
+  },
+  "antonym": {
+    "word": "antonym",
+    "syllables": "an·to·nym",
+    "ipa": "/ˈæntənɪm/",
+    "pos": "n.",
+    "meaning": "反义词",
+    "note": "",
+    "speak": "antonym",
+    "example_en": "Learning a word alongside its **antonym** often makes both meanings easier to recall.",
+    "example_cn": "把一个词和它的反义词放在一起记忆，往往能让两者的含义都更容易回想起来。",
+    "collocations": [
+      [
+        "direct antonym",
+        "直接反义词"
+      ],
+      [
+        "synonym and antonym",
+        "近义词与反义词"
+      ]
+    ],
+    "derivatives": [
+      "antonymous adj. 反义的",
+      "synonym n. 同义词"
+    ],
+    "synonyms": [
+      "opposite",
+      "contrary",
+      "counterpart"
+    ]
+  },
+  "robust": {
+    "word": "robust",
+    "syllables": "ro·bust",
+    "ipa": "/rəʊˈbʌst/",
+    "pos": "adj.",
+    "meaning": "结实的",
+    "note": "",
+    "speak": "robust",
+    "example_en": "The survey produced **robust** statistical evidence supporting the link between sleep and memory.",
+    "example_cn": "这项调查得出了强有力的统计证据，支持睡眠与记忆之间的联系。",
+    "collocations": [
+      [
+        "robust evidence",
+        "确凿有力的证据"
+      ],
+      [
+        "robust health",
+        "强健的体魄"
+      ],
+      [
+        "robust economy",
+        "强劲的经济"
+      ]
+    ],
+    "derivatives": [
+      "robustly adv. 强有力地",
+      "robustness n. 稳健性，结实"
+    ],
+    "synonyms": [
+      "sturdy",
+      "strong",
+      "resilient",
+      "solid"
+    ]
+  },
+  "thrill": {
+    "word": "thrill",
+    "syllables": "thrill",
+    "ipa": "/θrɪl/",
+    "pos": "v. / n.",
+    "meaning": "使兴奋",
+    "note": "",
+    "speak": "thrill",
+    "example_en": "The unexpected discovery of intact dinosaur footprints **thrilled** the entire excavation team.",
+    "example_cn": "意外发现完好的恐龙脚印让整个发掘团队激动不已。",
+    "collocations": [
+      [
+        "be thrilled by",
+        "对……感到兴奋"
+      ],
+      [
+        "the thrill of discovery",
+        "发现的激动快感"
+      ]
+    ],
+    "derivatives": [
+      "thrilling adj. 激动人心的",
+      "thrilled adj. 非常兴奋的"
+    ],
+    "synonyms": [
+      "excite",
+      "exhilarate",
+      "electrify",
+      "delight"
+    ]
+  },
+  "esteem": {
+    "word": "esteem",
+    "syllables": "es·teem",
+    "ipa": "/ɪˈstiːm/",
+    "pos": "n. / v.",
+    "meaning": "尊重",
+    "note": "",
+    "speak": "esteem",
+    "example_en": "Her pioneering work in marine ecology earned her high **esteem** across the scientific community.",
+    "example_cn": "她在海洋生态学领域的开创性工作为她赢得了科学界的高度尊重。",
+    "collocations": [
+      [
+        "hold sb in high esteem",
+        "高度敬重某人"
+      ],
+      [
+        "self-esteem",
+        "自尊心"
+      ]
+    ],
+    "derivatives": [
+      "esteemed adj. 受人尊敬的"
+    ],
+    "synonyms": [
+      "respect",
+      "admiration",
+      "regard",
+      "revere"
+    ]
+  },
+  "accordingly = thus": {
+    "word": "accordingly = thus",
+    "syllables": "ac·cord·ing·ly",
+    "ipa": "/əˈkɔːdɪŋli/",
+    "pos": "adv.",
+    "meaning": "因此",
+    "note": "注：原文档拼作 aaccordingly，已修正拼写",
+    "speak": "accordingly, thus",
+    "example_en": "Demand dropped sharply in winter, and the factory adjusted its production schedule **accordingly**.",
+    "example_cn": "冬季需求急剧下降，工厂因此相应调整了生产计划。",
+    "collocations": [
+      [
+        "act accordingly",
+        "相应地采取行动"
+      ],
+      [
+        "adjust accordingly",
+        "随之调整"
+      ]
+    ],
+    "derivatives": [
+      "accord n./v. 一致；符合"
+    ],
+    "synonyms": [
+      "therefore",
+      "thus",
+      "consequently",
+      "hence"
+    ]
+  },
+  "detach": {
+    "word": "detach",
+    "syllables": "de·tach",
+    "ipa": "/dɪˈtætʃ/",
+    "pos": "v.",
+    "meaning": "使分离",
+    "note": "",
+    "speak": "detach",
+    "example_en": "Lizards can intentionally **detach** their tails to distract predators and escape unharmed.",
+    "example_cn": "蜥蜴能够主动断尾分离，以此分散捕食者的注意力并安然逃脱。",
+    "collocations": [
+      [
+        "detach A from B",
+        "将A从B分离"
+      ],
+      [
+        "detached house",
+        "独栋住宅"
+      ]
+    ],
+    "derivatives": [
+      "detachment n. 分离；超然",
+      "detached adj. 分离的；客观冷静的"
+    ],
+    "synonyms": [
+      "separate",
+      "disconnect",
+      "uncouple",
+      "sever"
+    ]
+  },
+  "strenuous": {
+    "word": "strenuous",
+    "syllables": "stren·u·ous",
+    "ipa": "/ˈstrenjuəs/",
+    "pos": "adj.",
+    "meaning": "费力的",
+    "note": "",
+    "speak": "strenuous",
+    "example_en": "Even moderate walking offers major cardiovascular benefits without requiring **strenuous** workouts.",
+    "example_cn": "即使是适度步行也能带来显著的心血管益处，无需进行费力的剧烈锻炼。",
+    "collocations": [
+      [
+        "strenuous exercise",
+        "剧烈运动"
+      ],
+      [
+        "strenuous efforts",
+        "艰苦努力"
+      ]
+    ],
+    "derivatives": [
+      "strenuously adv. 费力地；坚决地"
+    ],
+    "synonyms": [
+      "arduous",
+      "demanding",
+      "rigorous",
+      "exhausting"
+    ]
+  },
+  "authority": {
+    "word": "authority",
+    "syllables": "au·thor·i·ty",
+    "ipa": "/ɔːˈθɒrəti/",
+    "pos": "n.",
+    "meaning": "权威",
+    "note": "",
+    "speak": "authority",
+    "example_en": "Professor Lin is widely regarded as the leading **authority** on ancient Silk Road textiles.",
+    "example_cn": "林教授被公认为古代丝绸之路纺织品研究领域的顶尖权威。",
+    "collocations": [
+      [
+        "local authorities",
+        "地方当局"
+      ],
+      [
+        "an authority on",
+        "……领域的权威"
+      ],
+      [
+        "abuse of authority",
+        "滥用职权"
+      ]
+    ],
+    "derivatives": [
+      "authoritative adj. 权威的",
+      "authorize v. 授权"
+    ],
+    "synonyms": [
+      "expert",
+      "specialist",
+      "jurisdiction",
+      "power"
+    ]
+  },
+  "bask": {
+    "word": "bask",
+    "syllables": "bask",
+    "ipa": "/bɑːsk/",
+    "pos": "v.",
+    "meaning": "晒太阳",
+    "note": "",
+    "speak": "bask",
+    "example_en": "Cold-blooded reptiles **bask** on sunlit rocks each morning to raise their body temperature.",
+    "example_cn": "冷血爬行动物每天清晨都会在晒到太阳的岩石上晒太阳，以提高体温。",
+    "collocations": [
+      [
+        "bask in the sun",
+        "晒太阳"
+      ],
+      [
+        "bask in glory",
+        "沉浸在荣耀中"
+      ]
+    ],
+    "derivatives": [],
+    "synonyms": [
+      "sunbathe",
+      "warm oneself",
+      "lounge",
+      "revel"
+    ]
+  },
+  "bleak": {
+    "word": "bleak",
+    "syllables": "bleak",
+    "ipa": "/bliːk/",
+    "pos": "adj.",
+    "meaning": "阴凉的，阴郁的",
+    "note": "",
+    "speak": "bleak",
+    "example_en": "Without urgent habitat restoration, the outlook for several migratory bird species remains **bleak**.",
+    "example_cn": "如果不紧急修复栖息地，几种候鸟的前景依然黯淡阴郁。",
+    "collocations": [
+      [
+        "bleak outlook",
+        "黯淡的前景"
+      ],
+      [
+        "bleak landscape",
+        "荒凉阴冷的景象"
+      ],
+      [
+        "bleak winter",
+        "阴冷的冬季"
+      ]
+    ],
+    "derivatives": [
+      "bleakly adv. 黯淡地",
+      "bleakness n. 荒凉，阴郁"
+    ],
+    "synonyms": [
+      "gloomy",
+      "dismal",
+      "desolate",
+      "grim"
+    ]
+  },
+  "gloomy": {
+    "word": "gloomy",
+    "syllables": "gloom·y",
+    "ipa": "/ˈɡluːmi/",
+    "pos": "adj.",
+    "meaning": "阴郁的",
+    "note": "",
+    "speak": "gloomy",
+    "example_en": "Despite **gloomy** economic forecasts, consumer spending in the service sector rebounded steadily.",
+    "example_cn": "尽管经济预测阴郁悲观，服务业的消费支出依然稳步反弹。",
+    "collocations": [
+      [
+        "gloomy forecast",
+        "悲观预测"
+      ],
+      [
+        "gloomy weather",
+        "阴沉的天气"
+      ]
+    ],
+    "derivatives": [
+      "gloom n. 阴暗；忧郁",
+      "gloomily adv. 阴郁地"
+    ],
+    "synonyms": [
+      "bleak",
+      "dismal",
+      "dreary",
+      "pessimistic"
+    ]
+  },
+  "meticulous": {
+    "word": "meticulous",
+    "syllables": "me·tic·u·lous",
+    "ipa": "/məˈtɪkjələs/",
+    "pos": "adj.",
+    "meaning": "小心的",
+    "note": "",
+    "speak": "meticulous",
+    "example_en": "Her **meticulous** lab notes allowed later scientists to replicate every step of the experiment.",
+    "example_cn": "她一丝不苟的实验记录让后来的科学家能够复现实验的每一步。",
+    "collocations": [
+      [
+        "meticulous attention to detail",
+        "对细节一丝不苟的关注"
+      ],
+      [
+        "meticulous planning",
+        "周密细致的计划"
+      ]
+    ],
+    "derivatives": [
+      "meticulously adv. 一丝不苟地",
+      "meticulousness n. 细致"
+    ],
+    "synonyms": [
+      "thorough",
+      "painstaking",
+      "scrupulous",
+      "precise"
+    ]
+  },
+  "deem": {
+    "word": "deem",
+    "syllables": "deem",
+    "ipa": "/diːm/",
+    "pos": "v.",
+    "meaning": "认为，相信",
+    "note": "",
+    "speak": "deem",
+    "example_en": "Inspectors **deemed** the century-old timber bridge unsafe for heavy freight vehicles.",
+    "example_cn": "检查人员认为这座百年木桥对重型货运车辆而言不够安全。",
+    "collocations": [
+      [
+        "be deemed necessary",
+        "被认为有必要"
+      ],
+      [
+        "deem sth appropriate",
+        "认为某事恰当"
+      ]
+    ],
+    "derivatives": [],
+    "synonyms": [
+      "consider",
+      "regard as",
+      "judge",
+      "view as"
+    ]
+  },
+  "deform": {
+    "word": "deform",
+    "syllables": "de·form",
+    "ipa": "/dɪˈfɔːm/",
+    "pos": "v.",
+    "meaning": "变形",
+    "note": "",
+    "speak": "deform",
+    "example_en": "Intense tectonic pressure can **deform** solid rock layers into dramatic folded ridges.",
+    "example_cn": "巨大的构造压力能使坚硬的岩层发生变形，形成壮观的褶皱山脊。",
+    "collocations": [
+      [
+        "deform under pressure",
+        "在压力下变形"
+      ],
+      [
+        "permanently deformed",
+        "永久变形"
+      ]
+    ],
+    "derivatives": [
+      "deformation n. 变形，形变",
+      "deformity n. 畸形"
+    ],
+    "synonyms": [
+      "distort",
+      "warp",
+      "bend",
+      "twist"
+    ]
+  },
+  "rear": {
+    "word": "rear",
+    "syllables": "rear",
+    "ipa": "/rɪə(r)/",
+    "pos": "adj. / v.",
+    "meaning": "后部的；抚养",
+    "note": "",
+    "speak": "rear",
+    "example_en": "Penguins take turns keeping the egg warm and working together to **rear** their chicks.",
+    "example_cn": "企鹅轮流孵蛋并协力抚养幼雏。",
+    "collocations": [
+      [
+        "rear entrance",
+        "后门入口"
+      ],
+      [
+        "rear children / offspring",
+        "抚养子女/后代"
+      ],
+      [
+        "rear-view mirror",
+        "后视镜"
+      ]
+    ],
+    "derivatives": [
+      "rearing n. 饲养，抚养"
+    ],
+    "synonyms": [
+      "back",
+      "posterior",
+      "raise",
+      "nurture"
+    ]
+  },
+  "dramatically": {
+    "word": "dramatically",
+    "syllables": "dra·mat·i·cal·ly",
+    "ipa": "/drəˈmætɪkli/",
+    "pos": "adv.",
+    "meaning": "剧烈地",
+    "note": "",
+    "speak": "dramatically",
+    "example_en": "The cost of solar panels has fallen **dramatically** over the past fifteen years.",
+    "example_cn": "过去十五年间，太阳能电池板的成本剧烈下降。",
+    "collocations": [
+      [
+        "increase dramatically",
+        "急剧增加"
+      ],
+      [
+        "change dramatically",
+        "发生巨大变化"
+      ]
+    ],
+    "derivatives": [
+      "dramatic adj. 剧烈的；戏剧性的",
+      "drama n. 戏剧"
+    ],
+    "synonyms": [
+      "sharply",
+      "substantially",
+      "markedly",
+      "significantly"
+    ]
+  },
+  "deviate": {
+    "word": "deviate",
+    "syllables": "de·vi·ate",
+    "ipa": "/ˈdiːvieɪt/",
+    "pos": "v.",
+    "meaning": "偏离",
+    "note": "",
+    "speak": "deviate",
+    "example_en": "Migrating birds rarely **deviate** from their ancestral flyways unless severe storms intervene.",
+    "example_cn": "除非遭遇猛烈风暴，候鸟极少偏离它们世代相传的迁徙路线。",
+    "collocations": [
+      [
+        "deviate from the norm",
+        "偏离常规"
+      ],
+      [
+        "deviate from the plan",
+        "偏离计划"
+      ]
+    ],
+    "derivatives": [
+      "deviation n. 偏差，偏离",
+      "deviant adj. 异常的"
+    ],
+    "synonyms": [
+      "diverge",
+      "stray",
+      "depart",
+      "drift"
+    ]
+  },
+  "improvise": {
+    "word": "improvise",
+    "syllables": "im·pro·vise",
+    "ipa": "/ˈɪmprəvaɪz/",
+    "pos": "v.",
+    "meaning": "即兴创作",
+    "note": "",
+    "speak": "improvise",
+    "example_en": "Skilled jazz musicians can **improvise** intricate melodies spontaneously during a live set.",
+    "example_cn": "技艺精湛的爵士乐手能在现场演出中即兴创作出精妙的旋律。",
+    "collocations": [
+      [
+        "improvise a melody",
+        "即兴创作旋律"
+      ],
+      [
+        "improvise a shelter",
+        "就地搭建临时避难所"
+      ]
+    ],
+    "derivatives": [
+      "improvisation n. 即兴创作",
+      "improvised adj. 临时拼凑的"
+    ],
+    "synonyms": [
+      "ad-lib",
+      "extemporize",
+      "invent on the spot"
+    ]
+  },
+  "bountiful": {
+    "word": "bountiful",
+    "syllables": "boun·ti·ful",
+    "ipa": "/ˈbaʊntɪfl/",
+    "pos": "adj.",
+    "meaning": "丰富的",
+    "note": "",
+    "speak": "bountiful",
+    "example_en": "Volcanic soil along the hillside supports a **bountiful** harvest of olives and citrus fruit.",
+    "example_cn": "山坡上的火山灰土壤孕育了丰富的橄榄和柑橘收成。",
+    "collocations": [
+      [
+        "bountiful harvest",
+        "丰收"
+      ],
+      [
+        "bountiful supply",
+        "充裕的供应"
+      ]
+    ],
+    "derivatives": [
+      "bounty n. 慷慨；丰沛；赏金",
+      "bountifully adv. 丰富地"
+    ],
+    "synonyms": [
+      "abundant",
+      "plentiful",
+      "copious",
+      "generous"
+    ]
+  },
+  "mangrove": {
+    "word": "mangrove",
+    "syllables": "man·grove",
+    "ipa": "/ˈmæŋɡrəʊv/",
+    "pos": "n.",
+    "meaning": "红树",
+    "note": "",
+    "speak": "mangrove",
+    "example_en": "Coastal **mangrove** forests buffer shorelines from storm surges and shelter juvenile fish.",
+    "example_cn": "沿海红树林能够缓冲风暴潮对海岸线的冲击，并为幼鱼提供庇护所。",
+    "collocations": [
+      [
+        "mangrove forest",
+        "红树林"
+      ],
+      [
+        "mangrove swamp",
+        "红树林沼泽"
+      ]
+    ],
+    "derivatives": [],
+    "synonyms": [
+      "coastal wetland tree",
+      "tidal forest"
+    ]
+  },
+  "infirmary": {
+    "word": "infirmary",
+    "syllables": "in·fir·ma·ry",
+    "ipa": "/ɪnˈfɜːməri/",
+    "pos": "n.",
+    "meaning": "医务室",
+    "note": "",
+    "speak": "infirmary",
+    "example_en": "The historic boarding school still maintains its original stone **infirmary** beside the quadrangle.",
+    "example_cn": "这所历史悠久的寄宿学校至今仍保留着四合院旁原有的石砌医务室。",
+    "collocations": [
+      [
+        "school infirmary",
+        "学校医务室"
+      ],
+      [
+        "royal infirmary",
+        "皇家医院"
+      ]
+    ],
+    "derivatives": [
+      "infirm adj. 虚弱的"
+    ],
+    "synonyms": [
+      "clinic",
+      "sickbay",
+      "dispensary",
+      "hospital"
+    ]
+  },
+  "reminiscence": {
+    "word": "reminiscence",
+    "syllables": "rem·i·nis·cence",
+    "ipa": "/ˌremɪˈnɪsns/",
+    "pos": "n.",
+    "meaning": "回忆",
+    "note": "",
+    "speak": "reminiscence",
+    "example_en": "The memoir blends historical archive material with vivid childhood **reminiscences**.",
+    "example_cn": "这本回忆录融合了历史档案资料与生动的童年回忆。",
+    "collocations": [
+      [
+        "fond reminiscences",
+        "温馨的回忆"
+      ],
+      [
+        "personal reminiscence",
+        "个人追忆"
+      ]
+    ],
+    "derivatives": [
+      "reminisce v. 追忆，怀旧",
+      "reminiscent adj. 令人回想起的"
+    ],
+    "synonyms": [
+      "memory",
+      "recollection",
+      "nostalgia"
+    ]
+  },
+  "magnetic radiometer": {
+    "word": "magnetic radiometer",
+    "syllables": "mag·net·ic ra·di·om·e·ter",
+    "ipa": "/mæɡˈnetɪk ˌreɪdiˈɒmɪtə(r)/",
+    "pos": "n. phr.",
+    "meaning": "磁辐放射仪",
+    "note": "",
+    "speak": "magnetic radiometer",
+    "example_en": "Archaeologists scanned the buried ruins with a **magnetic radiometer** before digging a single trench.",
+    "example_cn": "考古学家在挖掘第一条探沟之前，先用磁辐放射仪扫描了埋藏的遗迹。",
+    "collocations": [
+      [
+        "non-destructive magnetic radiometer",
+        "无损磁辐探测仪"
+      ]
+    ],
+    "derivatives": [
+      "magnetometer n. 磁力计",
+      "radiometer n. 辐射计"
+    ],
+    "synonyms": [
+      "geophysical survey instrument",
+      "magnetometer"
+    ]
+  },
+  "radically": {
+    "word": "radically",
+    "syllables": "rad·i·cal·ly",
+    "ipa": "/ˈrædɪkli/",
+    "pos": "adv.",
+    "meaning": "根本的",
+    "note": "",
+    "speak": "radically",
+    "example_en": "Remote work has **radically** reshaped how young professionals choose where to live.",
+    "example_cn": "远程办公已经从根本上重塑了年轻职场人士选择居住地的方式。",
+    "collocations": [
+      [
+        "radically different",
+        "截然不同的"
+      ],
+      [
+        "change radically",
+        "彻底改变"
+      ]
+    ],
+    "derivatives": [
+      "radical adj. 根本的；激进的",
+      "radicalism n. 激进主义"
+    ],
+    "synonyms": [
+      "fundamentally",
+      "drastically",
+      "thoroughly",
+      "completely"
+    ]
+  },
+  "modernist": {
+    "word": "modernist",
+    "syllables": "mod·ern·ist",
+    "ipa": "/ˈmɒdənɪst/",
+    "pos": "adj. / n.",
+    "meaning": "现代的",
+    "note": "",
+    "speak": "modernist",
+    "example_en": "Rejecting ornament, **modernist** architects favoured clean geometric lines and exposed concrete.",
+    "example_cn": "现代主义建筑师摒弃繁复装饰，偏爱利落的几何线条与清水混凝土。",
+    "collocations": [
+      [
+        "modernist architecture",
+        "现代主义建筑"
+      ],
+      [
+        "modernist literature",
+        "现代派文学"
+      ]
+    ],
+    "derivatives": [
+      "modernism n. 现代主义",
+      "modernity n. 现代性"
+    ],
+    "synonyms": [
+      "avant-garde",
+      "contemporary",
+      "progressive"
+    ]
+  },
+  "hooked on": {
+    "word": "hooked on",
+    "syllables": "hooked on",
+    "ipa": "/hʊkt ɒn/",
+    "pos": "phr.",
+    "meaning": "对……着迷",
+    "note": "",
+    "speak": "hooked on",
+    "example_en": "Short-video algorithms are engineered to keep users **hooked on** endless scrolling.",
+    "example_cn": "短视频算法经过精心设计，让用户对无止境的刷屏深深着迷。",
+    "collocations": [
+      [
+        "get hooked on",
+        "迷上……"
+      ],
+      [
+        "be hooked on",
+        "对……上瘾/着迷"
+      ]
+    ],
+    "derivatives": [
+      "hook v. 勾住，吸引"
+    ],
+    "synonyms": [
+      "addicted to",
+      "obsessed with",
+      "captivated by"
+    ]
+  },
+  "modernism": {
+    "word": "modernism",
+    "syllables": "mod·ern·ism",
+    "ipa": "/ˈmɒdənɪzəm/",
+    "pos": "n.",
+    "meaning": "现代主义",
+    "note": "",
+    "speak": "modernism",
+    "example_en": "Early twentieth-century **modernism** broke sharply with Victorian traditions in poetry and painting.",
+    "example_cn": "二十世纪初的现代主义在诗歌与绘画领域彻底打破了维多利亚传统。",
+    "collocations": [
+      [
+        "literary modernism",
+        "文学现代主义"
+      ],
+      [
+        "rise of modernism",
+        "现代主义的兴起"
+      ]
+    ],
+    "derivatives": [
+      "modernist adj./n. 现代主义的/者",
+      "modernize v. 使现代化"
+    ],
+    "synonyms": [
+      "avant-garde movement",
+      "contemporary style"
+    ]
+  },
+  "imagist": {
+    "word": "imagist",
+    "syllables": "im·ag·ist",
+    "ipa": "/ˈɪmɪdʒɪst/",
+    "pos": "adj. / n.",
+    "meaning": "意象派的",
+    "note": "",
+    "speak": "imagist",
+    "example_en": "**Imagist** poets prized crisp, precise visual imagery over lengthy romantic rhetoric.",
+    "example_cn": "意象派诗人崇尚凝练精准的视觉意象，而非冗长的浪漫辞藻。",
+    "collocations": [
+      [
+        "imagist poetry",
+        "意象派诗歌"
+      ],
+      [
+        "imagist movement",
+        "意象派运动"
+      ]
+    ],
+    "derivatives": [
+      "imagery n. 意象",
+      "image n. 形象，图像"
+    ],
+    "synonyms": [
+      "vividly visual",
+      "evocative"
+    ]
+  },
+  "free verse": {
+    "word": "free verse",
+    "syllables": "free verse",
+    "ipa": "/ˌfriː ˈvɜːs/",
+    "pos": "n. phr.",
+    "meaning": "自由诗体",
+    "note": "",
+    "speak": "free verse",
+    "example_en": "Writing in **free verse** allowed poets to follow natural speech rhythms without fixed rhyme schemes.",
+    "example_cn": "用自由诗体写作使诗人能够顺应自然的口语节奏，不受固定押韵格式的束缚。",
+    "collocations": [
+      [
+        "compose in free verse",
+        "以自由诗体创作"
+      ],
+      [
+        "unrhymed free verse",
+        "无韵自由诗"
+      ]
+    ],
+    "derivatives": [
+      "verse n. 诗节，韵文"
+    ],
+    "synonyms": [
+      "open form poetry",
+      "unrhymed verse"
+    ]
+  },
+  "resistivity": {
+    "word": "resistivity",
+    "syllables": "re·sis·tiv·i·ty",
+    "ipa": "/ˌriːzɪˈstɪvəti/",
+    "pos": "n.",
+    "meaning": "电阻率",
+    "note": "",
+    "speak": "resistivity",
+    "example_en": "Soil **resistivity** surveys reveal buried stone walls by measuring variations in electrical resistance.",
+    "example_cn": "土壤电阻率勘测通过测量电阻差异来探测地下埋藏的石墙。",
+    "collocations": [
+      [
+        "electrical resistivity",
+        "电阻率"
+      ],
+      [
+        "resistivity survey",
+        "电阻率勘测"
+      ]
+    ],
+    "derivatives": [
+      "resist v. 抵抗",
+      "resistance n. 电阻；阻力",
+      "resistant adj. 有抵抗力的"
+    ],
+    "synonyms": [
+      "electrical resistance",
+      "impedance"
+    ]
+  },
+  "radiometer": {
+    "word": "radiometer",
+    "syllables": "ra·di·om·e·ter",
+    "ipa": "/ˌreɪdiˈɒmɪtə(r)/",
+    "pos": "n.",
+    "meaning": "辐射计",
+    "note": "",
+    "speak": "radiometer",
+    "example_en": "Weather satellites carry an infrared **radiometer** to measure cloud-top temperatures accurately.",
+    "example_cn": "气象卫星搭载了红外辐射计，用于精确测量云顶温度。",
+    "collocations": [
+      [
+        "infrared radiometer",
+        "红外辐射计"
+      ],
+      [
+        "microwave radiometer",
+        "微波辐射计"
+      ]
+    ],
+    "derivatives": [
+      "radiation n. 辐射",
+      "radiometric adj. 辐射测量的"
+    ],
+    "synonyms": [
+      "radiation sensor",
+      "detector"
+    ]
+  },
+  "non-destructive": {
+    "word": "non-destructive",
+    "syllables": "non-de·struc·tive",
+    "ipa": "/ˌnɒn dɪˈstrʌktɪv/",
+    "pos": "adj.",
+    "meaning": "非破坏性的",
+    "note": "",
+    "speak": "non-destructive",
+    "example_en": "Museums rely on **non-destructive** X-ray imaging to examine fragile paintings without touching the canvas.",
+    "example_cn": "博物馆依靠非破坏性 X 射线成像技术，在不触碰画布的情况下检测脆弱画作。",
+    "collocations": [
+      [
+        "non-destructive testing",
+        "无损检测"
+      ],
+      [
+        "non-destructive archaeology",
+        "非破坏性考古"
+      ]
+    ],
+    "derivatives": [
+      "destructive adj. 破坏性的",
+      "destroy v. 破坏"
+    ],
+    "synonyms": [
+      "non-invasive",
+      "harmless",
+      "intact-preserving"
+    ]
+  },
+  "bolts": {
+    "word": "bolts",
+    "syllables": "bolts",
+    "ipa": "/bəʊlts/",
+    "pos": "n.",
+    "meaning": "螺栓",
+    "note": "",
+    "speak": "bolts",
+    "example_en": "Engineers inspected thousands of steel **bolts** holding the suspension bridge cables in place.",
+    "example_cn": "工程师检查了数千枚固定悬索桥缆索的钢制螺栓。",
+    "collocations": [
+      [
+        "nuts and bolts",
+        "螺母与螺栓；基本细节"
+      ],
+      [
+        "steel bolts",
+        "钢螺栓"
+      ],
+      [
+        "a bolt of lightning",
+        "一道闪电"
+      ]
+    ],
+    "derivatives": [
+      "bolt v. 用螺栓固定；猛冲"
+    ],
+    "synonyms": [
+      "fasteners",
+      "screws",
+      "rivets"
+    ]
+  },
+  "distortion": {
+    "word": "distortion",
+    "syllables": "dis·tor·tion",
+    "ipa": "/dɪˈstɔːʃn/",
+    "pos": "n.",
+    "meaning": "歪曲",
+    "note": "",
+    "speak": "distortion",
+    "example_en": "Every flat world map introduces some degree of geographic **distortion** near the poles.",
+    "example_cn": "每一幅平面世界地图都会在两极附近产生一定程度的地理歪曲失真。",
+    "collocations": [
+      [
+        "visual distortion",
+        "视觉失真"
+      ],
+      [
+        "distortion of facts",
+        "歪曲事实"
+      ],
+      [
+        "audio distortion",
+        "音频失真"
+      ]
+    ],
+    "derivatives": [
+      "distort v. 歪曲，使变形",
+      "distorted adj. 扭曲的"
+    ],
+    "synonyms": [
+      "deformation",
+      "misrepresentation",
+      "warping"
+    ]
+  },
+  "obsess": {
+    "word": "obsess",
+    "syllables": "ob·sess",
+    "ipa": "/əbˈses/",
+    "pos": "v.",
+    "meaning": "使着迷",
+    "note": "",
+    "speak": "obsess",
+    "example_en": "Perfectionists often **obsess** over minor details while overlooking the broader objective.",
+    "example_cn": "完美主义者常常对细枝末节过度着迷执着，却忽略了更宏大的目标。",
+    "collocations": [
+      [
+        "be obsessed with",
+        "对……痴迷"
+      ],
+      [
+        "obsess over details",
+        "执迷于细节"
+      ]
+    ],
+    "derivatives": [
+      "obsession n. 痴迷，执念",
+      "obsessive adj. 强迫性的，着迷的"
+    ],
+    "synonyms": [
+      "preoccupy",
+      "fixate",
+      "consume"
+    ]
+  },
+  "marvelous": {
+    "word": "marvelous",
+    "syllables": "mar·vel·ous",
+    "ipa": "/ˈmɑːvələs/",
+    "pos": "adj.",
+    "meaning": "奇迹般的",
+    "note": "",
+    "speak": "marvelous",
+    "example_en": "The honeybee's hexagonal comb is a **marvelous** example of natural structural efficiency.",
+    "example_cn": "蜜蜂的六边形蜂巢是自然界结构效率的奇迹般典范。",
+    "collocations": [
+      [
+        "a marvelous achievement",
+        "了不起的成就"
+      ],
+      [
+        "marvelous precision",
+        "惊人的精准度"
+      ]
+    ],
+    "derivatives": [
+      "marvel v./n. 惊叹；奇迹",
+      "marvelously adv. 极好地"
+    ],
+    "synonyms": [
+      "wonderful",
+      "extraordinary",
+      "remarkable",
+      "astonishing"
+    ]
+  },
+  "paycheck": {
+    "word": "paycheck",
+    "syllables": "pay·check",
+    "ipa": "/ˈpeɪtʃek/",
+    "pos": "n.",
+    "meaning": "工资",
+    "note": "",
+    "speak": "paycheck",
+    "example_en": "Rising housing costs leave many young families living from **paycheck** to paycheck.",
+    "example_cn": "不断上涨的住房成本让许多年轻家庭只能靠工资勉强月光度日。",
+    "collocations": [
+      [
+        "live paycheck to paycheck",
+        "月光，勉强糊口"
+      ],
+      [
+        "regular paycheck",
+        "固定薪水"
+      ]
+    ],
+    "derivatives": [
+      "paycheque (英式拼写)"
+    ],
+    "synonyms": [
+      "salary",
+      "wages",
+      "earnings",
+      "income"
+    ]
+  },
+  "mycorrhizae": {
+    "word": "mycorrhizae",
+    "syllables": "my·cor·rhi·zae",
+    "ipa": "/ˌmaɪkəˈraɪziː/",
+    "pos": "n.",
+    "meaning": "菌根",
+    "note": "",
+    "speak": "mycorrhizae",
+    "example_en": "Underground **mycorrhizae** form symbiotic networks that trade soil minerals for tree sugars.",
+    "example_cn": "地下的菌根形成共生网络，用土壤矿物质与树木交换糖分。",
+    "collocations": [
+      [
+        "mycorrhizal fungi",
+        "菌根真菌"
+      ],
+      [
+        "symbiotic mycorrhizae",
+        "共生菌根"
+      ]
+    ],
+    "derivatives": [
+      "mycorrhiza (单数)",
+      "mycorrhizal adj. 菌根的"
+    ],
+    "synonyms": [
+      "root fungi",
+      "fungal network"
+    ]
+  },
+  "threadlike": {
+    "word": "threadlike",
+    "syllables": "thread·like",
+    "ipa": "/ˈθredlaɪk/",
+    "pos": "adj.",
+    "meaning": "丝状的",
+    "note": "",
+    "speak": "threadlike",
+    "example_en": "The fungus extends millions of **threadlike** filaments through the forest soil.",
+    "example_cn": "这种真菌在森林土壤中延伸出数以百万计的丝状菌丝。",
+    "collocations": [
+      [
+        "threadlike filaments",
+        "丝状细丝"
+      ],
+      [
+        "threadlike roots",
+        "丝状根须"
+      ]
+    ],
+    "derivatives": [
+      "thread n. 线，细丝"
+    ],
+    "synonyms": [
+      "filamentous",
+      "hair-thin",
+      "slender",
+      "stringy"
+    ]
+  },
+  "woven": {
+    "word": "woven",
+    "syllables": "wo·ven",
+    "ipa": "/ˈwəʊvn/",
+    "pos": "adj. / v.",
+    "meaning": "编织",
+    "note": "",
+    "speak": "woven",
+    "example_en": "Fungal strands are tightly **woven** around tree roots, linking neighbouring pines underground.",
+    "example_cn": "真菌菌丝紧密地编织缠绕在树根周围，将相邻的松树在地下连接起来。",
+    "collocations": [
+      [
+        "tightly woven",
+        "紧密编织的"
+      ],
+      [
+        "woven fabric",
+        "机织布料"
+      ]
+    ],
+    "derivatives": [
+      "weave v. 编织（过去分词 woven）"
+    ],
+    "synonyms": [
+      "intertwined",
+      "interlaced",
+      "knitted",
+      "braided"
+    ]
+  },
+  "finer": {
+    "word": "finer",
+    "syllables": "fin·er",
+    "ipa": "/ˈfaɪnə(r)/",
+    "pos": "adj.",
+    "meaning": "好的（语境常义：更细小的、更精细的）",
+    "note": "原形 fine 的比较级；在植物/菌根类雅思阅读中常表示“更细的”",
+    "speak": "finer",
+    "example_en": "Fungal hyphae are far **finer** than tree roots, allowing them to reach tiny soil pores.",
+    "example_cn": "真菌菌丝比树根细小得多，使它们能够伸入微小的土壤孔隙中。",
+    "collocations": [
+      [
+        "finer particles",
+        "更细小的颗粒"
+      ],
+      [
+        "the finer points",
+        "更精细的要点"
+      ]
+    ],
+    "derivatives": [
+      "fine adj. 细小的；优质的；晴朗的",
+      "finely adv. 精细地"
+    ],
+    "synonyms": [
+      "thinner",
+      "more delicate",
+      "superior",
+      "better"
+    ]
+  },
+  "stump": {
+    "word": "stump",
+    "syllables": "stump",
+    "ipa": "/stʌmp/",
+    "pos": "n.",
+    "meaning": "树桩",
+    "note": "",
+    "speak": "stump",
+    "example_en": "Nearby trees can keep a felled pine **stump** alive for decades by sharing nutrients through roots.",
+    "example_cn": "周围的树木可以通过根系共享养分，让一截被砍伐的松树树桩存活数十年。",
+    "collocations": [
+      [
+        "tree stump",
+        "树桩"
+      ],
+      [
+        "be stumped by a question",
+        "被问题难住"
+      ]
+    ],
+    "derivatives": [],
+    "synonyms": [
+      "stub",
+      "base",
+      "remnant"
+    ]
+  },
+  "conduit": {
+    "word": "conduit",
+    "syllables": "con·duit",
+    "ipa": "/ˈkɒndjuɪt/",
+    "pos": "n.",
+    "meaning": "导管",
+    "note": "",
+    "speak": "conduit",
+    "example_en": "Root fungi act as a biological **conduit**, transferring carbon and chemical warnings between trees.",
+    "example_cn": "根部真菌充当生物导管，在树木之间传递碳元素和化学警报信号。",
+    "collocations": [
+      [
+        "act as a conduit",
+        "充当导管/渠道"
+      ],
+      [
+        "conduit for information",
+        "信息传递渠道"
+      ]
+    ],
+    "derivatives": [],
+    "synonyms": [
+      "channel",
+      "pipe",
+      "duct",
+      "medium"
+    ]
+  },
+  "quota": {
+    "word": "quota",
+    "syllables": "quo·ta",
+    "ipa": "/ˈkwəʊtə/",
+    "pos": "n.",
+    "meaning": "定量",
+    "note": "",
+    "speak": "quota",
+    "example_en": "Strict annual fishing **quotas** were introduced to let North Sea cod stocks recover.",
+    "example_cn": "相关部门出台了严格的年度捕捞定量配额，以使北海鳕鱼种群得以恢复。",
+    "collocations": [
+      [
+        "import quota",
+        "进口配额"
+      ],
+      [
+        "meet a quota",
+        "完成定额"
+      ],
+      [
+        "fishing quota",
+        "捕捞限额"
+      ]
+    ],
+    "derivatives": [],
+    "synonyms": [
+      "allocation",
+      "allowance",
+      "limit",
+      "share"
+    ]
+  },
+  "receipt": {
+    "word": "receipt",
+    "syllables": "re·ceipt",
+    "ipa": "/rɪˈsiːt/",
+    "pos": "n.",
+    "meaning": "收据",
+    "note": "",
+    "speak": "receipt",
+    "example_en": "Always retain your original **receipt** in case you need to claim a warranty repair.",
+    "example_cn": "务必保留原始收据，以防需要申请保修服务。",
+    "collocations": [
+      [
+        "keep the receipt",
+        "保留收据"
+      ],
+      [
+        "on receipt of",
+        "一经收到……"
+      ]
+    ],
+    "derivatives": [
+      "receive v. 收到",
+      "recipient n. 接收者"
+    ],
+    "synonyms": [
+      "invoice",
+      "slip",
+      "voucher",
+      "proof of purchase"
+    ]
+  },
+  "shroud": {
+    "word": "shroud",
+    "syllables": "shroud",
+    "ipa": "/ʃraʊd/",
+    "pos": "v. / n.",
+    "meaning": "遮蔽；隐藏",
+    "note": "",
+    "speak": "shroud",
+    "example_en": "Dense sea fog frequently **shrouds** the coastal cliffs well into the late afternoon.",
+    "example_cn": "浓密的海雾常常一直笼罩遮蔽着海岸悬崖，直到傍晚时分。",
+    "collocations": [
+      [
+        "be shrouded in mystery",
+        "笼罩在神秘之中"
+      ],
+      [
+        "shrouded in mist",
+        "被薄雾遮蔽"
+      ]
+    ],
+    "derivatives": [],
+    "synonyms": [
+      "conceal",
+      "veil",
+      "envelop",
+      "obscure"
+    ]
+  }
+}

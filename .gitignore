@@ -1,0 +1,18 @@
+# Personal state, API keys & local study history (NEVER commit!)
+user_state.json
+bubei_theme/user_state.json
+bubei_theme/data/dict_cache.json
+
+# Runtime audio cache & isolated Python venv (auto-generated on install/use)
+bubei_theme/audio_cache/
+bubei_theme/.venv/
+.venv/
+
+# Python & macOS junk
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+*.tmp
+*.tmp.mp3
+*.log
