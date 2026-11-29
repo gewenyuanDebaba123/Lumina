@@ -248,7 +248,9 @@ final class LuminaDB {
             return [
                 "id": id,
                 "file": f,
-                "url": "lumina://wallpapers/\(f)",
+                "url": "lumina://app/wallpapers/\(f)",
+                "blur_url": "lumina://app/blur/\(f)",
+                "is_light": WallpaperBlurCache.shared.isLight(forFilename: f),
                 "title": w["title"] ?? id,
                 "subtitle": w["subtitle"] ?? ""
             ]
@@ -301,7 +303,9 @@ final class LuminaDB {
                 return [
                     "id": id,
                     "file": f,
-                    "url": "lumina://wallpapers/\(f)",
+                    "url": "lumina://app/wallpapers/\(f)",
+                    "blur_url": "lumina://app/blur/\(f)",
+                    "is_light": WallpaperBlurCache.shared.isLight(forFilename: f),
                     "title": w["title"] ?? id,
                     "subtitle": w["subtitle"] ?? ""
                 ]
@@ -1361,13 +1365,16 @@ final class LuminaDB {
                 sqlite3_finalize(stmt)
             }
 
+            let curFile = curWp["file"] ?? "cantabria.jpg"
             return [
                 "deck": deck,
                 "stats": stats,
                 "state": st,
                 "current_wallpaper": [
                     "id": curWp["id"] ?? "cantabria",
-                    "url": "lumina://wallpapers/\(curWp["file"] ?? "cantabria.jpg")",
+                    "url": "lumina://app/wallpapers/\(curFile)",
+                    "blur_url": "lumina://app/blur/\(curFile)",
+                    "is_light": WallpaperBlurCache.shared.isLight(forFilename: curFile),
                     "title": curWp["title"] ?? "",
                     "subtitle": curWp["subtitle"] ?? ""
                 ],

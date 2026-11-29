@@ -79,6 +79,7 @@ swiftc -O \
   "$ROOT/macos_app/Sources/App.swift" \
   -framework AppKit \
   -framework WebKit \
+  -framework CoreImage \
   -framework AVFoundation \
   -framework Vision \
   -framework PDFKit \

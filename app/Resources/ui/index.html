@@ -74,6 +74,8 @@ table, #studiedToday, .callout {
   object-fit: cover;
   object-position: center center;
   z-index: 0;
+  transform: translateZ(0);
+  backface-visibility: hidden;
   transition: opacity 640ms var(--bb-ease);
   will-change: opacity;
   pointer-events: none;
@@ -85,6 +87,8 @@ table, #studiedToday, .callout {
   position: fixed;
   inset: 0;
   z-index: 1;
+  transform: translateZ(0);
+  backface-visibility: hidden;
   pointer-events: none;
   background:
     linear-gradient(180deg, rgba(6, 9, 15, 0.16) 0%, rgba(6, 9, 15, 0.02) 26%, rgba(6, 9, 15, 0.06) 66%, rgba(6, 9, 15, 0.34) 100%);
@@ -119,7 +123,7 @@ table, #studiedToday, .callout {
   width: 32px;
   height: 32px;
   border-radius: 999px !important;
-  background: rgba(54, 54, 62, 0.36) !important;
+  background: rgba(48, 50, 60, 0.42) !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   color: rgba(255, 255, 255, 0.88) !important;
   display: inline-flex;
@@ -128,8 +132,8 @@ table, #studiedToday, .callout {
   padding: 0 !important;
   margin: 0 !important;
   cursor: pointer;
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   box-shadow: none !important;
   transition: background 160ms ease, color 160ms ease;
 }
@@ -193,10 +197,10 @@ table, #studiedToday, .callout {
   width: 134px;
   height: 134px;
   border-radius: 20px !important;
-  background: rgba(52, 52, 60, 0.30) !important;
+  background: rgba(46, 48, 58, 0.40) !important;
   border: none !important;
-  backdrop-filter: blur(28px) saturate(190%) brightness(1.08);
-  -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(1.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   box-shadow: none !important;
   display: flex;
   flex-direction: column;
@@ -251,10 +255,10 @@ table, #studiedToday, .callout {
   padding: 9px 18px 8px 18px !important;
   margin: 0 !important;
   border-radius: 8px !important;
-  background: rgba(52, 52, 60, 0.30) !important;
+  background: rgba(46, 48, 58, 0.40) !important;
   border: none !important;
-  backdrop-filter: blur(26px) saturate(195%) brightness(1.08);
-  -webkit-backdrop-filter: blur(26px) saturate(195%) brightness(1.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   box-shadow: none !important;
   cursor: pointer;
   display: flex;
@@ -1299,9 +1303,9 @@ table, #studiedToday, .callout {
   transform: translate3d(100%, 0, 0);
   border-left: 1px solid rgba(255, 255, 255, 0.08);
   pointer-events: none;
-  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
-  contain: layout paint style;
+  contain: layout style;
   backface-visibility: hidden;
   overflow: hidden;
 }
@@ -1319,28 +1323,25 @@ table, #studiedToday, .callout {
   transform: translate3d(100%, 0, 0);
 }
 
-/* Home foreground slides left while wallpaper stays 100% stationary; pause heavy live blur during slide */
-#bubei-home .bb-top-bar,
-#bubei-home .bb-center-stage,
-#bubei-home .bb-bottom-area {
-  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+/* Entire Home foreground slides left as 1 single GPU-promoted layer while wallpaper stays stationary */
+#bubei-home .bb-home-fg {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: translate3d(0, 0, 0);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
   backface-visibility: hidden;
 }
-#bubei-home.bb-study-pushed .bb-top-bar,
-#bubei-home.bb-study-pushed .bb-center-stage,
-#bubei-home.bb-study-pushed .bb-bottom-area {
+#bubei-home.bb-study-pushed .bb-home-fg {
   transform: translate3d(-30vw, 0, 0);
 }
-#bubei-home.bb-study-animating .bb-avatar-btn,
-#bubei-home.bb-study-animating .bb-center-checkin,
-#bubei-home.bb-study-animating .bb-action-card,
-#bubei-home.bb-study-animating .bb-blank-cta-btn {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
 
-/* Velvety full-bleed blurred photography backdrop (pre-baked onto lightweight GPU canvas = 0ms blur per frame!) */
+/* Velvety full-bleed blurred photography backdrop (native CoreImage pre-baked = 0ms blur per frame!) */
 #bbs-bg-img {
   position: absolute;
   inset: 0;
@@ -1353,6 +1354,14 @@ table, #studiedToday, .callout {
   z-index: 0;
   pointer-events: none;
   -webkit-user-drag: none;
+}
+#bb-study-layer.bbs-prebaked #bbs-bg-img {
+  filter: none !important;
+  transform: scale(1.04) translateZ(0);
+  display: block !important;
+}
+#bb-study-layer.bbs-prebaked #bbs-bg-canvas {
+  display: none !important;
 }
 #bbs-bg-canvas {
   position: absolute;
@@ -2507,8 +2516,8 @@ html, body {
   border-radius: 999px;
   border: 1px solid rgba(255,255,255,0.22);
   background: rgba(15, 20, 30, 0.44);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: #f8fafc;
   font-size: 15px;
   font-weight: 500;
@@ -3096,10 +3105,11 @@ html, body {
 <div class="bb-mac-drag-strip"></div>
 <div id="bubei-home" data-fs="md">
   <!-- Background Crossfade Layers -->
-  <img id="bb-wp-a" class="bb-wp-layer active" src="lumina://wallpapers/cantabria.jpg" alt="" draggable="false">
-  <img id="bb-wp-b" class="bb-wp-layer inactive" src="lumina://wallpapers/cantabria.jpg" alt="" draggable="false">
+  <img id="bb-wp-a" class="bb-wp-layer active" src="lumina://app/wallpapers/cantabria.jpg" alt="" crossorigin="anonymous" draggable="false">
+  <img id="bb-wp-b" class="bb-wp-layer inactive" src="lumina://app/wallpapers/cantabria.jpg" alt="" crossorigin="anonymous" draggable="false">
   <div class="bb-vignette"></div>
 
+  <div class="bb-home-fg">
   <!-- Minimal Top Bar: Subtle Avatar -->
   <div class="bb-top-bar">
     <button class="bb-avatar-btn" onclick="bbOpenPanel('profile')" title="个人中心与学习统计">
@@ -3182,6 +3192,7 @@ html, body {
       </button>
     </div>
   </div>
+  </div>
 
   <!-- Pull-Down Minimal Search Overlay -->
   <div id="bb-search-drawer" class="bb-search-drawer hidden">
@@ -3203,7 +3214,7 @@ html, body {
   <!-- Immersive Full-Screen Study Overlay -->
   
 <div id="bb-study-layer" class="hidden">
-  <img id="bbs-bg-img" src="lumina://wallpapers/cantabria.jpg" alt="" draggable="false">
+  <img id="bbs-bg-img" src="lumina://app/blur/cantabria.jpg" alt="" crossorigin="anonymous" draggable="false">
   <canvas id="bbs-bg-canvas" width="192" height="120" aria-hidden="true"></canvas>
   <div id="bbs-bg-scrim"></div>
   <div id="bbs-stage" class="bbs-stage"></div>
@@ -3632,21 +3643,26 @@ html, body {
   let pendingSynWord = '';
   let rightQuizTimer = null;
   let closeLayerTimer = null;
-  let animGuardTimer = null;
+  let closeEndHandler = null;
+  let openRaf1 = 0;
+  let openRaf2 = 0;
+  let audioDeferTimer = null;
   let bakedBackdropSrc = '';
 
-  function markHomeAnimating(ms) {
-    const home = document.getElementById('bubei-home');
-    if (!home) return;
-    home.classList.add('bb-study-animating');
-    clearTimeout(animGuardTimer);
-    animGuardTimer = setTimeout(() => home.classList.remove('bb-study-animating'), ms || 330);
+  function cancelPendingOpenClose() {
+    clearTimeout(closeLayerTimer);
+    closeLayerTimer = null;
+    if (openRaf1) { cancelAnimationFrame(openRaf1); openRaf1 = 0; }
+    if (openRaf2) { cancelAnimationFrame(openRaf2); openRaf2 = 0; }
+    if (closeEndHandler) {
+      const layer = document.getElementById('bb-study-layer');
+      if (layer) layer.removeEventListener('transitionend', closeEndHandler);
+      closeEndHandler = null;
+    }
   }
 
   function openStudyLayer() {
-    clearTimeout(closeLayerTimer);
-    closeLayerTimer = null;
-    markHomeAnimating(330);
+    cancelPendingOpenClose();
     const layer = document.getElementById('bb-study-layer');
     const home = document.getElementById('bubei-home');
     if (!layer) return;
@@ -3657,10 +3673,13 @@ html, body {
     }
     layer.classList.remove('hidden');
     layer.classList.remove('open');
-    void layer.offsetWidth;
-    requestAnimationFrame(() => {
-      layer.classList.add('open');
-      if (home) home.classList.add('bb-study-pushed');
+    openRaf1 = requestAnimationFrame(() => {
+      openRaf1 = 0;
+      openRaf2 = requestAnimationFrame(() => {
+        openRaf2 = 0;
+        layer.classList.add('open');
+        if (home) home.classList.add('bb-study-pushed');
+      });
     });
   }
 
@@ -4266,15 +4285,25 @@ html, body {
     session._animMode = 'card_in';
     renderStage();
     session._animMode = 'none';
+    clearTimeout(audioDeferTimer);
     if (deferPreload) {
-      setTimeout(preloadUpcomingCards, 360);
+      setTimeout(preloadUpcomingCards, 380);
+      if (shouldAutoAudio) {
+        audioDeferTimer = setTimeout(() => {
+          if (session && currentItem() === item) {
+            speak(item.card.speak || item.card.word, item.card.word_audio_url);
+          }
+        }, 180);
+      } else {
+        stopAudio();
+      }
     } else {
       preloadUpcomingCards();
-    }
-    if (shouldAutoAudio) {
-      speak(item.card.speak || item.card.word, item.card.word_audio_url);
-    } else {
-      stopAudio();
+      if (shouldAutoAudio) {
+        speak(item.card.speak || item.card.word, item.card.word_audio_url);
+      } else {
+        stopAudio();
+      }
     }
   }
 
@@ -5153,22 +5182,44 @@ html, body {
       }
     });
 
-    const activeWp = document.querySelector('.bb-wp-layer.active');
-    const bg = document.getElementById('bbs-bg-img');
-    if (activeWp && bg && activeWp.src && bg.src !== activeWp.src) {
-      bg.src = activeWp.src;
+    const layer = document.getElementById('bb-study-layer');
+    if (!layer || !layer.classList.contains('bbs-prebaked')) {
+      const activeWp = document.querySelector('.bb-wp-layer.active');
+      const bg = document.getElementById('bbs-bg-img');
+      if (activeWp && bg && activeWp.src && bg.src !== activeWp.src) {
+        bg.src = activeWp.src;
+      }
+      syncStudyToneFromImg();
     }
-    syncStudyToneFromImg();
 
     // Render first card BEFORE starting horizontal push so Frame 1 incurs zero DOM layout cost!
     startCurrentCard(true);
     openStudyLayer();
   };
 
+  window._bbSetStudyBackdrop = function(rawUrl, blurUrl, isLight) {
+    const layer = document.getElementById('bb-study-layer');
+    const bg = document.getElementById('bbs-bg-img');
+    if (!layer || !bg) return;
+    if (blurUrl) {
+      layer.classList.add('bbs-prebaked');
+      layer.classList.remove('bbs-canvas-ready');
+      layer.dataset.tone = isLight ? 'light' : 'dark';
+      if (bg.src !== blurUrl) bg.src = blurUrl;
+      bakedBackdropSrc = blurUrl;
+    } else {
+      layer.classList.remove('bbs-prebaked');
+      if (rawUrl && bg.src !== rawUrl) bg.src = rawUrl;
+      syncStudyToneFromImg();
+    }
+  };
+
   function syncStudyToneFromImg(force) {
     const img = document.getElementById('bbs-bg-img');
     const layer = document.getElementById('bb-study-layer');
-    if (!img || !layer || !img.complete || !img.naturalWidth) return;
+    if (!img || !layer) return;
+    if (layer.classList.contains('bbs-prebaked') && !force) return;
+    if (!img.complete || !img.naturalWidth) return;
     if (!force && img.src && img.src === bakedBackdropSrc && layer.classList.contains('bbs-canvas-ready')) return;
     try {
       const w = 48, h = 30;
@@ -5183,14 +5234,18 @@ html, body {
       const sw = Math.max(1, Math.floor(img.naturalWidth * 0.84));
       const sh = Math.max(1, Math.floor(img.naturalHeight * 0.84));
       ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
-      const d = ctx.getImageData(0, 0, w, h).data;
-      let sumY = 0;
-      const n = w * h;
-      for (let i = 0; i < d.length; i += 4) {
-        sumY += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-      }
-      const isLight = (sumY / n) >= 132;
-      layer.dataset.tone = isLight ? 'light' : 'dark';
+
+      let isLight = (layer.dataset.tone === 'light');
+      try {
+        const d = ctx.getImageData(0, 0, w, h).data;
+        let sumY = 0;
+        const n = w * h;
+        for (let i = 0; i < d.length; i += 4) {
+          sumY += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        }
+        isLight = (sumY / n) >= 132;
+        layer.dataset.tone = isLight ? 'light' : 'dark';
+      } catch (_) {}
 
       // Two-pass bilinear + soft multi-tap pyramid so canvas blur is silky on ALL macOS WebKit versions!
       const tiny = document.createElement('canvas');
@@ -5778,6 +5833,9 @@ html, body {
     },
     exitToHome() {
       clearTimeout(rightQuizTimer);
+      clearTimeout(audioDeferTimer);
+      audioDeferTimer = null;
+      cancelPendingOpenClose();
       hideSynPop();
       stopAudio();
       // If user already passed/decided the current word (on detail/quiz_wrong/quiz_right) and exits early,
@@ -5792,16 +5850,22 @@ html, body {
       }
       const layer = document.getElementById('bb-study-layer');
       const home = document.getElementById('bubei-home');
-      markHomeAnimating(330);
       if (home) home.classList.remove('bb-study-pushed');
       session = null;
       if (layer) {
         layer.classList.remove('open');
-        clearTimeout(closeLayerTimer);
-        closeLayerTimer = setTimeout(() => {
+        const finishClose = () => {
+          cancelPendingOpenClose();
           layer.classList.add('hidden');
           pycmd('bubei:refresh_home');
-        }, 320);
+        };
+        closeEndHandler = (ev) => {
+          if (ev && ev.target === layer && ev.propertyName === 'transform') {
+            finishClose();
+          }
+        };
+        layer.addEventListener('transitionend', closeEndHandler);
+        closeLayerTimer = setTimeout(finishClose, 380);
       } else {
         pycmd('bubei:refresh_home');
       }
@@ -6053,10 +6117,13 @@ html, body {
     if (panel) panel.classList.add('hidden');
     const cap = document.getElementById('bb-vb-capsule-anchor');
     if (cap) cap.classList.add('hidden');
-    const activeWp = document.querySelector('.bb-wp-layer.active');
-    const bg = document.getElementById('bbs-bg-img');
-    if (activeWp && bg && activeWp.src && bg.src !== activeWp.src) bg.src = activeWp.src;
-    syncStudyToneFromImg();
+    const layer = document.getElementById('bb-study-layer');
+    if (!layer || !layer.classList.contains('bbs-prebaked')) {
+      const activeWp = document.querySelector('.bb-wp-layer.active');
+      const bg = document.getElementById('bbs-bg-img');
+      if (activeWp && bg && activeWp.src && bg.src !== activeWp.src) bg.src = activeWp.src;
+      syncStudyToneFromImg();
+    }
     _stStart();
     renderStage();
     session._animMode = 'none';
@@ -6095,11 +6162,13 @@ html, body {
     vocab: []
   };
 
-  const FALLBACK_WP_URL = 'lumina://wallpapers/cantabria.jpg';
+  const FALLBACK_WP_URL = 'lumina://app/wallpapers/cantabria.jpg';
   let CUR_ACCENT = 'us';
   let CUR_FONT_SIZE = 'md';
   let ACTIVE_WP_ID = 'cantabria';
   let activeWpLayer = 'a';
+  let lastWpGridSig = '';
+  let bootedPrefs = false;
   let wpCooldownLeft = 0;
   let wpCooldownTimer = null;
   let wpRefreshing = false;
@@ -6178,10 +6247,14 @@ html, body {
         const curImg = activeWpLayer === 'a' ? a : b;
         if (curImg && curImg.src !== targetUrl) curImg.src = targetUrl;
       }
-      const studyBg = document.getElementById('bbs-bg-img');
-      if (studyBg) {
-        studyBg.src = targetUrl;
-        if (window._bbSyncStudyTone) window._bbSyncStudyTone();
+      if (window._bbSetStudyBackdrop) {
+        window._bbSetStudyBackdrop(targetUrl, data.current_wallpaper.blur_url || '', !!data.current_wallpaper.is_light);
+      } else {
+        const studyBg = document.getElementById('bbs-bg-img');
+        if (studyBg) {
+          studyBg.src = targetUrl;
+          if (window._bbSyncStudyTone) window._bbSyncStudyTone();
+        }
       }
     }
 
@@ -6227,15 +6300,26 @@ html, body {
     renderProfilePlan();
     renderStats(data.stats || {});
 
-    // Render Wallpapers & Prefs controls
-    const wpTitle = document.getElementById('bb-wp-title');
-    if (wpTitle) wpTitle.textContent = `精选实景壁纸（${data.wp_pool_size || 100} 张实景图库 · 自适应不拉伸）`;
-    renderWallpaperGrid(data.displayed_wallpapers || []);
+    const panelEl = document.getElementById('bb-panel');
+    const panelOpen = !!(panelEl && !panelEl.classList.contains('hidden'));
+
+    // Render Wallpapers & Prefs controls lazily when needed
+    const wpList = data.displayed_wallpapers || [];
+    const wpSig = ACTIVE_WP_ID + '|' + wpList.map(w => w.id).join(',');
+    if (wpSig !== lastWpGridSig) {
+      lastWpGridSig = wpSig;
+      const wpTitle = document.getElementById('bb-wp-title');
+      if (wpTitle) wpTitle.textContent = `精选实景壁纸（${data.wp_pool_size || 100} 张实景图库 · 自适应不拉伸）`;
+      renderWallpaperGrid(wpList);
+    }
     if (data.wp_cooldown > 0 && !wpCooldownTimer) startWpCooldown(data.wp_cooldown);
 
-    syncPrefControls(st);
-    bbRenderVocab();
-    bbRenderStore();
+    if (!bootedPrefs || (panelOpen && currentPanelTab === 'prefs')) {
+      syncPrefControls(st);
+      bootedPrefs = true;
+    }
+    if (panelOpen && currentPanelTab === 'library') bbRenderVocab();
+    if (panelOpen && currentPanelTab === 'store') bbRenderStore();
   };
 
   window._bbOnSyncUpdated = function(syncInfo) {
@@ -6398,7 +6482,7 @@ html, body {
     const grid = document.getElementById('bb-wp-grid');
     if (!grid || !Array.isArray(list)) return;
     grid.innerHTML = list.map(w => `
-      <div class="bb-wp-card ${w.id === ACTIVE_WP_ID ? 'active' : ''}" data-wp="${esc(w.id)}" onclick="bbSelectWallpaper('${esc(w.id)}','${esc(w.url)}')">
+      <div class="bb-wp-card ${w.id === ACTIVE_WP_ID ? 'active' : ''}" data-wp="${esc(w.id)}" onclick="bbSelectWallpaper('${esc(w.id)}','${esc(w.url)}','${esc(w.blur_url || '')}',${w.is_light ? 'true' : 'false'})">
         <img src="${esc(w.url)}" alt="${esc(w.title)}" draggable="false" onerror="this.src='${FALLBACK_WP_URL}'">
         <div class="bb-wp-card-cap">
           <div class="bb-wp-card-title">${esc(w.title)}</div>
@@ -6495,6 +6579,7 @@ html, body {
     if (cap) cap.classList.toggle('hidden', tab !== 'library' || !APP.deck.has_deck);
 
     if (tab === 'prefs') {
+      syncPrefControls(APP.state || {});
       requestAnimationFrame(() => {
         bbSyncSegThumb(document.getElementById('bb-fontsize-seg'), true);
         bbSyncSegThumb(document.getElementById('bb-round-seg'), true);
@@ -7023,7 +7108,7 @@ html, body {
     bbToast(CUR_ACCENT === 'uk' ? '已切换为英音发音' : '已切换为美音发音');
   };
 
-  window.bbSelectWallpaper = function(wpId, url) {
+  window.bbSelectWallpaper = function(wpId, url, blurUrl, isLight) {
     if (wpRefreshing) return;
     ACTIVE_WP_ID = wpId;
     const imgA = document.getElementById('bb-wp-a');
@@ -7037,10 +7122,14 @@ html, body {
       activeWpLayer = activeWpLayer === 'a' ? 'b' : 'a';
     };
     incoming.src = url;
-    const studyBg = document.getElementById('bbs-bg-img');
-    if (studyBg) {
-      studyBg.src = url;
-      if (window._bbSyncStudyTone) window._bbSyncStudyTone();
+    if (window._bbSetStudyBackdrop) {
+      window._bbSetStudyBackdrop(url, blurUrl || '', !!isLight);
+    } else {
+      const studyBg = document.getElementById('bbs-bg-img');
+      if (studyBg) {
+        studyBg.src = url;
+        if (window._bbSyncStudyTone) window._bbSyncStudyTone();
+      }
     }
     document.querySelectorAll('.bb-wp-card').forEach(c => c.classList.toggle('active', c.dataset.wp === wpId));
     pycmd('bubei:set_wallpaper:' + wpId);

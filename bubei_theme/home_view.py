@@ -102,6 +102,8 @@ table, #studiedToday, .callout {
   object-fit: cover;
   object-position: center center;
   z-index: 0;
+  transform: translateZ(0);
+  backface-visibility: hidden;
   transition: opacity 640ms var(--bb-ease);
   will-change: opacity;
   pointer-events: none;
@@ -113,6 +115,8 @@ table, #studiedToday, .callout {
   position: fixed;
   inset: 0;
   z-index: 1;
+  transform: translateZ(0);
+  backface-visibility: hidden;
   pointer-events: none;
   background:
     linear-gradient(180deg, rgba(6, 9, 15, 0.16) 0%, rgba(6, 9, 15, 0.02) 26%, rgba(6, 9, 15, 0.06) 66%, rgba(6, 9, 15, 0.34) 100%);
@@ -147,7 +151,7 @@ table, #studiedToday, .callout {
   width: 32px;
   height: 32px;
   border-radius: 999px !important;
-  background: rgba(54, 54, 62, 0.36) !important;
+  background: rgba(48, 50, 60, 0.42) !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   color: rgba(255, 255, 255, 0.88) !important;
   display: inline-flex;
@@ -156,8 +160,8 @@ table, #studiedToday, .callout {
   padding: 0 !important;
   margin: 0 !important;
   cursor: pointer;
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   box-shadow: none !important;
   transition: background 160ms ease, color 160ms ease;
 }
@@ -221,10 +225,10 @@ table, #studiedToday, .callout {
   width: 134px;
   height: 134px;
   border-radius: 20px !important;
-  background: rgba(52, 52, 60, 0.30) !important;
+  background: rgba(46, 48, 58, 0.40) !important;
   border: none !important;
-  backdrop-filter: blur(28px) saturate(190%) brightness(1.08);
-  -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(1.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   box-shadow: none !important;
   display: flex;
   flex-direction: column;
@@ -279,10 +283,10 @@ table, #studiedToday, .callout {
   padding: 9px 18px 8px 18px !important;
   margin: 0 !important;
   border-radius: 8px !important;
-  background: rgba(52, 52, 60, 0.30) !important;
+  background: rgba(46, 48, 58, 0.40) !important;
   border: none !important;
-  backdrop-filter: blur(26px) saturate(195%) brightness(1.08);
-  -webkit-backdrop-filter: blur(26px) saturate(195%) brightness(1.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   box-shadow: none !important;
   cursor: pointer;
   display: flex;
@@ -1468,6 +1472,7 @@ def render_home_html(
   <div class="bb-vignette"></div>
 
   <!-- Minimal Top Bar: ONLY left subtle circular avatar (EXACT BuBei macOS Home!) -->
+  <div class="bb-home-fg">
   <div class="bb-top-bar">
     <button class="bb-avatar-btn" onclick="bbOpenPanel('profile')" title="个人中心 · 云同步与学习计划">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1533,6 +1538,7 @@ def render_home_html(
         </svg>
       </button>
     </div>
+  </div>
   </div>
 
   <!-- Pull-Down Minimal Search Overlay (EXACT BuBei macOS look!) -->

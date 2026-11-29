@@ -32,9 +32,9 @@ def render_study_overlay_css() -> str:
   transform: translate3d(100%, 0, 0);
   border-left: 1px solid rgba(255, 255, 255, 0.08);
   pointer-events: none;
-  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
-  contain: layout paint style;
+  contain: layout style;
   backface-visibility: hidden;
   overflow: hidden;
 }
@@ -52,28 +52,25 @@ def render_study_overlay_css() -> str:
   transform: translate3d(100%, 0, 0);
 }
 
-/* Home foreground slides left while wallpaper stays 100% stationary; pause heavy live blur during slide */
-#bubei-home .bb-top-bar,
-#bubei-home .bb-center-stage,
-#bubei-home .bb-bottom-area {
-  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+/* Entire Home foreground slides left as 1 single GPU-promoted layer while wallpaper stays stationary */
+#bubei-home .bb-home-fg {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: translate3d(0, 0, 0);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
   backface-visibility: hidden;
 }
-#bubei-home.bb-study-pushed .bb-top-bar,
-#bubei-home.bb-study-pushed .bb-center-stage,
-#bubei-home.bb-study-pushed .bb-bottom-area {
+#bubei-home.bb-study-pushed .bb-home-fg {
   transform: translate3d(-30vw, 0, 0);
 }
-#bubei-home.bb-study-animating .bb-avatar-btn,
-#bubei-home.bb-study-animating .bb-center-checkin,
-#bubei-home.bb-study-animating .bb-action-card,
-#bubei-home.bb-study-animating .bb-blank-cta-btn {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
 
-/* Velvety full-bleed blurred photography backdrop (pre-baked onto lightweight GPU canvas = 0ms blur per frame!) */
+/* Velvety full-bleed blurred photography backdrop (native CoreImage pre-baked = 0ms blur per frame!) */
 #bbs-bg-img {
   position: absolute;
   inset: 0;
@@ -86,6 +83,14 @@ def render_study_overlay_css() -> str:
   z-index: 0;
   pointer-events: none;
   -webkit-user-drag: none;
+}
+#bb-study-layer.bbs-prebaked #bbs-bg-img {
+  filter: none !important;
+  transform: scale(1.04) translateZ(0);
+  display: block !important;
+}
+#bb-study-layer.bbs-prebaked #bbs-bg-canvas {
+  display: none !important;
 }
 #bbs-bg-canvas {
   position: absolute;
@@ -1202,7 +1207,7 @@ def render_study_overlay_css() -> str:
 def render_study_overlay_html(wp_url: str) -> str:
     return f"""
 <div id="bb-study-layer" class="hidden">
-  <img id="bbs-bg-img" src="{wp_url}" alt="" draggable="false">
+  <img id="bbs-bg-img" src="{wp_url}" alt="" crossorigin="anonymous" draggable="false">
   <canvas id="bbs-bg-canvas" width="192" height="120" aria-hidden="true"></canvas>
   <div id="bbs-bg-scrim"></div>
   <div id="bbs-stage" class="bbs-stage"></div>
@@ -1286,21 +1291,26 @@ def render_study_overlay_js() -> str:
   let pendingSynWord = '';
   let rightQuizTimer = null;
   let closeLayerTimer = null;
-  let animGuardTimer = null;
+  let closeEndHandler = null;
+  let openRaf1 = 0;
+  let openRaf2 = 0;
+  let audioDeferTimer = null;
   let bakedBackdropSrc = '';
 
-  function markHomeAnimating(ms) {
-    const home = document.getElementById('bubei-home');
-    if (!home) return;
-    home.classList.add('bb-study-animating');
-    clearTimeout(animGuardTimer);
-    animGuardTimer = setTimeout(() => home.classList.remove('bb-study-animating'), ms || 330);
+  function cancelPendingOpenClose() {
+    clearTimeout(closeLayerTimer);
+    closeLayerTimer = null;
+    if (openRaf1) { cancelAnimationFrame(openRaf1); openRaf1 = 0; }
+    if (openRaf2) { cancelAnimationFrame(openRaf2); openRaf2 = 0; }
+    if (closeEndHandler) {
+      const layer = document.getElementById('bb-study-layer');
+      if (layer) layer.removeEventListener('transitionend', closeEndHandler);
+      closeEndHandler = null;
+    }
   }
 
   function openStudyLayer() {
-    clearTimeout(closeLayerTimer);
-    closeLayerTimer = null;
-    markHomeAnimating(330);
+    cancelPendingOpenClose();
     const layer = document.getElementById('bb-study-layer');
     const home = document.getElementById('bubei-home');
     if (!layer) return;
@@ -1311,10 +1321,13 @@ def render_study_overlay_js() -> str:
     }
     layer.classList.remove('hidden');
     layer.classList.remove('open');
-    void layer.offsetWidth;
-    requestAnimationFrame(() => {
-      layer.classList.add('open');
-      if (home) home.classList.add('bb-study-pushed');
+    openRaf1 = requestAnimationFrame(() => {
+      openRaf1 = 0;
+      openRaf2 = requestAnimationFrame(() => {
+        openRaf2 = 0;
+        layer.classList.add('open');
+        if (home) home.classList.add('bb-study-pushed');
+      });
     });
   }
 
@@ -1920,15 +1933,25 @@ def render_study_overlay_js() -> str:
     session._animMode = 'card_in';
     renderStage();
     session._animMode = 'none';
+    clearTimeout(audioDeferTimer);
     if (deferPreload) {
-      setTimeout(preloadUpcomingCards, 360);
+      setTimeout(preloadUpcomingCards, 380);
+      if (shouldAutoAudio) {
+        audioDeferTimer = setTimeout(() => {
+          if (session && currentItem() === item) {
+            speak(item.card.speak || item.card.word, item.card.word_audio_url);
+          }
+        }, 180);
+      } else {
+        stopAudio();
+      }
     } else {
       preloadUpcomingCards();
-    }
-    if (shouldAutoAudio) {
-      speak(item.card.speak || item.card.word, item.card.word_audio_url);
-    } else {
-      stopAudio();
+      if (shouldAutoAudio) {
+        speak(item.card.speak || item.card.word, item.card.word_audio_url);
+      } else {
+        stopAudio();
+      }
     }
   }
 
@@ -2807,22 +2830,44 @@ def render_study_overlay_js() -> str:
       }
     });
 
-    const activeWp = document.querySelector('.bb-wp-layer.active');
-    const bg = document.getElementById('bbs-bg-img');
-    if (activeWp && bg && activeWp.src && bg.src !== activeWp.src) {
-      bg.src = activeWp.src;
+    const layer = document.getElementById('bb-study-layer');
+    if (!layer || !layer.classList.contains('bbs-prebaked')) {
+      const activeWp = document.querySelector('.bb-wp-layer.active');
+      const bg = document.getElementById('bbs-bg-img');
+      if (activeWp && bg && activeWp.src && bg.src !== activeWp.src) {
+        bg.src = activeWp.src;
+      }
+      syncStudyToneFromImg();
     }
-    syncStudyToneFromImg();
 
     // Render first card BEFORE starting horizontal push so Frame 1 incurs zero DOM layout cost!
     startCurrentCard(true);
     openStudyLayer();
   };
 
+  window._bbSetStudyBackdrop = function(rawUrl, blurUrl, isLight) {
+    const layer = document.getElementById('bb-study-layer');
+    const bg = document.getElementById('bbs-bg-img');
+    if (!layer || !bg) return;
+    if (blurUrl) {
+      layer.classList.add('bbs-prebaked');
+      layer.classList.remove('bbs-canvas-ready');
+      layer.dataset.tone = isLight ? 'light' : 'dark';
+      if (bg.src !== blurUrl) bg.src = blurUrl;
+      bakedBackdropSrc = blurUrl;
+    } else {
+      layer.classList.remove('bbs-prebaked');
+      if (rawUrl && bg.src !== rawUrl) bg.src = rawUrl;
+      syncStudyToneFromImg();
+    }
+  };
+
   function syncStudyToneFromImg(force) {
     const img = document.getElementById('bbs-bg-img');
     const layer = document.getElementById('bb-study-layer');
-    if (!img || !layer || !img.complete || !img.naturalWidth) return;
+    if (!img || !layer) return;
+    if (layer.classList.contains('bbs-prebaked') && !force) return;
+    if (!img.complete || !img.naturalWidth) return;
     if (!force && img.src && img.src === bakedBackdropSrc && layer.classList.contains('bbs-canvas-ready')) return;
     try {
       const w = 48, h = 30;
@@ -2837,14 +2882,18 @@ def render_study_overlay_js() -> str:
       const sw = Math.max(1, Math.floor(img.naturalWidth * 0.84));
       const sh = Math.max(1, Math.floor(img.naturalHeight * 0.84));
       ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
-      const d = ctx.getImageData(0, 0, w, h).data;
-      let sumY = 0;
-      const n = w * h;
-      for (let i = 0; i < d.length; i += 4) {
-        sumY += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-      }
-      const isLight = (sumY / n) >= 132;
-      layer.dataset.tone = isLight ? 'light' : 'dark';
+
+      let isLight = (layer.dataset.tone === 'light');
+      try {
+        const d = ctx.getImageData(0, 0, w, h).data;
+        let sumY = 0;
+        const n = w * h;
+        for (let i = 0; i < d.length; i += 4) {
+          sumY += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        }
+        isLight = (sumY / n) >= 132;
+        layer.dataset.tone = isLight ? 'light' : 'dark';
+      } catch (_) {}
 
       // Two-pass bilinear + soft multi-tap pyramid so canvas blur is silky on ALL macOS WebKit versions!
       const tiny = document.createElement('canvas');
@@ -3432,6 +3481,9 @@ def render_study_overlay_js() -> str:
     },
     exitToHome() {
       clearTimeout(rightQuizTimer);
+      clearTimeout(audioDeferTimer);
+      audioDeferTimer = null;
+      cancelPendingOpenClose();
       hideSynPop();
       stopAudio();
       // If user already passed/decided the current word (on detail/quiz_wrong/quiz_right) and exits early,
@@ -3446,16 +3498,22 @@ def render_study_overlay_js() -> str:
       }
       const layer = document.getElementById('bb-study-layer');
       const home = document.getElementById('bubei-home');
-      markHomeAnimating(330);
       if (home) home.classList.remove('bb-study-pushed');
       session = null;
       if (layer) {
         layer.classList.remove('open');
-        clearTimeout(closeLayerTimer);
-        closeLayerTimer = setTimeout(() => {
+        const finishClose = () => {
+          cancelPendingOpenClose();
           layer.classList.add('hidden');
           pycmd('bubei:refresh_home');
-        }, 320);
+        };
+        closeEndHandler = (ev) => {
+          if (ev && ev.target === layer && ev.propertyName === 'transform') {
+            finishClose();
+          }
+        };
+        layer.addEventListener('transitionend', closeEndHandler);
+        closeLayerTimer = setTimeout(finishClose, 380);
       } else {
         pycmd('bubei:refresh_home');
       }

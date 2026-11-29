@@ -1,7 +1,149 @@
 import Foundation
 import AppKit
 import WebKit
+import CoreImage
+import ImageIO
 import UniformTypeIdentifiers
+
+// MARK: - Native Pre-Blurred Wallpaper Cache (Zero live CSS blur per frame!)
+
+final class WallpaperBlurCache {
+    static let shared = WallpaperBlurCache()
+
+    private let lock = NSLock()
+    private var cache: [String: (data: Data, isLight: Bool)] = [:]
+    private let ciContext = CIContext(options: [.useSoftwareRenderer: false])
+    private let srgb = CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB()
+
+    func isLight(forFilename name: String) -> Bool {
+        return entry(forFilename: name)?.isLight ?? false
+    }
+
+    func entry(forFilename name: String) -> (data: Data, isLight: Bool)? {
+        let safeName = (name as NSString).lastPathComponent
+        guard !safeName.isEmpty else { return nil }
+
+        lock.lock()
+        if let hit = cache[safeName] {
+            lock.unlock()
+            return hit
+        }
+        lock.unlock()
+
+        guard let fileURL = LuminaDB.resourceURL("wallpapers/\(safeName)"),
+              let imgSrc = CGImageSourceCreateWithURL(fileURL as CFURL, nil),
+              let srcImage = CGImageSourceCreateImageAtIndex(imgSrc, 0, nil) else {
+            return nil
+        }
+
+        let isLight = computeIsLight(srcImage)
+        guard let jpegData = renderBlurredJPEG(srcImage, isLight: isLight) else {
+            return nil
+        }
+
+        let item = (data: jpegData, isLight: isLight)
+        lock.lock()
+        cache[safeName] = item
+        lock.unlock()
+        return item
+    }
+
+    private func computeIsLight(_ image: CGImage) -> Bool {
+        let w = 32
+        let h = 20
+        let bytesPerRow = w * 4
+        var pixels = [UInt8](repeating: 0, count: h * bytesPerRow)
+        guard let ctx = CGContext(
+            data: &pixels,
+            width: w,
+            height: h,
+            bitsPerComponent: 8,
+            bytesPerRow: bytesPerRow,
+            space: srgb,
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ) else {
+            return false
+        }
+        ctx.interpolationQuality = .high
+        let iw = CGFloat(image.width)
+        let ih = CGFloat(image.height)
+        let cropRect = CGRect(x: iw * 0.08, y: ih * 0.08, width: max(1, iw * 0.84), height: max(1, ih * 0.84))
+        let drawImg = image.cropping(to: cropRect) ?? image
+        ctx.draw(drawImg, in: CGRect(x: 0, y: 0, width: w, height: h))
+
+        var sumY: Double = 0
+        let count = w * h
+        for i in 0..<count {
+            let off = i * 4
+            let r = Double(pixels[off])
+            let g = Double(pixels[off + 1])
+            let b = Double(pixels[off + 2])
+            sumY += 0.299 * r + 0.587 * g + 0.114 * b
+        }
+        return (sumY / Double(max(1, count))) >= 132.0
+    }
+
+    private func renderBlurredJPEG(_ image: CGImage, isLight: Bool) -> Data? {
+        let sw = 64
+        let sh = 40
+        guard let smallCtx = CGContext(
+            data: nil,
+            width: sw,
+            height: sh,
+            bitsPerComponent: 8,
+            bytesPerRow: sw * 4,
+            space: srgb,
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ) else {
+            return nil
+        }
+        smallCtx.interpolationQuality = .high
+        let iw = CGFloat(image.width)
+        let ih = CGFloat(image.height)
+        let cropRect = CGRect(x: iw * 0.04, y: ih * 0.04, width: max(1, iw * 0.92), height: max(1, ih * 0.92))
+        let drawImg = image.cropping(to: cropRect) ?? image
+        smallCtx.draw(drawImg, in: CGRect(x: 0, y: 0, width: sw, height: sh))
+        guard let smallCG = smallCtx.makeImage() else { return nil }
+
+        let extent = CGRect(x: 0, y: 0, width: sw, height: sh)
+        let blurredCI = CIImage(cgImage: smallCG)
+            .clampedToExtent()
+            .applyingGaussianBlur(sigma: 6.5)
+            .applyingFilter("CIColorControls", parameters: [
+                kCIInputSaturationKey: isLight ? 1.18 : 1.20,
+                kCIInputBrightnessKey: isLight ? 0.04 : -0.06
+            ])
+            .cropped(to: extent)
+
+        guard let blurredCG = ciContext.createCGImage(blurredCI, from: extent, format: .RGBA8, colorSpace: srgb) else {
+            return nil
+        }
+
+        let ow = 256
+        let oh = 160
+        guard let outCtx = CGContext(
+            data: nil,
+            width: ow,
+            height: oh,
+            bitsPerComponent: 8,
+            bytesPerRow: ow * 4,
+            space: srgb,
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ) else {
+            return nil
+        }
+        outCtx.interpolationQuality = .high
+        outCtx.draw(blurredCG, in: CGRect(x: 0, y: 0, width: ow, height: oh))
+        if !isLight {
+            outCtx.setFillColor(red: 10/255.0, green: 14/255.0, blue: 22/255.0, alpha: 0.14)
+            outCtx.fill(CGRect(x: 0, y: 0, width: ow, height: oh))
+        }
+        guard let finalCG = outCtx.makeImage() else { return nil }
+
+        let rep = NSBitmapImageRep(cgImage: finalCG)
+        return rep.representation(using: .jpeg, properties: [.compressionFactor: 0.88])
+    }
+}
 
 // MARK: - Custom URL Scheme Handler (lumina://)
 
@@ -15,15 +157,29 @@ final class LuminaSchemeHandler: NSObject, WKURLSchemeHandler {
         let relPath = url.path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
 
         var fileURL: URL?
+        var memData: Data?
+        var extraHeaders: [String: String] = [:]
         var mime = "application/octet-stream"
 
         if host == "app" {
-            let target = relPath.isEmpty ? "index.html" : relPath
-            fileURL = LuminaDB.resourceURL("ui/\(target)")
-            if target.hasSuffix(".html") { mime = "text/html; charset=utf-8" }
-            else if target.hasSuffix(".js") { mime = "application/javascript; charset=utf-8" }
-            else if target.hasSuffix(".css") { mime = "text/css; charset=utf-8" }
-            else if target.hasSuffix(".png") { mime = "image/png" }
+            if relPath.hasPrefix("wallpapers/") {
+                fileURL = LuminaDB.resourceURL(relPath)
+                mime = relPath.lowercased().hasSuffix(".png") ? "image/png" : "image/jpeg"
+            } else if relPath.hasPrefix("blur/") {
+                let fname = String(relPath.dropFirst("blur/".count))
+                if let entry = WallpaperBlurCache.shared.entry(forFilename: fname) {
+                    memData = entry.data
+                    mime = "image/jpeg"
+                    extraHeaders["X-Lumina-Tone"] = entry.isLight ? "light" : "dark"
+                }
+            } else {
+                let target = relPath.isEmpty ? "index.html" : relPath
+                fileURL = LuminaDB.resourceURL("ui/\(target)")
+                if target.hasSuffix(".html") { mime = "text/html; charset=utf-8" }
+                else if target.hasSuffix(".js") { mime = "application/javascript; charset=utf-8" }
+                else if target.hasSuffix(".css") { mime = "text/css; charset=utf-8" }
+                else if target.hasSuffix(".png") { mime = "image/png" }
+            }
         } else if host == "wallpapers" {
             fileURL = LuminaDB.resourceURL("wallpapers/\(relPath)")
             mime = relPath.lowercased().hasSuffix(".png") ? "image/png" : "image/jpeg"
@@ -36,7 +192,16 @@ final class LuminaSchemeHandler: NSObject, WKURLSchemeHandler {
             mime = "audio/mpeg"
         }
 
-        guard let targetURL = fileURL, let data = try? Data(contentsOf: targetURL) else {
+        let resolvedData: Data?
+        if let md = memData {
+            resolvedData = md
+        } else if let targetURL = fileURL {
+            resolvedData = try? Data(contentsOf: targetURL)
+        } else {
+            resolvedData = nil
+        }
+
+        guard let data = resolvedData else {
             let resp = HTTPURLResponse(url: url, statusCode: 404, httpVersion: "HTTP/1.1", headerFields: [
                 "Content-Type": "text/plain; charset=utf-8",
                 "Access-Control-Allow-Origin": "*"
@@ -47,12 +212,14 @@ final class LuminaSchemeHandler: NSObject, WKURLSchemeHandler {
             return
         }
 
-        let headers: [String: String] = [
+        let isStaticAsset = (host != "app") || relPath.hasPrefix("wallpapers/") || relPath.hasPrefix("blur/")
+        var headers: [String: String] = [
             "Content-Type": mime,
             "Content-Length": "\(data.count)",
             "Access-Control-Allow-Origin": "*",
-            "Cache-Control": host == "app" ? "no-cache" : "public, max-age=86400"
+            "Cache-Control": isStaticAsset ? "public, max-age=86400" : "no-cache"
         ]
+        for (k, v) in extraHeaders { headers[k] = v }
         let resp = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: headers)!
         urlSchemeTask.didReceive(resp)
         urlSchemeTask.didReceive(data)
@@ -196,7 +363,9 @@ final class LuminaAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate
         webView = WKWebView(frame: window.contentView!.bounds, configuration: config)
         webView.autoresizingMask = [.width, .height]
         webView.navigationDelegate = self
-        webView.setValue(false, forKey: "drawsBackground")
+        if #available(macOS 12.0, *) {
+            webView.underPageBackgroundColor = NSColor(red: 14/255.0, green: 19/255.0, blue: 29/255.0, alpha: 1.0)
+        }
 
         window.contentView?.addSubview(webView)
         window.makeKeyAndOrderFront(nil)
