@@ -69,7 +69,7 @@ def patch_study_js_for_standalone(study_js: str) -> str:
     _stLastAct = Date.now();
     if (_stTimer) return;
     _stTimer = setInterval(() => {
-      const ov = document.getElementById('bb-study-overlay');
+      const ov = document.getElementById('bb-study-layer');
       const open = ov && !ov.classList.contains('hidden');
       if (!open || !session) {
         _stStop();
@@ -139,7 +139,11 @@ def patch_study_js_for_standalone(study_js: str) -> str:
     };
     const panel = document.getElementById('bb-panel');
     if (panel) panel.classList.add('hidden');
-    const ov = document.getElementById('bb-study-overlay');
+    const activeWp = document.querySelector('.bb-wp-layer.active');
+    const bg = document.getElementById('bbs-bg-img');
+    if (activeWp && bg && activeWp.src) bg.src = activeWp.src;
+    syncStudyToneFromImg();
+    const ov = document.getElementById('bb-study-layer');
     if (ov) {
       ov.classList.remove('hidden');
       requestAnimationFrame(() => ov.classList.add('open'));
@@ -172,7 +176,7 @@ html, body {
 /* Give macOS top-left traffic lights their own clean lane so zero UI buttons ever collide */
 .bb-top-bar { padding: 36px 26px 0 26px !important; }
 .bb-panel-header { padding: 34px 22px 12px 22px !important; }
-.bbs-topbar { padding-top: 32px !important; }
+.bbs-top { padding-top: 34px !important; height: 74px !important; }
 .bb-search-drawer { padding-top: 36px !important; }
 .bb-mac-drag-strip {
   position: fixed;
@@ -1328,7 +1332,10 @@ __STUDY_OVERLAY_JS__
         if (curImg && curImg.src !== targetUrl) curImg.src = targetUrl;
       }
       const studyBg = document.getElementById('bbs-bg-img');
-      if (studyBg) studyBg.src = targetUrl;
+      if (studyBg) {
+        studyBg.src = targetUrl;
+        if (window._bbSyncStudyTone) window._bbSyncStudyTone();
+      }
     }
 
     // Daily Word & Check-in
@@ -2150,7 +2157,10 @@ __STUDY_OVERLAY_JS__
     };
     incoming.src = url;
     const studyBg = document.getElementById('bbs-bg-img');
-    if (studyBg) studyBg.src = url;
+    if (studyBg) {
+      studyBg.src = url;
+      if (window._bbSyncStudyTone) window._bbSyncStudyTone();
+    }
     document.querySelectorAll('.bb-wp-card').forEach(c => c.classList.toggle('active', c.dataset.wp === wpId));
     pycmd('bubei:set_wallpaper:' + wpId);
     bbToast('壁纸已切换');
@@ -2259,7 +2269,7 @@ __STUDY_OVERLAY_JS__
 
   function canPullHome() {
     const p = document.getElementById('bb-panel');
-    const s = document.getElementById('bb-study-overlay');
+    const s = document.getElementById('bb-study-layer');
     const sd = document.getElementById('bb-search-drawer');
     return p && p.classList.contains('hidden') && s && s.classList.contains('hidden') && sd && sd.classList.contains('hidden');
   }

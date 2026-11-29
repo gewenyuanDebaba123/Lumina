@@ -1316,8 +1316,9 @@ table, #studiedToday, .callout {
   height: 100vh;
   object-fit: cover;
   object-position: center center;
-  filter: blur(76px) brightness(0.42) saturate(0.92);
-  transform: scale(1.18);
+  filter: blur(84px) brightness(0.84) saturate(1.18);
+  transform: scale(1.22);
+  transition: filter 260ms ease;
   z-index: 0;
   pointer-events: none;
   -webkit-user-drag: none;
@@ -1328,8 +1329,8 @@ table, #studiedToday, .callout {
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 85% 70% at 35% 28%, rgba(255, 255, 255, 0.03) 0%, rgba(12, 15, 22, 0.34) 100%),
-    linear-gradient(180deg, rgba(12, 15, 22, 0.22) 0%, rgba(12, 15, 22, 0.14) 50%, rgba(10, 13, 20, 0.54) 100%);
+    radial-gradient(ellipse 88% 72% at 38% 30%, rgba(255, 255, 255, 0.04) 0%, rgba(12, 16, 24, 0.18) 100%),
+    linear-gradient(180deg, rgba(12, 16, 24, 0.12) 0%, rgba(12, 16, 24, 0.08) 52%, rgba(10, 14, 22, 0.24) 100%);
 }
 
 /* ---- Restrained Native Animations (4-choice fade-in + wrong shake + upper example card rise!) ---- */
@@ -2260,6 +2261,145 @@ table, #studiedToday, .callout {
 }
 .bbs-continue-pill:hover { background: rgba(255, 255, 255, 0.20) !important; }
 
+/* ---- Automatic Light-Tone Wallpaper Adaptive Theme (BuBei Luminous Soft Backdrop + Charcoal Ink) ---- */
+#bb-study-layer[data-tone="light"] {
+  background: #eceaf0;
+  color: #1b1e26;
+}
+#bb-study-layer[data-tone="light"] #bbs-bg-img {
+  filter: blur(92px) brightness(1.04) saturate(1.16);
+  transform: scale(1.24);
+}
+#bb-study-layer[data-tone="light"] #bbs-bg-scrim {
+  background: radial-gradient(ellipse 90% 80% at 50% 45%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.22) 100%);
+}
+#bb-study-layer[data-tone="light"] .bbs-top-center { color: rgba(24, 27, 35, 0.72); }
+#bb-study-layer[data-tone="light"] .bbs-back-btn { color: rgba(24, 27, 35, 0.72) !important; }
+#bb-study-layer[data-tone="light"] .bbs-back-btn:hover { color: #111318 !important; background: rgba(24, 27, 35, 0.06) !important; }
+#bb-study-layer[data-tone="light"] .bbs-tool-btn { color: rgba(24, 27, 35, 0.62) !important; }
+#bb-study-layer[data-tone="light"] .bbs-tool-btn:hover { color: #111318 !important; background: rgba(24, 27, 35, 0.06) !important; }
+#bb-study-layer[data-tone="light"] .bbs-tool-btn.active { color: #d97706 !important; }
+#bb-study-layer[data-tone="light"] .bbs-tool-btn.spell-on { color: #0f766e !important; background: rgba(15, 118, 110, 0.12) !important; }
+#bb-study-layer[data-tone="light"] .bbs-kbd { background: rgba(24, 27, 35, 0.075); color: rgba(24, 27, 35, 0.50); }
+#bb-study-layer[data-tone="light"] .bbs-word { color: #181b22; }
+#bb-study-layer[data-tone="light"] .bbs-word .syl-dot { color: rgba(24, 27, 35, 0.36); }
+#bb-study-layer[data-tone="light"] .bbs-dot { background: rgba(24, 27, 35, 0.18); }
+#bb-study-layer[data-tone="light"] .bbs-accent-pill { background: rgba(24, 27, 35, 0.085); color: rgba(24, 27, 35, 0.78); }
+#bb-study-layer[data-tone="light"] .bbs-ipa { color: rgba(24, 27, 35, 0.64); }
+#bb-study-layer[data-tone="light"] .bbs-quiz-hint,
+#bb-study-layer[data-tone="light"] .bbs-hint-bulb-lbl,
+#bb-study-layer[data-tone="light"] .bbs-helper-caption,
+#bb-study-layer[data-tone="light"] .bbs-sum-tip,
+#bb-study-layer[data-tone="light"] .bbs-sum-count-line,
+#bb-study-layer[data-tone="light"] .bbs-gate-sub,
+#bb-study-layer[data-tone="light"] .bbs-gate-pill-cnt,
+#bb-study-layer[data-tone="light"] .bbs-syn-head,
+#bb-study-layer[data-tone="light"] .bbs-spell-hint { color: rgba(24, 27, 35, 0.48); }
+#bb-study-layer[data-tone="light"] .bbs-skeleton-bar {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.08) 100%);
+}
+#bb-study-layer[data-tone="light"] .bbs-ctx-card,
+#bb-study-layer[data-tone="light"] .bbs-example-card,
+#bb-study-layer[data-tone="light"] .bbs-knowledge-card { background: rgba(255, 255, 255, 0.42); }
+#bb-study-layer[data-tone="light"] .bbs-ctx-en,
+#bb-study-layer[data-tone="light"] .bbs-ex-en,
+#bb-study-layer[data-tone="light"] .bbs-def-line,
+#bb-study-layer[data-tone="light"] .bbs-col-en,
+#bb-study-layer[data-tone="light"] .bbs-deriv-row,
+#bb-study-layer[data-tone="light"] .bbs-k-body,
+#bb-study-layer[data-tone="light"] .bbs-note-callout { color: rgba(24, 27, 35, 0.90); }
+#bb-study-layer[data-tone="light"] .bbs-ctx-en strong,
+#bb-study-layer[data-tone="light"] .bbs-ex-en strong { color: #111318; }
+#bb-study-layer[data-tone="light"] .bbs-ctx-cn,
+#bb-study-layer[data-tone="light"] .bbs-ex-cn,
+#bb-study-layer[data-tone="light"] .bbs-pos,
+#bb-study-layer[data-tone="light"] .bbs-col-cn,
+#bb-study-layer[data-tone="light"] .bbs-sum-item-exp,
+#bb-study-layer[data-tone="light"] .bbs-sp-meaning-line { color: rgba(24, 27, 35, 0.68); }
+#bb-study-layer[data-tone="light"] .bbs-sp-meaning-line:hover { color: #111318; }
+#bb-study-layer[data-tone="light"] .bbs-meaning-txt,
+#bb-study-layer[data-tone="light"] .bbs-col-en { border-bottom-color: rgba(24, 27, 35, 0.26); }
+#bb-study-layer[data-tone="light"] .bbs-col-row:hover .bbs-col-en { color: #111318; border-bottom-color: rgba(24, 27, 35, 0.56); }
+#bb-study-layer[data-tone="light"] .bbs-ex-audio,
+#bb-study-layer[data-tone="light"] .bbs-hint-bulb-btn,
+#bb-study-layer[data-tone="light"] .bbs-gate-skip-btn,
+#bb-study-layer[data-tone="light"] .bbs-gate-pill,
+#bb-study-layer[data-tone="light"] .bbs-sp-pill,
+#bb-study-layer[data-tone="light"] .bbs-continue-pill,
+#bb-study-layer[data-tone="light"] .bbs-note-save {
+  background: rgba(255, 255, 255, 0.44) !important;
+  color: #1c1f26 !important;
+}
+#bb-study-layer[data-tone="light"] .bbs-ex-audio:hover,
+#bb-study-layer[data-tone="light"] .bbs-hint-bulb-btn:hover,
+#bb-study-layer[data-tone="light"] .bbs-gate-skip-btn:hover,
+#bb-study-layer[data-tone="light"] .bbs-gate-pill:hover,
+#bb-study-layer[data-tone="light"] .bbs-sp-pill:hover,
+#bb-study-layer[data-tone="light"] .bbs-continue-pill:hover {
+  background: rgba(255, 255, 255, 0.64) !important;
+  color: #111318 !important;
+}
+#bb-study-layer[data-tone="light"] .bbs-k-tab { color: rgba(24, 27, 35, 0.52) !important; }
+#bb-study-layer[data-tone="light"] .bbs-k-tab:hover { color: #111318 !important; }
+#bb-study-layer[data-tone="light"] .bbs-k-tab.active {
+  background: rgba(24, 27, 35, 0.10) !important;
+  color: #111318 !important;
+}
+#bb-study-layer[data-tone="light"] .bbs-k-body::-webkit-scrollbar-thumb,
+#bb-study-layer[data-tone="light"] .bbs-sum-flush-list::-webkit-scrollbar-thumb {
+  background: rgba(24, 27, 35, 0.14);
+}
+#bb-study-layer[data-tone="light"] .bbs-syn-word { color: rgba(24, 27, 35, 0.86); }
+#bb-study-layer[data-tone="light"] .bbs-syn-word:hover { background: rgba(24, 27, 35, 0.08); color: #111318; }
+#bb-study-layer[data-tone="light"] .bbs-syn-word.selected { background: rgba(79, 98, 168, 0.20); color: #111318; }
+#bb-study-layer[data-tone="light"] .bbs-syn-word.self { color: rgba(24, 27, 35, 0.40); }
+#bb-study-layer[data-tone="light"] .bbs-syn-sep { color: rgba(24, 27, 35, 0.28); }
+#bb-study-layer[data-tone="light"] .bbs-choice {
+  background: rgba(255, 255, 255, 0.40) !important;
+  color: #181b22 !important;
+}
+#bb-study-layer[data-tone="light"] .bbs-choice:hover:not(.locked) { background: rgba(255, 255, 255, 0.58) !important; }
+#bb-study-layer[data-tone="light"] .bbs-choice-head { color: rgba(24, 27, 35, 0.54); }
+#bb-study-layer[data-tone="light"] .bbs-choice-body { color: rgba(24, 27, 35, 0.88); }
+#bb-study-layer[data-tone="light"] .bbs-choice-num { color: rgba(24, 27, 35, 0.36); }
+#bb-study-layer[data-tone="light"] .bbs-choice.correct { background: rgba(16, 163, 118, 0.22) !important; }
+#bb-study-layer[data-tone="light"] .bbs-choice.correct .bbs-choice-head { color: #0b4a36; }
+#bb-study-layer[data-tone="light"] .bbs-choice.correct .bbs-choice-body { color: rgba(11, 74, 54, 0.82); }
+#bb-study-layer[data-tone="light"] .bbs-choice.wrong { background: rgba(220, 68, 82, 0.20) !important; }
+#bb-study-layer[data-tone="light"] .bbs-choice.wrong .bbs-choice-head { color: #7f1d28; }
+#bb-study-layer[data-tone="light"] .bbs-choice.wrong .bbs-choice-body { color: rgba(127, 29, 40, 0.82); }
+#bb-study-layer[data-tone="light"] .bbs-choice.dimmed { background: rgba(255, 255, 255, 0.22) !important; }
+#bb-study-layer[data-tone="light"] .bbs-choice.dimmed .bbs-choice-head,
+#bb-study-layer[data-tone="light"] .bbs-choice.dimmed .bbs-choice-body { color: rgba(24, 27, 35, 0.36); }
+#bb-study-layer[data-tone="light"] .bbs-choice-note-pill {
+  background: rgba(255, 255, 255, 0.46) !important;
+  color: #0b4a36 !important;
+}
+#bb-study-layer[data-tone="light"] .bbs-choice-note-pill .bbs-kbd {
+  background: rgba(11, 74, 54, 0.10);
+  color: rgba(11, 74, 54, 0.72);
+}
+#bb-study-layer[data-tone="light"] .bbs-act { color: #181b22 !important; }
+#bb-study-layer[data-tone="light"] .bbs-act:active { background: rgba(24, 27, 35, 0.07) !important; }
+#bb-study-layer[data-tone="light"] .bbs-gate-title,
+#bb-study-layer[data-tone="light"] .bbs-sp-bare-input,
+#bb-study-layer[data-tone="light"] .bbs-sum-item-word { color: #181b22; }
+#bb-study-layer[data-tone="light"] .bbs-sp-bare-input::placeholder { color: rgba(24, 27, 35, 0.20); }
+#bb-study-layer[data-tone="light"] .bbs-sp-bare-input.ok { color: #059669; }
+#bb-study-layer[data-tone="light"] .bbs-sp-bare-input.err { color: #dc2626; }
+#bb-study-layer[data-tone="light"] .bbs-sp-fb-line { color: #b45309; }
+#bb-study-layer[data-tone="light"] .bbs-sp-dot { background: rgba(24, 27, 35, 0.16); }
+#bb-study-layer[data-tone="light"] .bbs-spell-input,
+#bb-study-layer[data-tone="light"] .bbs-note-editor {
+  background: rgba(255, 255, 255, 0.48);
+  color: #181b22;
+  border-color: rgba(24, 27, 35, 0.22);
+}
+#bb-study-layer[data-tone="light"] .bbs-sum-item { border-bottom-color: rgba(24, 27, 35, 0.08); }
+#bb-study-layer[data-tone="light"] .bbs-sum-item:hover { background: rgba(255, 255, 255, 0.22); }
+#bb-study-layer[data-tone="light"] .bbs-sum-ivl { color: #0f766e; }
+#bb-study-layer[data-tone="light"] .bbs-sum-ivl.warn { color: #b45309; }
+
 
 
 /* ==== Standalone macOS Native Window Chrome & 4 Upgrades ==== */
@@ -2275,7 +2415,7 @@ html, body {
 /* Give macOS top-left traffic lights their own clean lane so zero UI buttons ever collide */
 .bb-top-bar { padding: 36px 26px 0 26px !important; }
 .bb-panel-header { padding: 34px 22px 12px 22px !important; }
-.bbs-topbar { padding-top: 32px !important; }
+.bbs-top { padding-top: 34px !important; height: 74px !important; }
 .bb-search-drawer { padding-top: 36px !important; }
 .bb-mac-drag-strip {
   position: fixed;
@@ -4891,6 +5031,7 @@ html, body {
     const activeWp = document.querySelector('.bb-wp-layer.active');
     const bg = document.getElementById('bbs-bg-img');
     if (activeWp && bg && activeWp.src) bg.src = activeWp.src;
+    syncStudyToneFromImg();
 
     const layer = document.getElementById('bb-study-layer');
     if (layer) {
@@ -4899,6 +5040,41 @@ html, body {
     }
     startCurrentCard();
   };
+
+  function syncStudyToneFromImg() {
+    const img = document.getElementById('bbs-bg-img');
+    const layer = document.getElementById('bb-study-layer');
+    if (!img || !layer || !img.complete || !img.naturalWidth) return;
+    try {
+      const w = 24, h = 24;
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      const ctx = cv.getContext('2d', { willReadFrequently: true });
+      if (!ctx) return;
+      const sx = Math.floor(img.naturalWidth * 0.1);
+      const sy = Math.floor(img.naturalHeight * 0.1);
+      const sw = Math.max(1, Math.floor(img.naturalWidth * 0.8));
+      const sh = Math.max(1, Math.floor(img.naturalHeight * 0.8));
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+      const d = ctx.getImageData(0, 0, w, h).data;
+      let sumY = 0;
+      const n = w * h;
+      for (let i = 0; i < d.length; i += 4) {
+        sumY += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+      }
+      const avgY = sumY / n;
+      layer.dataset.tone = (avgY >= 132) ? 'light' : 'dark';
+    } catch (_) {}
+  }
+
+  (function bindStudyToneImg() {
+    const img = document.getElementById('bbs-bg-img');
+    if (img) {
+      img.addEventListener('load', syncStudyToneFromImg);
+      if (img.complete && img.naturalWidth > 0) syncStudyToneFromImg();
+    }
+    window._bbSyncStudyTone = syncStudyToneFromImg;
+  })();
 
   window._bbOnCardCommitted = function(res) {
     if (!res || !res.ok) return;
@@ -5631,7 +5807,7 @@ html, body {
     _stLastAct = Date.now();
     if (_stTimer) return;
     _stTimer = setInterval(() => {
-      const ov = document.getElementById('bb-study-overlay');
+      const ov = document.getElementById('bb-study-layer');
       const open = ov && !ov.classList.contains('hidden');
       if (!open || !session) {
         _stStop();
@@ -5701,7 +5877,11 @@ html, body {
     };
     const panel = document.getElementById('bb-panel');
     if (panel) panel.classList.add('hidden');
-    const ov = document.getElementById('bb-study-overlay');
+    const activeWp = document.querySelector('.bb-wp-layer.active');
+    const bg = document.getElementById('bbs-bg-img');
+    if (activeWp && bg && activeWp.src) bg.src = activeWp.src;
+    syncStudyToneFromImg();
+    const ov = document.getElementById('bb-study-layer');
     if (ov) {
       ov.classList.remove('hidden');
       requestAnimationFrame(() => ov.classList.add('open'));
@@ -5827,7 +6007,10 @@ html, body {
         if (curImg && curImg.src !== targetUrl) curImg.src = targetUrl;
       }
       const studyBg = document.getElementById('bbs-bg-img');
-      if (studyBg) studyBg.src = targetUrl;
+      if (studyBg) {
+        studyBg.src = targetUrl;
+        if (window._bbSyncStudyTone) window._bbSyncStudyTone();
+      }
     }
 
     // Daily Word & Check-in
@@ -6649,7 +6832,10 @@ html, body {
     };
     incoming.src = url;
     const studyBg = document.getElementById('bbs-bg-img');
-    if (studyBg) studyBg.src = url;
+    if (studyBg) {
+      studyBg.src = url;
+      if (window._bbSyncStudyTone) window._bbSyncStudyTone();
+    }
     document.querySelectorAll('.bb-wp-card').forEach(c => c.classList.toggle('active', c.dataset.wp === wpId));
     pycmd('bubei:set_wallpaper:' + wpId);
     bbToast('壁纸已切换');
@@ -6758,7 +6944,7 @@ html, body {
 
   function canPullHome() {
     const p = document.getElementById('bb-panel');
-    const s = document.getElementById('bb-study-overlay');
+    const s = document.getElementById('bb-study-layer');
     const sd = document.getElementById('bb-search-drawer');
     return p && p.classList.contains('hidden') && s && s.classList.contains('hidden') && sd && sd.classList.contains('hidden');
   }
