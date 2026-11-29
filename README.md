@@ -1,64 +1,63 @@
 # Lumina
 
-> 将桌面端 **Anki** 改造为极简沉浸式背单词体验（macOS 深度打磨版）——融合 **FSRS 新一代遗忘曲线**、不背单词风格全屏实景界面、**< 3ms** Web Audio 内存秒播发音、微软 Copilot V2 对话级高清例句语音、柯林斯全屏下拉查词与免费 Apple Vision 识图导入。
+> **开箱即用的原生 macOS 极简沉浸式背单词应用**（纯 Swift 原生独立 App，**无需安装 Anki、无需 Python、无需注册登录**）——内置 **FSRS-5 新一代开源遗忘曲线**、**14 本开源真题词书（42,368 词）**、100 张全屏实景壁纸、**< 3ms** 内存秒播发音、微软 Copilot V2 高清例句人声、柯林斯下拉查词与免费 Apple Vision 识图导入。
 
 <p align="center">
   <img src="assets/Lumina.png" alt="Lumina App Icon" width="128" />
 </p>
 
+<p align="center">
+  <a href="https://github.com/gewenyuanDebaba123/Lumina/releases/latest/download/Lumina-macOS.dmg">
+    <strong>⬇️ 直接下载 Lumina-macOS.dmg（macOS 13.0+ 独立安装包）</strong>
+  </a>
+</p>
+
+---
+
+## 10 秒安装指南（零门槛，无需终端）
+
+1. 点击上方链接下载 **[Lumina-macOS.dmg](https://github.com/gewenyuanDebaba123/Lumina/releases/latest/download/Lumina-macOS.dmg)**（约 97 MB，内含 14 本完整词书与 100 张高清壁纸，离线可用）。
+2. 双击打开 `.dmg`，将 **Lumina.app** 拖入 **Applications（应用程序）** 文件夹即可。
+
+### 首次打开提示「无法验证开发者」怎么办？
+
+因为本项目为个人开源免费软件，未使用付费 Apple 开发者证书公证签名，macOS 首次启动时会拦截一次，按以下两步放行即可（之后永久正常打开）：
+
+1. 先双击尝试打开一次 **Lumina**（弹窗点「完成 / 取消」）。
+2. 打开 macOS **系统设置 → 隐私与安全性**，向下滑动找到「已阻止使用 "Lumina"」，点击 **「仍要打开」** 并输入开机密码 / Touch ID 确认即可。
+
+> **小提示**：也可以在「应用程序」里对 `Lumina.app` 按住 `Control` 键点击 → 选择「打开」；或运行 `xattr -cr /Applications/Lumina.app` 清除隔离属性。
+
 ---
 
 ## 核心特性
 
-- **极简实景首页**：内置 **100 张**精选实景风景图库（支持 2×3 随机刷新与毛玻璃过渡动画、10 秒防抖冷却）、每日一词、签到打卡与实时未完成词数 Dock 红点角标。
-- **严谨记忆流与进度持久化**：
-  - **新词学习（Learn）**：3 关递进（四选一辨义 → 例句语境 + 提示一下 → 无提示终极回想），四选一支持原地变色停顿与**双击定格**（底部「看答案」自动切换为「继续」）。
-  - **智能复习（Review）**：自动启用 **FSRS** 算法 + 当日 3 小时巩固复习节点，含「认识 / 模糊 / 忘记了」与「看中文想英文」回炉机制，支持详情页「记错了」原地撤销。
-  - **断点续背 & 轮后巩固**：中途随时退出自动保存本轮队列进度，再次进入绝不重复已过单词；每轮结束提供极简拼写测试与本轮「小结」词表。
+- **100% 独立原生 macOS 应用 · 离线本地优先**：
+  - 原生 Swift (`AppKit` + `WKWebView` + `SQLite3` + `AVFoundation` + `Vision` + `PDFKit`) 构建，**彻底告别 Anki 依赖**，双击即用。
+  - **无需注册登录**，个人中心提供一键「导出备份 / 恢复备份」本地数据库文件，数据完全掌握在自己手中。
+- **空白起步 + 内置 14 本开源真题词书库（共 42,368 词）**：
+  - 支持按分类与关键词实时搜索，一键加入学习：
+    - **出国留学**：雅思精编高频 146 词、雅思核心词汇（3,575）、托福核心词汇（4,264）、SAT 核心词汇（4,464）、GRE 核心词汇（6,515）、GMAT 核心词汇（3,047）
+    - **大学考试**：大学英语四级 CET-4（2,607）、大学英语六级 CET-6（2,345）、考研核心词汇（3,728）
+    - **专业英语**：英语专业四级 TEM-4（4,025）、英语专业八级 TEM-8（684）、商务英语 BEC（2,825）
+    - **中学阶段**：高中核心词汇（2,340）、初中核心词汇（1,803）
+  - 每条词汇均自带英/美音标、多词性中文释义、自动加粗双语例句、常用搭配、派生词与近义词。
+- **极简单词本（生词本）**：
+  - 顶部支持搜索 `🔍`、一键隐藏/显示全部中文释义 `👁`（默认隐藏方便自测）与收藏筛选 `•••`。
+  - 5 段丝滑滑动筛选：`全部 | 未学习 | 复习中 | 复习完成 | 已标熟`，支持按日期分组与「按日期筛选」。
+  - 底部悬浮胶囊工具栏：`沉浸刷词 | 随身听 | 听写 | 导出`，四大功能全部开箱可用。
+- **真实学习与复习时长统计**：
+  - 自动精准记录停留在学习、复习与拼写界面的有效专注时长（切后台或闲置超过 90 秒自动暂停计时），实时累计到「今日时长」与「累计时长」。
+- **FSRS-5 严谨记忆流**：
+  - **新词学习（Learn）**：3 关递进（四选一辨义 → 例句语境 + 提示一下 → 无提示终极回想），支持四选一双击定格。
+  - **智能复习（Review）**：内置开源 **FSRS-5** 记忆算法 + 当日 3 小时巩固复习节点，含「认识 / 模糊 / 忘记了」与「看中文想英文」回炉机制，断点退出自动保存进度。
 - **超低延迟真人 + 高清神经发音**：
-  - 单词采用有道真人录音室发音（英音 / 美音），前端 Web Audio API 预解码 + 自动裁切前导静音，点击响应 **`< 3ms`**；点击单词可一键切换音节圆点拆分（`hu·mid`）并发音。
-  - 例句采用微软 **Copilot V2 对话级自然人声**（自然语速无变速失真），进入详情页支持自动衔接朗读例句（可在设置开关）。
-- **主页下拉极简查词（柯林斯独立详情页）**：在主页空白处按住鼠标左键下拉（带速度上限平滑虚化跟随），或按 `⌘K` 唤出；支持中英双语检索，点击任意词条进入不背单词同款**柯林斯 / 例句 / 搭配 / 派生 / 近义**全屏详情页并支持一键加入当前词书。
-- **免费智能识图导入**：支持拍照/截图、PDF、Word、CSV、TXT 或直接粘贴文本，默认调用 macOS 原生 Apple Vision OCR 免费识别并自动补全音标、例句、搭配与近义词，一键生成新词书。
-- **朴素扁平原生设置面板**：底部三入口固定直达（左：个人中心 / 中：词书与导入 / 右：壁纸与偏好），支持 **3 档全局页面字体大小**（`紧凑 / 标准 / 偏大`）一键实时生效与丝滑滑动分段控件。
-
----
-
-## 给同学用：复制这段提示词发给你的 AI Agent 一键安装
-
-把下面这段话完整复制，发给任意具备终端能力的 AI Agent（Antigravity / Claude Code / Cursor / Codex 等），即可全自动完成安装与配置：
-
-```text
-请帮我在我的 Mac 上一键安装 Lumina（基于 Anki 桌面端的极简沉浸式背单词插件）：
-仓库地址：https://github.com/gewenyuanDebaba123/Lumina
-
-请按以下步骤执行：
-1. 检查是否已安装 Anki 桌面端（/Applications/Anki.app 或 /Applications/Lumina.app）；如果未安装，优先通过 Homebrew（brew install --cask anki）安装，若没有 Homebrew 则引导我从 https://apps.ankiweb.net 下载安装 macOS 版 Anki 并首次打开初始化一次。
-2. 浅克隆该仓库到临时目录：
-   git clone --depth 1 https://github.com/gewenyuanDebaba123/Lumina.git /tmp/lumina-install
-3. 运行安装脚本（安装插件 + 隔离环境的 edge-tts 高清例句语音引擎 + 替换应用图标）：
-   cd /tmp/lumina-install && chmod +x install.sh && ./install.sh --icon
-   （如果我希望顺便把应用改名为 Lumina.app，把 --icon 换成 --rename-app）
-4. 清理临时目录 rm -rf /tmp/lumina-install，确认插件目录 ~/Library/Application Support/Anki2/addons21/bubei_theme 完整无误，然后告诉我按 Cmd+Q 重启应用即可开始使用。
-```
-
-> **提示**：首次启动后，点击主页底部**中间按钮 → 智能导入**，即可直接拖入你的单词表照片 / PDF / Word / TXT，免费自动补全音标例句并一键建词书。
-
----
-
-## 手动命令行一键安装（macOS）
-
-前提：已安装 [Anki Desktop](https://apps.ankiweb.net/)（23.10+ / 24.x / 25.x，支持 Apple Silicon 与 Intel Mac）。
-
-```bash
-git clone --depth 1 https://github.com/gewenyuanDebaba123/Lumina.git /tmp/lumina-install \
-  && cd /tmp/lumina-install \
-  && chmod +x install.sh \
-  && ./install.sh --icon \
-  && rm -rf /tmp/lumina-install
-```
-
-如需同时将 `/Applications/Anki.app` 重命名为 `/Applications/Lumina.app`（不破坏 macOS 公证签名），把 `--icon` 改为 `--rename-app` 即可。
+  - 单词采用真人词典录音（英音 / 美音），前端 Web Audio API 预解码实现 **`< 3ms`** 秒播；例句内置原生 Swift 实现的微软 **Copilot V2 对话级神经人声**（无需 Python / edge-tts）。
+- **主页下拉查词（柯林斯详解） & 免费拍照识图导入**：
+  - 在主页空白处按住鼠标左键下拉（带速度上限平滑虚化跟随）或按 `⌘K` 唤出中英双语查词，点击词条查看柯林斯 / 例句 / 搭配 / 近义并一键加词。
+  - 「智能导入」调用 macOS 原生 **Apple Vision OCR** + **PDFKit**，免费识别图片、PDF、Word、CSV、TXT 或粘贴文本，并自动联网补全音标与例句。
+- **100 张高清实景壁纸 + 3 档全局字体**：
+  - 支持 2×3 随机刷新壁纸（10 秒冷却）、3 档页面字号（`紧凑 / 标准 / 偏大`）即时切换，以及未完成任务数 Dock 红点角标。
 
 ---
 
@@ -77,11 +76,19 @@ git clone --depth 1 https://github.com/gewenyuanDebaba123/Lumina.git /tmp/lumina
 
 ---
 
-## 隐私与安全说明
+## 从源码构建（开发者）
 
-- `.gitignore` 已默认排除所有个人学习状态（`user_state.json`）、本地查词缓存（`dict_cache.json`）、本地音频缓存（`audio_cache/`）与虚拟环境（`.venv/`）。
-- 更换应用图标使用 macOS 原生 `NSWorkspace.setIcon` 扩展属性机制，不篡改 Anki 签名包内容，完全通过 Gatekeeper 校验。
+只需 macOS 13+ 与 Xcode Command Line Tools（`swiftc`）：
 
-## License
+```bash
+git clone https://github.com/gewenyuanDebaba123/Lumina.git
+cd Lumina
+chmod +x macos_app/build_dmg.sh
+./macos_app/build_dmg.sh
+# 构建产物：build/Lumina.app 与 build/Lumina-macOS.dmg
+```
 
-[MIT](./LICENSE)
+## 隐私与开源许可
+
+- 所有学习记录、词书与音频缓存均保存在本机 `~/Library/Application Support/Lumina/`，无任何账号注册、埋点或云端追踪。
+- 内置词书整理自开源词库项目，项目代码采用 [MIT License](./LICENSE)。

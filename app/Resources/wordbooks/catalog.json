@@ -1,0 +1,142 @@
+[
+  {
+    "id": "ielts_146",
+    "title": "雅思精编高频 146 词",
+    "tag": "IELTS+",
+    "category": "出国留学",
+    "color": "#1b5675",
+    "count": 146,
+    "file": "ielts_146.json.gz",
+    "size_kb": 31.5
+  },
+  {
+    "id": "ielts_core",
+    "title": "雅思核心词汇",
+    "tag": "IELTS",
+    "category": "出国留学",
+    "color": "#1d5a7a",
+    "count": 3575,
+    "file": "ielts_core.json.gz",
+    "size_kb": 738.5
+  },
+  {
+    "id": "toefl_core",
+    "title": "托福核心词汇",
+    "tag": "TOEFL",
+    "category": "出国留学",
+    "color": "#2a4f6e",
+    "count": 4264,
+    "file": "toefl_core.json.gz",
+    "size_kb": 864.2
+  },
+  {
+    "id": "sat_core",
+    "title": "SAT 核心词汇",
+    "tag": "SAT",
+    "category": "出国留学",
+    "color": "#254566",
+    "count": 4464,
+    "file": "sat_core.json.gz",
+    "size_kb": 772.8
+  },
+  {
+    "id": "gre_core",
+    "title": "GRE 核心词汇",
+    "tag": "GRE",
+    "category": "出国留学",
+    "color": "#3c3b68",
+    "count": 6515,
+    "file": "gre_core.json.gz",
+    "size_kb": 1085.7
+  },
+  {
+    "id": "gmat_core",
+    "title": "GMAT 核心词汇",
+    "tag": "GMAT",
+    "category": "出国留学",
+    "color": "#473b63",
+    "count": 3047,
+    "file": "gmat_core.json.gz",
+    "size_kb": 582.6
+  },
+  {
+    "id": "cet4_core",
+    "title": "大学英语四级",
+    "tag": "CET-4",
+    "category": "大学考试",
+    "color": "#22575e",
+    "count": 2607,
+    "file": "cet4_core.json.gz",
+    "size_kb": 583.0
+  },
+  {
+    "id": "cet6_core",
+    "title": "大学英语六级",
+    "tag": "CET-6",
+    "category": "大学考试",
+    "color": "#1f4e5c",
+    "count": 2345,
+    "file": "cet6_core.json.gz",
+    "size_kb": 510.5
+  },
+  {
+    "id": "kaoyan_core",
+    "title": "考研核心词汇",
+    "tag": "考研",
+    "category": "大学考试",
+    "color": "#594132",
+    "count": 3728,
+    "file": "kaoyan_core.json.gz",
+    "size_kb": 781.8
+  },
+  {
+    "id": "tem4_core",
+    "title": "英语专业四级",
+    "tag": "TEM-4",
+    "category": "专业英语",
+    "color": "#324d5c",
+    "count": 4025,
+    "file": "tem4_core.json.gz",
+    "size_kb": 781.4
+  },
+  {
+    "id": "tem8_core",
+    "title": "英语专业八级",
+    "tag": "TEM-8",
+    "category": "专业英语",
+    "color": "#2f4059",
+    "count": 684,
+    "file": "tem8_core.json.gz",
+    "size_kb": 117.3
+  },
+  {
+    "id": "bec_core",
+    "title": "BEC 商务英语",
+    "tag": "BEC",
+    "category": "职场商务",
+    "color": "#3a4b5c",
+    "count": 2825,
+    "file": "bec_core.json.gz",
+    "size_kb": 614.2
+  },
+  {
+    "id": "gaozhong_core",
+    "title": "高中核心词汇",
+    "tag": "高中",
+    "category": "中学基础",
+    "color": "#2b594f",
+    "count": 2340,
+    "file": "gaozhong_core.json.gz",
+    "size_kb": 505.6
+  },
+  {
+    "id": "chuzhong_core",
+    "title": "初中核心词汇",
+    "tag": "初中",
+    "category": "中学基础",
+    "color": "#2e5c48",
+    "count": 1803,
+    "file": "chuzhong_core.json.gz",
+    "size_kb": 399.6
+  }
+]

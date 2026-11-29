@@ -1,9 +1,17 @@
+# Standalone macOS build artifacts (uploaded to GitHub Releases, not git)
+build/
+*.dmg
+*.app/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
 # Personal state, API keys & local study history (NEVER commit!)
 user_state.json
 bubei_theme/user_state.json
 bubei_theme/data/dict_cache.json
 
-# Runtime audio cache & isolated Python venv (auto-generated on install/use)
+# Runtime audio cache & isolated Python venv
 bubei_theme/audio_cache/
 bubei_theme/.venv/
 .venv/
