@@ -1,0 +1,81 @@
+# Lumina — Project Memory & Multi-Agent Handoff (`AGENTS.md`)
+
+> **Purpose**: Shared single source of truth for **Antigravity** and **DeepSeek Harness** (and any coding agent working sequentially on this repository). Read this file completely before making any edits so you understand every feature, invariant, and recent change.
+
+---
+
+## 1. Project Identity & Current State
+- **App Name**: **Lumina** (`com.gewenyuan.lumina`) — a 100% standalone native macOS vocabulary-learning app inspired by 不背单词 (BuBeiDanCi).
+- **Repository**: `https://github.com/gewenyuanDebaba123/Lumina` (branch `main`, latest verified release tag `v1.0.0`).
+- **Workspace Path**: `/Users/chentable/Antigravity default workplace/Lumina`
+- **Architecture**: **Pure native Swift (`AppKit` + `WKWebView` + `SQLite3` + `CoreImage` + `AVFoundation` + `Vision` + `PDFKit`)** wrapping a single-file HTML/CSS/JS SPA (`app/Resources/ui/index.html`) served over custom scheme `lumina://app/`.
+- **CRITICAL**: Lumina is **100% independent of Anki and Python at runtime**. Do **NOT** reintroduce AnkiWeb login, Anki desktop dependencies, or Python runtime requirements into the macOS app.
+
+---
+
+## 2. File Map & Responsibilities
+
+### Native macOS App (`macos_app/`)
+- [`macos_app/Sources/App.swift`](macos_app/Sources/App.swift)
+  - `WallpaperBlurCache`: Thread-safe `CoreImage` + `CGContext` pre-blurred `256×160` JPEG backdrop cache (`lumina://app/blur/<file>`) + `isLight` luma detector (`>= 132.0`). Eliminates live CSS `blur(84px)` during animations.
+  - `LuminaSchemeHandler`: Serves `lumina://app/index.html`, `lumina://app/wallpapers/<file>`, `lumina://app/blur/<file>`, and `lumina://audio/<file>` from the same `lumina://app` origin (prevents canvas taint).
+  - `LuminaAppDelegate`: Sets up `NSWindow` + **opaque** `WKWebView` (do NOT set `drawsBackground = false`), native macOS Edit menu (`⌘C/⌘V/⌘A/⌘Z`), `window.pycmd` bridge (`WKScriptMessageHandler` `"lumina"`), Dock badge counter, and cloud sync lifecycle hooks (`applicationDidFinishLaunching`, `applicationDidBecomeActive`, `applicationWillTerminate`).
+- [`macos_app/Sources/Database.swift`](macos_app/Sources/Database.swift)
+  - Local SQLite3 database (`~/Library/Application Support/Lumina/lumina.sqlite`, WAL mode).
+  - Blank-start onboarding + lazy installer for 14 bundled gzipped wordbooks (`app/Resources/wordbooks/`).
+  - FSRS-5 scheduling + 3-hour intra-day consolidation step, real study duration tracker (`study_time` table), check-ins, search history, `单词本` queries.
+  - **2-Way Cloud Folder Sync** (default `~/Library/Mobile Documents/com~apple~CloudDocs/Lumina`, configurable to Google Drive Desktop / OneDrive / Dropbox):
+    - `scheduleCloudPush()`: 2.5s debounced push on `syncQueue` (calls `pushToCloudSyncLocked()` directly inside `syncQueue` — **NEVER** call `syncQueue.sync` inside `syncQueue`!).
+    - `pushToCloudSyncLocked()`: Creates atomic `sqlite3_backup` snapshot converted via `PRAGMA journal_mode=DELETE;` (`lumina-sync.sqlite` + `sync-meta.json`) so zero `-wal`/`-shm` files ever enter iCloud Drive.
+    - `pullAndMergeFromCloudSync()`: Handles `.lumina-sync.sqlite.icloud` placeholders (triggers `startDownloadingUbiquitousItem` and polls up to 8s, never overwriting stubs), guards against empty 0-deck DBs overwriting cloud (`action: "empty_cloud"`), and performs row-level 2-way merge (decks, cards by FSRS `last_review_ts`/`reps`, `revlog` deduped by `(card_id, ts)`, `study_time` `MAX`, `checkins` union, `active_deck_id` + `wallpaper` restore on fresh devices).
+- [`macos_app/Sources/FSRS.swift`](macos_app/Sources/FSRS.swift) — FSRS-5 memory model & interval formatter.
+- [`macos_app/Sources/EdgeTTS.swift`](macos_app/Sources/EdgeTTS.swift) — Native Swift Microsoft Edge Copilot V2 TTS (`Sec-MS-GEC v2`) + Youdao audio + `AVAudioPlayer` + local `audio_cache/`.
+- [`macos_app/Sources/DictAndImporter.swift`](macos_app/Sources/DictAndImporter.swift) — Youdao + Collins dictionary lookup, pull-down EN/CN search, Apple `Vision` OCR, `PDFKit`, and `.docx`/`.txt`/`.csv` importer.
+- [`macos_app/build_ui.py`](macos_app/build_ui.py) — **Build generator** that combines `bubei_theme/home_view.py` CSS + `bubei_theme/study_overlay.py` HTML/JS + standalone upgrades into `app/Resources/ui/index.html`.
+- [`macos_app/build_dmg.sh`](macos_app/build_dmg.sh) — Builds `index.html`, compiles `swiftc -O` (linking `AppKit`, `WebKit`, `CoreImage`, `AVFoundation`, `Vision`, `PDFKit`, `CryptoKit`, `UniformTypeIdentifiers`, `sqlite3`, `z`), ad-hoc signs `build/Lumina.app`, and packages `build/Lumina-macOS.dmg`.
+
+### Shared UI Sources (`bubei_theme/`)
+- [`bubei_theme/study_overlay.py`](bubei_theme/study_overlay.py) — Full-screen study/review/quiz/detail/spelling/summary engine:
+  - GPU-pure horizontal push transition (`#bubei-home .bb-home-fg` slides `-30vw`, `#bb-study-layer` slides `100% -> 0`, stationary wallpaper, double-`rAF` launch, `transitionend` teardown, `180ms` deferred initial audio).
+  - Pre-baked backdrop (`#bb-study-layer.bbs-prebaked`) + adaptive light/dark tone (`[data-tone="light"]`).
+  - High-contrast 4-choice feedback cards (`rgba(16, 152, 108, 0.88)` / `rgba(214, 58, 72, 0.88)` + `#ffffff` text on light backdrop; `0.92` emerald/crimson on dark).
+  - 3-dot learning streak indicator + spring animations (`bbsDotPop` on `.bbs-dot.just-lit`, `bbsSealPop` on `.bbs-seal-badge.pop`, with `#bb-study-layer[data-tone="light"] .bbs-dot.lit` specificity fixed).
+  - Post-round completion screen keeps last word's audio playing and animates seal/title/buttons bottom-to-top.
+- [`bubei_theme/home_view.py`](bubei_theme/home_view.py) — Home screen CSS/HTML (`.bb-home-fg` single GPU wrapper, lightweight `10px–12px` frosted glass cards, static GPU-promoted `.bb-wp-layer` / `.bb-vignette`).
+- **Note on `app/Resources/ui/index.html`**: This file is **generated** by `macos_app/build_ui.py`. Always edit `build_ui.py`, `study_overlay.py`, or `home_view.py`, then run `python3 macos_app/build_ui.py` (or `bash macos_app/build_dmg.sh`).
+
+### Bundled Assets (`app/Resources/`)
+- `app/Resources/wordbooks/` — `catalog.json` + 14 `.json.gz` open-source exam wordbooks (`42,368` total words, including `ielts_146`, `ielts_core`, `toefl_core`, `sat_core`, `gre_core`, `gmat_core`, `cet4_core`, `cet6_core`, `kaoyan_core`, `tem4_core`, `tem8_core`, `bec_core`, `gaozhong_core`, `chuzhong_core`).
+- Wallpapers (`100` UHD `.jpg` + `wallpapers.json`) are bundled at build time by `build_dmg.sh` from `bubei_theme/` (or the Anki2 addon wallpaper folder if present).
+
+---
+
+## 3. Recently Completed Milestones (Up to Commit `0730998`)
+1. Converted Lumina into 100% standalone native macOS Swift app with 14 bundled wordbooks, real study timer, and date-grouped `单词本` + bottom capsule bar.
+2. Added conflict-free 2-way iCloud Drive / Cloud Folder sync + hardened `.icloud` stub waiting, empty-DB overwrite guard, and fixed `scheduleCloudPush()` `syncQueue` deadlock.
+3. Eliminated horizontal push frame drops via native `CoreImage` `WallpaperBlurCache`, opaque `WKWebView`, single `.bb-home-fg` GPU wrapper, double-`rAF` + `transitionend`, and lazy drawer hydration.
+4. Boosted 4-choice correct/wrong card contrast on translucent light & dark backdrops (`9f77107`).
+5. Fixed 3-dot progress visibility on light wallpapers and added `bbsDotPop` + `bbsSealPop` animations (`0730998`).
+
+---
+
+## 4. Strict Guardrails (Do Not Violate)
+1. **Never edit generated `app/Resources/ui/index.html` by hand** without updating `macos_app/build_ui.py` / `bubei_theme/*.py`, otherwise the next build overwrites your edit.
+2. **Never set `drawsBackground = false` on `WKWebView`** or re-enable live full-screen CSS `filter: blur(84px)` when `.bbs-prebaked` is active.
+3. **Never call `syncQueue.sync` inside a block running on `syncQueue`**, and never leave `-wal`/`-shm` files in the cloud sync directory.
+4. **Never suggest bypassing macOS Gatekeeper** (never recommend `xattr -cr`); always instruct users to allow via *System Settings → Privacy & Security → Open Anyway*.
+5. **Never commit** `build/`, `lumina.sqlite`, `user_state.json`, `audio_cache/`, or any personal data/tokens.
+6. **Always update this `AGENTS.md`** (Section 3 / Section 2 if files change) whenever you complete a meaningful feature or fix, so the next agent session has exact continuity.
+
+---
+
+## 5. Build & Verification Commands
+- **Rebuild `.app` and `.dmg`**:
+  ```bash
+  bash macos_app/build_dmg.sh
+  ```
+- **Regenerate UI only**:
+  ```bash
+  python3 macos_app/build_ui.py
+  ```
+- **Verify JS syntax** of generated `app/Resources/ui/index.html` and run Swift/headless Chrome checks before committing.
