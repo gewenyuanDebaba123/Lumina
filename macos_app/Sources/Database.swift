@@ -1551,7 +1551,9 @@ final class LuminaDB {
             guard let self = self else { return }
             self.pushWorkItem?.cancel()
             let item = DispatchWorkItem { [weak self] in
-                _ = self?.pushToCloudSync(immediate: true)
+                guard let self = self else { return }
+                self.pushWorkItem = nil
+                _ = self.pushToCloudSyncLocked()
             }
             self.pushWorkItem = item
             self.syncQueue.asyncAfter(deadline: .now() + 2.5, execute: item)
