@@ -287,6 +287,12 @@ def render_study_overlay_css() -> str:
 }
 
 /* Emerald scalloped checkmark seal */
+@keyframes bbsSealPop {
+  0%   { opacity: 0; transform: translateY(-9px) scale(0.32) rotate(-18deg); }
+  55%  { opacity: 1; transform: translateY(-9px) scale(1.24) rotate(5deg); }
+  80%  { opacity: 1; transform: translateY(-9px) scale(0.94) rotate(-2deg); }
+  100% { opacity: 1; transform: translateY(-9px) scale(1) rotate(0deg); }
+}
 .bbs-seal-badge {
   position: relative;
   display: inline-flex;
@@ -297,8 +303,19 @@ def render_study_overlay_css() -> str:
   transform: translateY(-9px);
   flex-shrink: 0;
 }
+.bbs-seal-badge.pop {
+  animation: bbsSealPop 460ms cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+.bbs-seal-badge.pop svg {
+  filter: drop-shadow(0 2px 8px rgba(16, 185, 129, 0.42));
+}
 
 /* Learn Mode: 3 tiny stacked vertical dots */
+@keyframes bbsDotPop {
+  0%   { transform: scale(0.45); background: rgba(16, 185, 129, 0.35); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  55%  { transform: scale(1.65); background: #10b981; box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
+  100% { transform: scale(1);    background: #10b981; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
 .bbs-three-dots {
   position: relative;
   display: inline-flex;
@@ -315,9 +332,17 @@ def render_study_overlay_css() -> str:
   height: 4px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.22);
+  transition: background 220ms ease, transform 220ms ease;
 }
 .bbs-dot.lit,
-.bbs-dot.just-lit { background: #10b981; }
+.bbs-dot.just-lit,
+#bb-study-layer[data-tone="light"] .bbs-dot.lit,
+#bb-study-layer[data-tone="light"] .bbs-dot.just-lit {
+  background: #10b981;
+}
+.bbs-dot.just-lit {
+  animation: bbsDotPop 440ms cubic-bezier(0.22, 1.4, 0.36, 1) both;
+}
 
 /* Dismissible white speech-bubble tooltip */
 .bbs-dots-tip {
