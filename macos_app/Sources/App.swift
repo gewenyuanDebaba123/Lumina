@@ -244,8 +244,8 @@ final class WallpaperBlurCache {
             .clampedToExtent()
             .applyingGaussianBlur(sigma: 6.5)
             .applyingFilter("CIColorControls", parameters: [
-                kCIInputSaturationKey: isLight ? 1.18 : 1.20,
-                kCIInputBrightnessKey: isLight ? 0.04 : -0.06
+                kCIInputSaturationKey: isLight ? 1.22 : 1.20,
+                kCIInputBrightnessKey: isLight ? 0.0 : -0.08
             ])
             .cropped(to: extent)
 

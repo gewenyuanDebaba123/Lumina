@@ -2482,81 +2482,99 @@ table, #studiedToday, .callout {
 .bbs-modal-btn.primary { background: rgba(45, 212, 191, 0.24) !important; color: #5eead4 !important; }
 .bbs-modal-btn.primary:hover { background: rgba(45, 212, 191, 0.36) !important; }
 
-/* ---- SCREEN 3: Round Summary "小结" (本轮背了的词表 list!) ---- */
+/* ---- SCREEN 3: Round Summary "小结" (Full-width BuBei list + eye toggle + minimal footer!) ---- */
 .bbs-sum-container {
-  flex: 1; min-height: 0; width: min(640px, 86vw); margin: 0 auto;
-  padding: 8px 0 12px 0; display: flex; flex-direction: column;
+  flex: 1; min-height: 0; width: 100%;
+  padding: 6px 38px 0 38px;
+  display: flex; flex-direction: column;
 }
 .bbs-sum-tip {
-  text-align: center; font-size: 12px; color: rgba(236, 238, 241, 0.46);
-  padding: 6px 0 12px 0; flex-shrink: 0;
+  height: 30px; border-radius: 8px;
+  background: rgba(255, 255, 255, 0.055);
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  font-size: 12px; color: rgba(245, 247, 250, 0.62);
+  margin-bottom: 10px; flex-shrink: 0;
 }
-.bbs-sum-flush-list { flex: 1; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; padding: 0 4px; }
+.bbs-sum-flush-list {
+  flex: 1; min-height: 0; overflow-y: auto; scrollbar-gutter: stable;
+  padding: 2px 0 12px 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 94%, transparent 100%);
+}
 .bbs-sum-flush-list::-webkit-scrollbar { width: 5px; }
 .bbs-sum-flush-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 999px; }
 .bbs-sum-item {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
-  padding: 13px 10px; cursor: pointer; transition: background 130ms ease;
+  border: none; border-radius: 8px;
+  padding: 9px 14px; cursor: pointer; transition: background 130ms ease;
 }
-.bbs-sum-item:hover { background: rgba(255, 255, 255, 0.04); }
+.bbs-sum-item:hover { background: rgba(255, 255, 255, 0.055); }
 .bbs-sum-item-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-.bbs-sum-item-word { font-size: 16px; font-weight: 500; color: #eceef1; display: inline-flex; align-items: center; gap: 8px; }
+.bbs-sum-item-word {
+  font-size: 15.5px; font-weight: 500; color: #f5f7fa;
+  display: inline-flex; align-items: center; gap: 8px;
+}
 .bbs-sum-item-right { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.bbs-sum-ivl { font-size: 12.5px; color: #5eead4; font-weight: 400; }
-.bbs-sum-ivl.warn { color: #fcd34d; }
+.bbs-sum-ivl { font-size: 12.5px; color: rgba(245, 247, 250, 0.58); font-weight: 400; }
+.bbs-sum-ivl.done { color: #2ea994; font-weight: 500; }
 .bbs-sum-item-exp {
-  margin-top: 8px; font-size: 13.5px; color: rgba(236, 238, 241, 0.68); line-height: 1.55;
+  margin-top: 5px; font-size: 13.5px; color: rgba(245, 247, 250, 0.72); line-height: 1.5;
   display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
 }
 .bbs-sum-foot {
-  flex-shrink: 0; padding: 12px 24px 24px 24px;
-  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  flex-shrink: 0; padding: 10px 24px 22px 24px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
 }
-.bbs-sum-count-line { font-size: 12.5px; color: rgba(236, 238, 241, 0.48); }
-.bbs-continue-pill {
-  min-width: 190px; height: 40px; padding: 0 28px !important; margin: 0 !important;
-  border-radius: 10px !important; border: none !important;
-  background: rgba(255, 255, 255, 0.12) !important; color: #f3f4f6 !important;
-  font-size: 14.5px !important; font-weight: 500 !important; box-shadow: none !important;
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  cursor: pointer; transition: background 150ms ease;
+.bbs-sum-count-line { font-size: 12.5px; color: rgba(245, 247, 250, 0.62); }
+.bbs-sum-continue {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 6px 22px 4px 22px !important; margin: 0 !important;
+  border: none !important; border-radius: 10px !important;
+  background: transparent !important; box-shadow: none !important;
+  color: #f5f7fa !important; font-size: 15px !important; font-weight: 500 !important;
+  cursor: pointer; transition: background 120ms ease;
 }
-.bbs-continue-pill:hover { background: rgba(255, 255, 255, 0.20) !important; }
+.bbs-sum-continue:hover { background: rgba(255, 255, 255, 0.06) !important; }
+.bbs-sum-continue-bar {
+  width: 14px; height: 2.5px; border-radius: 999px; background: #2ea994;
+}
 
 /* ---- Automatic Light-Tone Wallpaper Adaptive Theme (BuBei Luminous Soft Backdrop + Charcoal Ink) ---- */
 #bb-study-layer[data-tone="light"] {
   background: #eceaf0;
-  color: #1b1e26;
+  color: #111318;
 }
 #bb-study-layer[data-tone="light"] #bbs-bg-img {
-  filter: blur(92px) brightness(1.04) saturate(1.16);
+  filter: blur(92px) brightness(1.00) saturate(1.20);
   transform: scale(1.24);
 }
 #bb-study-layer[data-tone="light"] #bbs-bg-scrim {
-  background: radial-gradient(ellipse 90% 80% at 50% 45%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.22) 100%);
+  background: radial-gradient(ellipse 90% 80% at 50% 45%, rgba(255, 255, 255, 0.04) 0%, rgba(18, 22, 32, 0.06) 100%);
 }
-#bb-study-layer[data-tone="light"] .bbs-top-center { color: rgba(24, 27, 35, 0.72); }
-#bb-study-layer[data-tone="light"] .bbs-back-btn { color: rgba(24, 27, 35, 0.72) !important; }
-#bb-study-layer[data-tone="light"] .bbs-back-btn:hover { color: #111318 !important; background: rgba(24, 27, 35, 0.06) !important; }
-#bb-study-layer[data-tone="light"] .bbs-tool-btn { color: rgba(24, 27, 35, 0.62) !important; }
-#bb-study-layer[data-tone="light"] .bbs-tool-btn:hover { color: #111318 !important; background: rgba(24, 27, 35, 0.06) !important; }
+#bb-study-layer[data-tone="light"] .bbs-top-center { color: rgba(17, 19, 24, 0.80); }
+#bb-study-layer[data-tone="light"] .bbs-back-btn { color: rgba(17, 19, 24, 0.78) !important; }
+#bb-study-layer[data-tone="light"] .bbs-back-btn:hover { color: #111318 !important; background: rgba(17, 19, 24, 0.06) !important; }
+#bb-study-layer[data-tone="light"] .bbs-tool-btn { color: rgba(17, 19, 24, 0.70) !important; }
+#bb-study-layer[data-tone="light"] .bbs-tool-btn:hover { color: #111318 !important; background: rgba(17, 19, 24, 0.06) !important; }
 #bb-study-layer[data-tone="light"] .bbs-tool-btn.active { color: #d97706 !important; }
 #bb-study-layer[data-tone="light"] .bbs-tool-btn.spell-on { color: #0f766e !important; background: rgba(15, 118, 110, 0.12) !important; }
-#bb-study-layer[data-tone="light"] .bbs-kbd { background: rgba(24, 27, 35, 0.075); color: rgba(24, 27, 35, 0.50); }
-#bb-study-layer[data-tone="light"] .bbs-word { color: #181b22; }
-#bb-study-layer[data-tone="light"] .bbs-word .syl-dot { color: rgba(24, 27, 35, 0.36); }
-#bb-study-layer[data-tone="light"] .bbs-dot { background: rgba(24, 27, 35, 0.18); }
-#bb-study-layer[data-tone="light"] .bbs-accent-pill { background: rgba(24, 27, 35, 0.085); color: rgba(24, 27, 35, 0.78); }
-#bb-study-layer[data-tone="light"] .bbs-ipa { color: rgba(24, 27, 35, 0.64); }
+#bb-study-layer[data-tone="light"] .bbs-kbd { background: rgba(17, 19, 24, 0.08); color: rgba(17, 19, 24, 0.58); }
+#bb-study-layer[data-tone="light"] .bbs-word { color: #111318; }
+#bb-study-layer[data-tone="light"] .bbs-word .syl-dot { color: rgba(17, 19, 24, 0.36); }
+#bb-study-layer[data-tone="light"] .bbs-dot { background: rgba(17, 19, 24, 0.18); }
+#bb-study-layer[data-tone="light"] .bbs-accent-pill { background: rgba(17, 19, 24, 0.09); color: rgba(17, 19, 24, 0.82); }
+#bb-study-layer[data-tone="light"] .bbs-ipa { color: rgba(17, 19, 24, 0.72); }
 #bb-study-layer[data-tone="light"] .bbs-quiz-hint,
 #bb-study-layer[data-tone="light"] .bbs-hint-bulb-lbl,
 #bb-study-layer[data-tone="light"] .bbs-helper-caption,
-#bb-study-layer[data-tone="light"] .bbs-sum-tip,
 #bb-study-layer[data-tone="light"] .bbs-sum-count-line,
 #bb-study-layer[data-tone="light"] .bbs-gate-sub,
 #bb-study-layer[data-tone="light"] .bbs-gate-pill-cnt,
 #bb-study-layer[data-tone="light"] .bbs-syn-head,
-#bb-study-layer[data-tone="light"] .bbs-spell-hint { color: rgba(24, 27, 35, 0.48); }
+#bb-study-layer[data-tone="light"] .bbs-spell-hint { color: rgba(17, 19, 24, 0.58); }
+#bb-study-layer[data-tone="light"] .bbs-sum-tip {
+  background: rgba(17, 19, 24, 0.055);
+  color: rgba(17, 19, 24, 0.62);
+}
 #bb-study-layer[data-tone="light"] .bbs-skeleton-bar {
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.08) 100%);
 }
@@ -2654,7 +2672,7 @@ table, #studiedToday, .callout {
 #bb-study-layer[data-tone="light"] .bbs-act:active { background: rgba(24, 27, 35, 0.07) !important; }
 #bb-study-layer[data-tone="light"] .bbs-gate-title,
 #bb-study-layer[data-tone="light"] .bbs-sp-bare-input,
-#bb-study-layer[data-tone="light"] .bbs-sum-item-word { color: #181b22; }
+#bb-study-layer[data-tone="light"] .bbs-sum-item-word { color: #111318; font-weight: 500; }
 #bb-study-layer[data-tone="light"] .bbs-sp-bare-input::placeholder { color: rgba(24, 27, 35, 0.20); }
 #bb-study-layer[data-tone="light"] .bbs-sp-bare-input.ok { color: #059669; }
 #bb-study-layer[data-tone="light"] .bbs-sp-bare-input.err { color: #dc2626; }
@@ -2666,10 +2684,12 @@ table, #studiedToday, .callout {
   color: #181b22;
   border-color: rgba(24, 27, 35, 0.22);
 }
-#bb-study-layer[data-tone="light"] .bbs-sum-item { border-bottom-color: rgba(24, 27, 35, 0.08); }
-#bb-study-layer[data-tone="light"] .bbs-sum-item:hover { background: rgba(255, 255, 255, 0.22); }
-#bb-study-layer[data-tone="light"] .bbs-sum-ivl { color: #0f766e; }
-#bb-study-layer[data-tone="light"] .bbs-sum-ivl.warn { color: #b45309; }
+#bb-study-layer[data-tone="light"] .bbs-sum-item:hover { background: rgba(17, 19, 24, 0.055); }
+#bb-study-layer[data-tone="light"] .bbs-sum-item-exp { color: rgba(17, 19, 24, 0.72); }
+#bb-study-layer[data-tone="light"] .bbs-sum-ivl { color: rgba(17, 19, 24, 0.60); }
+#bb-study-layer[data-tone="light"] .bbs-sum-ivl.done { color: #0d8a74; }
+#bb-study-layer[data-tone="light"] .bbs-sum-continue { color: #111318 !important; }
+#bb-study-layer[data-tone="light"] .bbs-sum-continue:hover { background: rgba(17, 19, 24, 0.06) !important; }
 
 
 
@@ -3526,7 +3546,7 @@ html, body {
           </div>
           <div id="bb-cal-row" class="bb-cal-row"></div>
         </div>
-        <div id="bb-app-ver-profile" style="text-align:center;margin-top:16px;font-size:11.5px;color:#6c748a;">当前版本：Lumina v1.1.0 (Build 101)</div>
+        <div id="bb-app-ver-profile" style="text-align:center;margin-top:16px;font-size:11.5px;color:#6c748a;">当前版本：Lumina v1.1.1 (Build 102)</div>
       </div>
 
       <!-- TAB 2: 单词本 / 生词本 (EXACT BuBei Screenshot Structure!) -->
@@ -3743,7 +3763,7 @@ html, body {
               <div>应用版本</div>
               <div class="bb-menu-hint">用于核对两台 Mac 上的 Lumina 是否保持同一版本</div>
             </div>
-            <span id="bb-app-ver-prefs" style="font-size:12.5px;font-weight:600;color:#9aa3b8;">v1.1.0 (Build 101)</span>
+            <span id="bb-app-ver-prefs" style="font-size:12.5px;font-weight:600;color:#9aa3b8;">v1.1.1 (Build 102)</span>
           </div>
         </div>
       </div>
@@ -3810,6 +3830,19 @@ html, body {
       <path d="M9 18h6"/>
       <path d="M10 22h4"/>
       <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>
+    </svg>`;
+
+  const EYE_OPEN_SVG = `
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </svg>`;
+
+  const EYE_OFF_SVG = `
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+      <line x1="1" y1="1" x2="23" y2="23"/>
     </svg>`;
 
   const EX_SUBTITLE_SVG = `
@@ -5393,10 +5426,36 @@ html, body {
     }
   }
 
-  // ---- SCREEN 3: Round Summary "小结" (本轮背了的所有单词 list!) ----
+  // ---- SCREEN 3: Round Summary "小结" (Full-width BuBei list + Eye Toggle + Minimal Footer!) ----
+  function normalizeSummaryInterval(raw, isLearn) {
+    const s = String(raw || '').replace(/\s+/g, '');
+    if (!s) return isLearn ? '3小时后复习' : '复习完成';
+    if (s === '复习完成' || s === '已标熟') return s;
+    if (/^\d+(小时|天|个月|分钟)后$/.test(s)) return s + '复习';
+    if (/^\d+(小时|天|个月|分钟)后复习$/.test(s)) return s;
+    return s;
+  }
+
+  function intervalSortWeight(txt, it) {
+    if (txt === '复习完成' || txt === '已标熟') return 999999;
+    const mHour = txt.match(/^(\d+)小时/);
+    if (mHour) return (it && it.hadMistake ? 0 : 10) + parseInt(mHour[1], 10);
+    const mDay = txt.match(/^(\d+)天/);
+    if (mDay) return 1000 + parseInt(mDay[1], 10) * 24;
+    const mMon = txt.match(/^(\d+)个月/);
+    if (mMon) return 1000 + parseInt(mMon[1], 10) * 720;
+    return (it && (it.hadMistake || it.hadFuzzy)) ? 50 : 50000;
+  }
+
   function renderSummaryScreen(stage) {
     const isLearn = session.mode === 'learn';
+    const showAll = !!session.summaryShowAllMeanings;
     const sorted = session.completed.slice().sort((a, b) => {
+      const ta = normalizeSummaryInterval(a.nextLabel, isLearn);
+      const tb = normalizeSummaryInterval(b.nextLabel, isLearn);
+      const wa = intervalSortWeight(ta, a);
+      const wb = intervalSortWeight(tb, b);
+      if (wa !== wb) return wa - wb;
       const sa = (a.hadMistake ? 2 : (a.hadFuzzy ? 1 : 0));
       const sb = (b.hadMistake ? 2 : (b.hadFuzzy ? 1 : 0));
       return sb - sa;
@@ -5407,16 +5466,20 @@ html, body {
         <button class="bbs-tool-btn" onclick="window._bbStudy.startSpelling('all')" title="进入拼写练习 (F)">
           <span style="font-size:12.5px;text-decoration:underline;text-underline-offset:3px;">abc</span><span class="bbs-kbd">F</span>
         </button>
+        <button class="bbs-tool-btn ${showAll ? 'active' : ''}" onclick="window._bbStudy.toggleSummaryAllMeanings()" title="${showAll ? '隐藏全部释义 (E)' : '显示全部释义 (E)'}">
+          ${showAll ? EYE_OFF_SVG : EYE_OPEN_SVG}
+        </button>
       </div>`;
 
     const rowsHtml = sorted.map(it => {
       const c = it.card;
       const isExp = session.summaryExpandedCid === c.cid;
-      const ivlTxt = it.nextLabel || (isLearn ? '3小时后复习' : '复习完成');
-      const warnCls = (it.hadMistake || it.hadFuzzy) ? 'warn' : '';
-      const expHtml = isExp ? `
+      const ivlTxt = normalizeSummaryInterval(it.nextLabel, isLearn);
+      const isDoneIvl = (ivlTxt === '复习完成' || ivlTxt === '已标熟');
+      const ipaTxt = (session.prefs && session.prefs.accent === 'uk') ? (c.uk_ipa || c.ipa || '') : (c.us_ipa || c.ipa || '');
+      const expHtml = (showAll || isExp) ? `
         <div class="bbs-sum-item-exp" onclick="event.stopPropagation()">
-          <div>${c.pos ? `<span style="opacity:.72;margin-right:6px;">${esc(c.pos)}</span>` : ''}${esc(c.meaning)}</div>
+          <div>${isExp && ipaTxt ? `<span style="opacity:.62;margin-right:8px;">${esc(ipaTxt)}</span>` : ''}${c.pos ? `<span style="opacity:.75;margin-right:6px;">${esc(c.pos)}</span>` : ''}${esc(c.meaning)}</div>
           <button class="bbs-tool-btn ${c.starred ? 'active' : ''}" onclick="window._bbStudy.toggleSummaryStar(${c.cid})" title="收藏">
             <span>${c.starred ? '★' : '☆'}</span>
           </button>
@@ -5429,7 +5492,7 @@ html, body {
               ${c.starred ? '<span style="color:#f5a623;font-size:12px;">★</span>' : ''}
             </span>
             <span class="bbs-sum-item-right">
-              <span class="bbs-sum-ivl ${warnCls}">${esc(ivlTxt)}</span>
+              <span class="bbs-sum-ivl ${isDoneIvl ? 'done' : ''}">${esc(ivlTxt)}</span>
             </span>
           </div>
           ${expHtml}
@@ -5439,20 +5502,21 @@ html, body {
     const rem = isLearn ? session.liveNewCount : session.liveDueReview;
     const todayCnt = Math.max(session.liveTodayWords || 0, session.completed.length);
     const footCaption = isLearn
-      ? `本轮已学 ${sorted.length} 词 · 今日累计 ${todayCnt} 词，还剩 ${rem} 个新词`
-      : `本轮已复习 ${sorted.length} 词 · 今日累计 ${todayCnt} 词，还剩 ${rem} 词待复习`;
+      ? `今日已学 ${todayCnt} 词，还剩 ${rem} 词`
+      : `今日已复习 ${todayCnt} 词，还剩 ${rem} 词`;
     const continueLbl = rem > 0 ? '继续' : '返回首页';
 
     stage.innerHTML = `
       ${renderTopBar('', null, { centerHtml: '<span>小结</span>', rightHtml })}
       <div class="bbs-sum-container ${session._animMode === 'screen' ? 'bbs-anim-screen' : ''}">
-        <div class="bbs-sum-tip">💡 点击单词可听发音、查看释义或收藏</div>
+        <div class="bbs-sum-tip">${BULB_SVG}<span>点击可查看释义或收藏</span></div>
         <div class="bbs-sum-flush-list">${rowsHtml}</div>
       </div>
       <div class="bbs-sum-foot">
         <div class="bbs-sum-count-line">${esc(footCaption)}</div>
-        <button class="bbs-continue-pill" onclick="window._bbStudy.continueOrHome()">
-          <span>${continueLbl}</span><span class="bbs-kbd">↵</span>
+        <button class="bbs-sum-continue" onclick="window._bbStudy.continueOrHome()">
+          <span class="bbs-act-line"><span>${continueLbl}</span><span class="bbs-kbd">↵</span></span>
+          <span class="bbs-sum-continue-bar"></span>
         </button>
       </div>`;
   }
@@ -5573,6 +5637,7 @@ html, body {
       inlineSpellOpen: false,
       showSyllables: false,
       summaryExpandedCid: null,
+      summaryShowAllMeanings: false,
       showSkipTip: false,
       _animMode: 'none',
       _badgePop: false,
@@ -6302,6 +6367,11 @@ html, body {
         renderStage();
       }
     },
+    toggleSummaryAllMeanings() {
+      if (!session) return;
+      session.summaryShowAllMeanings = !session.summaryShowAllMeanings;
+      renderStage();
+    },
     toggleSummaryRow(cid) {
       if (!session) return;
       const found = session.completed.find(x => x.card.cid === cid);
@@ -6463,6 +6533,7 @@ html, body {
         if (e.key === 'Escape') { e.preventDefault(); api.exitToHome(); return true; }
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); api.continueOrHome(); return true; }
         if (e.key.toLowerCase() === 'f') { e.preventDefault(); api.startSpelling('all'); return true; }
+        if (e.key.toLowerCase() === 'e') { e.preventDefault(); api.toggleSummaryAllMeanings(); return true; }
         return true;
       }
 
@@ -6652,7 +6723,7 @@ html, body {
       phase: 'detail',
       choices: [], wrongQuizIdx: -1, rightQuizIdx: -1, revealAction: '', ctxHintShown: false,
       dotTipMsg: '', curTab: 'col', editingNote: false, quickNoteOpen: false,
-      inlineSpellOpen: false, showSyllables: false, summaryExpandedCid: null, showSkipTip: false,
+      inlineSpellOpen: false, showSyllables: false, summaryExpandedCid: null, summaryShowAllMeanings: false, showSkipTip: false,
       _animMode: 'screen', _badgePop: false, _wrongShake: false,
       startTs: Date.now(), cardStartTs: Date.now(),
       spelling: {
@@ -6783,7 +6854,7 @@ html, body {
   window._bbHydrate = function(data) {
     if (!data) return;
     APP = data;
-    const verTxt = `v${data.app_version || '1.1.0'} (Build ${data.app_build || '101'})`;
+    const verTxt = `v${data.app_version || '1.1.1'} (Build ${data.app_build || '102'})`;
     const vp1 = document.getElementById('bb-app-ver-prefs');
     const vp2 = document.getElementById('bb-app-ver-profile');
     if (vp1) vp1.textContent = verTxt;

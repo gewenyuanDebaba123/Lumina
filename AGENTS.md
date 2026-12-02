@@ -6,7 +6,7 @@
 
 ## 1. Project Identity & Current State
 - **App Name**: **Lumina** (`com.gewenyuan.lumina`) — a 100% standalone native macOS vocabulary-learning app inspired by 不背单词 (BuBeiDanCi).
-- **Repository**: `https://github.com/gewenyuanDebaba123/Lumina` (branch `main`, latest verified release tag `v1.1.0` / Build `101`).
+- **Repository**: `https://github.com/gewenyuanDebaba123/Lumina` (branch `main`, latest verified release tag `v1.1.1` / Build `102`).
 - **Workspace Path**: `/Users/chentable/Antigravity default workplace/Lumina`
 - **Architecture**: **Pure native Swift (`AppKit` + `WKWebView` + `SQLite3` + `CoreImage` + `AVFoundation` + `Vision` + `PDFKit`)** wrapping a single-file HTML/CSS/JS SPA (`app/Resources/ui/index.html`) served over custom scheme `lumina://app/`.
 - **CRITICAL**: Lumina is **100% independent of Anki and Python at runtime**. Do **NOT** reintroduce AnkiWeb login, Anki desktop dependencies, or Python runtime requirements into the macOS app.
@@ -50,12 +50,13 @@
 
 ---
 
-## 3. Recently Completed Milestones (Up to `v1.1.0` Build `101`)
+## 3. Recently Completed Milestones (Up to `v1.1.1` Build `102`)
 1. Converted Lumina into 100% standalone native macOS Swift app with 14 bundled wordbooks, real study timer, and date-grouped `单词本` + bottom capsule bar.
 2. Added conflict-free 2-way iCloud Drive / Cloud Folder sync + hardened `.icloud` stub waiting, empty-DB overwrite guard, and fixed `scheduleCloudPush()` `syncQueue` deadlock.
 3. Eliminated horizontal push frame drops via native `CoreImage` `WallpaperBlurCache`, opaque `WKWebView`, single `.bb-home-fg` GPU wrapper, double-`rAF` + `transitionend`, and lazy drawer hydration.
 4. Boosted 4-choice correct/wrong card contrast (`9f77107`) and fixed 3-dot progress visibility + `bbsDotPop` / `bbsSealPop` animations (`0730998`).
-5. **v1.1.0 Overhaul**: Fixed `onKey` vs `handleKey` study shortcut dispatch + `e.code` for `⌥T`/`⌥S`; rebuilt fullscreen minimalist blur note editor (`N` / `✎+ N`); rebuilt minimalist Spelling Mode (Levenshtein + syllable diff green/red/orange, right-left-right error shake with caret, Enter-always-speaks, two-step Enter confirm, wrap-around mouse drag & trackpad swipe, enlarged current dot, `💡 ⌥T` -> IPA pill); added Carbon `InputMethodLock` forcing ABC during spelling; added `v1.1.0 (Build 101)` display in Settings & Personal Center.
+5. **v1.1.0 Overhaul**: Fixed `onKey` vs `handleKey` study shortcut dispatch + `e.code` for `⌥T`/`⌥S`; rebuilt fullscreen minimalist blur note editor (`N` / `✎+ N`); rebuilt minimalist Spelling Mode (Levenshtein + syllable diff green/red/orange, right-left-right error shake with caret, Enter-always-speaks, two-step Enter confirm, wrap-around mouse drag & trackpad swipe, enlarged current dot, `💡 ⌥T` -> IPA pill); added Carbon `InputMethodLock` forcing ABC during spelling; added version display in Settings & Personal Center.
+6. **v1.1.1 Summary & Contrast Alignment**: Tuned `WallpaperBlurCache` and light-mode scrim/ink contrast (`#111318` light / `#f5f7fa` dark); redesigned `小结` screen to full-width borderless layout matching BuBeiDanCi, replaced emoji tip with translucent SVG pill, added top-right eye button (`E`) to toggle all meanings, normalized & sorted interval labels (`3小时后复习` / `X天后复习` neutral gray, `复习完成` teal), and replaced boxed footer button with minimal `继续 ↵` + teal indicator bar.
 
 ---
 
