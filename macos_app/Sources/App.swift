@@ -3,7 +3,141 @@ import AppKit
 import WebKit
 import CoreImage
 import ImageIO
+import Carbon
 import UniformTypeIdentifiers
+
+// MARK: - Native ABC Input Method Lock for Spelling Mode
+
+final class InputMethodLock {
+    static let shared = InputMethodLock()
+
+    private var locked = false
+    private var previousSourceID: String?
+    private var isSwitching = false
+    private var observer: NSObjectProtocol?
+
+    private init() {
+        let name = Notification.Name(kTISNotifySelectedKeyboardInputSourceChanged as String)
+        observer = DistributedNotificationCenter.default().addObserver(
+            forName: name,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            guard let self = self, self.locked, !self.isSwitching, NSApp.isActive else { return }
+            if !self.isCurrentSourceABC() {
+                DispatchQueue.main.async { [weak self] in
+                    self?.enforceABCIfLocked()
+                }
+            }
+        }
+    }
+
+    func setLocked(_ enable: Bool) {
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self else { return }
+            if enable {
+                if !self.locked {
+                    self.previousSourceID = self.currentInputSourceID()
+                }
+                self.locked = true
+                if NSApp.isActive {
+                    self.selectABC()
+                }
+            } else {
+                self.locked = false
+                self.restorePrevious()
+            }
+        }
+    }
+
+    func handleAppWillResignActive() {
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self, self.locked else { return }
+            self.restorePrevious(clearSaved: false)
+        }
+    }
+
+    func handleAppDidBecomeActive() {
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self, self.locked else { return }
+            self.selectABC()
+        }
+    }
+
+    func unlockAndRestore() {
+        if Thread.isMainThread {
+            locked = false
+            restorePrevious(clearSaved: true)
+        } else {
+            DispatchQueue.main.sync {
+                locked = false
+                restorePrevious(clearSaved: true)
+            }
+        }
+    }
+
+    private func enforceABCIfLocked() {
+        guard locked, !isSwitching, NSApp.isActive else { return }
+        if !isCurrentSourceABC() {
+            selectABC()
+        }
+    }
+
+    private func currentInputSourceID() -> String? {
+        guard let cur = TISCopyCurrentKeyboardInputSource()?.takeRetainedValue(),
+              let ptr = TISGetInputSourceProperty(cur, kTISPropertyInputSourceID) else {
+            return nil
+        }
+        return Unmanaged<CFString>.fromOpaque(ptr).takeUnretainedValue() as String
+    }
+
+    private func isCurrentSourceABC() -> Bool {
+        guard let cid = currentInputSourceID() else { return false }
+        return cid == "com.apple.keylayout.ABC" || cid == "com.apple.keylayout.US"
+    }
+
+    private func selectABC() {
+        guard !isSwitching else { return }
+        if isCurrentSourceABC() { return }
+        isSwitching = true
+        defer { isSwitching = false }
+
+        let candidates = ["com.apple.keylayout.ABC", "com.apple.keylayout.US"]
+        for targetId in candidates {
+            let filter = [kTISPropertyInputSourceID as String: targetId] as CFDictionary
+            if let list = TISCreateInputSourceList(filter, false)?.takeRetainedValue() as? [TISInputSource],
+               let src = list.first {
+                TISSelectInputSource(src)
+                return
+            }
+        }
+        if let list = TISCreateASCIICapableInputSourceList()?.takeRetainedValue() as? [TISInputSource],
+           let src = list.first {
+            TISSelectInputSource(src)
+        }
+    }
+
+    private func restorePrevious(clearSaved: Bool = true) {
+        guard let prev = previousSourceID, !prev.isEmpty else {
+            if clearSaved { previousSourceID = nil }
+            return
+        }
+        if currentInputSourceID() == prev {
+            if clearSaved { previousSourceID = nil }
+            return
+        }
+        isSwitching = true
+        defer {
+            isSwitching = false
+            if clearSaved { previousSourceID = nil }
+        }
+        let filter = [kTISPropertyInputSourceID as String: prev] as CFDictionary
+        if let list = TISCreateInputSourceList(filter, false)?.takeRetainedValue() as? [TISInputSource],
+           let src = list.first {
+            TISSelectInputSource(src)
+        }
+    }
+}
 
 // MARK: - Native Pre-Blurred Wallpaper Cache (Zero live CSS blur per frame!)
 
@@ -260,6 +394,7 @@ final class LuminaAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate
     }
 
     func applicationDidBecomeActive(_ notification: Notification) {
+        InputMethodLock.shared.handleAppDidBecomeActive()
         let now = Date().timeIntervalSince1970
         guard now - lastActivePullAt >= 12.0 else { return }
         lastActivePullAt = now
@@ -271,11 +406,16 @@ final class LuminaAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate
         }
     }
 
+    func applicationWillResignActive(_ notification: Notification) {
+        InputMethodLock.shared.handleAppWillResignActive()
+    }
+
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         return true
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        InputMethodLock.shared.unlockAndRestore()
         AudioEngine.shared.stopPlayback()
         badgeTimer?.invalidate()
         LuminaDB.shared.pushToCloudSync(immediate: true)
@@ -595,6 +735,9 @@ final class LuminaAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate
 
         case "stop_audio":
             AudioEngine.shared.stopPlayback()
+
+        case "ime_lock":
+            InputMethodLock.shared.setLocked(arg1 == "1")
 
         // ---- Authoritative Pull-Down Search & Dictionary ----
         case "dict_search":

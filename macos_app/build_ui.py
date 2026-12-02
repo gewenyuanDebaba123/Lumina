@@ -133,10 +133,17 @@ def patch_study_js_for_standalone(study_js: str) -> str:
       _animMode: 'screen', _badgePop: false, _wrongShake: false,
       startTs: Date.now(), cardStartTs: Date.now(),
       spelling: {
-        queue: list, total: list.length, done: 0, firstTryRight: 0,
-        inputVal: '', inputState: '', feedback: '', hintLevel: 0, confirmQuit: false,
+        items: list.map(it => ({ card: it.card, passed: false, visitHadMistake: false, everMistake: false })),
+        curIdx: 0,
+        total: list.length,
+        phase: 'typing',
+        inputVal: '',
+        hintShown: false,
+        slideDir: '',
+        confirmQuit: false,
       },
     };
+    pycmd('bubei:ime_lock:1');
     const panel = document.getElementById('bb-panel');
     if (panel) panel.classList.add('hidden');
     const cap = document.getElementById('bb-vb-capsule-anchor');
@@ -1008,6 +1015,7 @@ STANDALONE_BODY_AND_JS = r"""
           </div>
           <div id="bb-cal-row" class="bb-cal-row"></div>
         </div>
+        <div id="bb-app-ver-profile" style="text-align:center;margin-top:16px;font-size:11.5px;color:#6c748a;">当前版本：Lumina v1.1.0 (Build 101)</div>
       </div>
 
       <!-- TAB 2: 单词本 / 生词本 (EXACT BuBei Screenshot Structure!) -->
@@ -1218,6 +1226,14 @@ STANDALONE_BODY_AND_JS = r"""
             </div>
             <span class="bb-fsrs-badge">✓ FSRS-5 已开启</span>
           </div>
+
+          <div class="bb-menu-row" style="cursor:default;">
+            <div>
+              <div>应用版本</div>
+              <div class="bb-menu-hint">用于核对两台 Mac 上的 Lumina 是否保持同一版本</div>
+            </div>
+            <span id="bb-app-ver-prefs" style="font-size:12.5px;font-weight:600;color:#9aa3b8;">v1.1.0 (Build 101)</span>
+          </div>
         </div>
       </div>
     </div>
@@ -1342,6 +1358,11 @@ __STUDY_OVERLAY_JS__
   window._bbHydrate = function(data) {
     if (!data) return;
     APP = data;
+    const verTxt = `v${data.app_version || '1.1.0'} (Build ${data.app_build || '101'})`;
+    const vp1 = document.getElementById('bb-app-ver-prefs');
+    const vp2 = document.getElementById('bb-app-ver-profile');
+    if (vp1) vp1.textContent = verTxt;
+    if (vp2) vp2.textContent = `当前版本：Lumina ${verTxt}`;
     const st = data.state || {};
     CUR_ACCENT = st.accent === 'uk' ? 'uk' : 'us';
     CUR_FONT_SIZE = ['sm','md','lg'].includes(st.font_size) ? st.font_size : 'md';
@@ -2608,7 +2629,9 @@ __STUDY_OVERLAY_JS__
   // Global keyboard shortcuts on Home / Panel
   document.addEventListener('keydown', e => {
     if (window._bbStudy && window._bbStudy.isOpen && window._bbStudy.isOpen()) {
-      if (window._bbStudy.handleKey && window._bbStudy.handleKey(e)) return;
+      if (window._bbStudy.onKey) window._bbStudy.onKey(e);
+      else if (window._bbStudy.handleKey) window._bbStudy.handleKey(e);
+      return;
     }
     if (e.key === 'Escape') {
       const sd = document.getElementById('bb-search-drawer');

@@ -54,9 +54,9 @@ cat > "$CONTENTS/Info.plist" << 'PLIST'
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleShortVersionString</key>
-  <string>1.0.0</string>
+  <string>1.1.0</string>
   <key>CFBundleVersion</key>
-  <string>100</string>
+  <string>101</string>
   <key>LSMinimumSystemVersion</key>
   <string>13.0</string>
   <key>NSHighResolutionCapable</key>
@@ -80,6 +80,7 @@ swiftc -O \
   -framework AppKit \
   -framework WebKit \
   -framework CoreImage \
+  -framework Carbon \
   -framework AVFoundation \
   -framework Vision \
   -framework PDFKit \

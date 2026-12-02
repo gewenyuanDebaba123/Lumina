@@ -980,42 +980,207 @@ def render_study_overlay_css() -> str:
 .bbs-gate-pill-cnt { font-size: 12px; color: rgba(236, 238, 241, 0.52); }
 
 /* ---- SCREEN 2: Minimalist Spelling Screen ---- */
-.bbs-sp-dots { display: inline-flex; align-items: center; gap: 5px; }
-.bbs-sp-dot { width: 5px; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.18); transition: background 200ms ease; }
-.bbs-sp-dot.done { background: #10b981; }
-.bbs-sp-dot.cur { background: #f5a623; }
+@keyframes bbsSpErrShake {
+  0%   { transform: translateX(0); }
+  20%  { transform: translateX(10px); }
+  45%  { transform: translateX(-8px); }
+  70%  { transform: translateX(5px); }
+  100% { transform: translateX(0); }
+}
+@keyframes bbsSpSylExpand {
+  from { max-width: 0; opacity: 0; transform: scaleX(0.35); }
+  to   { max-width: 18px; opacity: 0.72; transform: scaleX(1); }
+}
+@keyframes bbsCaretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes bbsSpSlideNext {
+  from { opacity: 0; transform: translate3d(42px, 0, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes bbsSpSlidePrev {
+  from { opacity: 0; transform: translate3d(-42px, 0, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.bbs-sp-dots { display: inline-flex; align-items: center; gap: 6px; }
+.bbs-sp-dot {
+  width: 5px; height: 5px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  transition: background 200ms ease, transform 220ms cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 220ms ease;
+}
+.bbs-sp-dot.done,
+#bb-study-layer[data-tone="light"] .bbs-sp-dot.done {
+  background: #2ea994;
+}
+.bbs-sp-dot.cur {
+  transform: scale(1.48);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.20);
+}
+.bbs-sp-dot.cur:not(.done) { background: rgba(255, 255, 255, 0.62); }
+#bb-study-layer[data-tone="light"] .bbs-sp-dot { background: rgba(24, 27, 35, 0.18); }
+#bb-study-layer[data-tone="light"] .bbs-sp-dot.cur:not(.done) {
+  background: rgba(24, 27, 35, 0.50);
+  box-shadow: 0 0 0 2px rgba(24, 27, 35, 0.14);
+}
+#bb-study-layer[data-tone="light"] .bbs-sp-dot.cur.done {
+  box-shadow: 0 0 0 2px rgba(46, 169, 148, 0.25);
+}
 
 .bbs-sp-canvas {
-  flex: 1; width: min(640px, 86vw); margin: 0 auto;
+  flex: 1; width: min(680px, 88vw); margin: 0 auto;
   display: flex; flex-direction: column; align-items: center;
   justify-content: center; padding-bottom: 34px; text-align: center;
+  touch-action: pan-y; user-select: none;
 }
+.bbs-sp-word-stage {
+  width: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.bbs-sp-word-stage.slide-next { animation: bbsSpSlideNext 240ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.bbs-sp-word-stage.slide-prev { animation: bbsSpSlidePrev 240ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
 .bbs-sp-bare-input {
   width: 100%; background: transparent; border: none; outline: none; text-align: center;
   color: #f3f4f6; caret-color: #f5a623; font-size: clamp(34px, 4.4vw, 46px);
   font-weight: 600; letter-spacing: 0.03em; line-height: 1.25; padding: 6px 8px;
 }
-.bbs-sp-bare-input.ok { color: #6ee7b7; }
-.bbs-sp-bare-input.err { color: #fca5a5; animation: bbsWrongShake 260ms ease; }
 .bbs-sp-bare-input::placeholder { color: rgba(236, 238, 241, 0.14); font-weight: 400; }
 
+.bbs-sp-word-display {
+  display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  min-height: 62px; padding: 6px 8px;
+  font-size: clamp(34px, 4.4vw, 46px); font-weight: 600;
+  letter-spacing: 0.03em; line-height: 1.25; cursor: text;
+}
+.bbs-sp-word-display.err-shake {
+  animation: bbsSpErrShake 320ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+.bbs-sp-tok-ok { color: #2ea994; }
+.bbs-sp-tok-err { color: #ef4444; }
+.bbs-sp-tok-extra { color: #f5a623; }
+.bbs-sp-syl-dot {
+  display: inline-block; color: #2ea994; opacity: 0.78;
+  margin: 0 1px; overflow: hidden; vertical-align: baseline;
+  animation: bbsSpSylExpand 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.bbs-sp-word-display.has-err .bbs-sp-syl-dot { color: rgba(239, 68, 68, 0.72); }
+.bbs-sp-caret {
+  display: inline-block; width: 2px; height: 0.92em;
+  background: #f5a623; vertical-align: -0.08em; margin-left: 2px;
+  border-radius: 1px; animation: bbsCaretBlink 1.05s steps(1) infinite;
+}
+
 .bbs-sp-meaning-line {
-  margin-top: 14px; font-size: 15.5px; font-weight: 400;
-  color: rgba(236, 238, 241, 0.72); line-height: 1.55;
+  margin-top: 12px; font-size: 16px; font-weight: 400;
+  color: rgba(255, 255, 255, 0.92); line-height: 1.55;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.24);
   display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
 }
-.bbs-sp-meaning-line:hover { color: rgba(255, 255, 255, 0.92); }
-.bbs-sp-fb-line { margin-top: 14px; min-height: 22px; font-size: 13.5px; color: rgba(253, 230, 138, 0.88); }
-.bbs-sp-bottom-pills { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.bbs-sp-meaning-line:hover { color: #ffffff; }
+#bb-study-layer[data-tone="light"] .bbs-sp-meaning-line {
+  color: #181b22; font-weight: 500; text-shadow: none;
+}
+#bb-study-layer[data-tone="light"] .bbs-sp-meaning-line:hover { color: #000000; }
+
+.bbs-sp-answer-line {
+  margin-top: 8px;
+  font-size: clamp(28px, 3.6vw, 38px);
+  font-weight: 600; letter-spacing: 0.025em; line-height: 1.25;
+  color: #2ea994; cursor: pointer;
+}
+.bbs-sp-answer-line .syl-dot { color: rgba(46, 169, 148, 0.72); margin: 0 1.5px; }
+
+.bbs-sp-bottom-pills {
+  width: 100%; padding: 0 38px;
+  display: flex; align-items: center; justify-content: space-between;
+}
 .bbs-sp-pill {
-  height: 36px; padding: 0 18px !important; margin: 0 !important;
-  border-radius: 9px !important; border: none !important;
-  background: rgba(255, 255, 255, 0.10) !important; color: rgba(236, 238, 241, 0.86) !important;
+  height: 36px; padding: 0 16px !important; margin: 0 !important;
+  border-radius: 999px !important; border: none !important;
+  background: rgba(255, 255, 255, 0.14) !important; color: rgba(242, 244, 247, 0.90) !important;
   font-size: 13.5px !important; font-weight: 400 !important; box-shadow: none !important;
   display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
   transition: background 150ms ease, color 150ms ease;
 }
-.bbs-sp-pill:hover { background: rgba(255, 255, 255, 0.18) !important; color: #ffffff !important; }
+.bbs-sp-pill:hover { background: rgba(255, 255, 255, 0.22) !important; color: #ffffff !important; }
+.bbs-sp-pill.ipa-mode {
+  padding: 0 18px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  font-size: 14px !important; letter-spacing: 0.01em;
+}
+#bb-study-layer[data-tone="light"] .bbs-sp-pill {
+  background: rgba(24, 27, 35, 0.10) !important; color: rgba(24, 27, 35, 0.86) !important;
+}
+#bb-study-layer[data-tone="light"] .bbs-sp-pill:hover {
+  background: rgba(24, 27, 35, 0.16) !important; color: #111318 !important;
+}
+
+/* Fullscreen Minimalist Blur Note Screen */
+.bbs-fn-wrap {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.bbs-fn-top {
+  height: 74px; padding-top: 30px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 500; color: rgba(236, 238, 241, 0.88);
+  flex-shrink: 0;
+}
+.bbs-fn-center {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  padding: 16px 24px;
+}
+.bbs-fn-card {
+  width: min(740px, 84vw);
+  height: min(360px, 46vh);
+  background: rgba(255, 255, 255, 0.085);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 14px;
+  padding: 20px 22px 14px 22px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.bbs-fn-ta {
+  width: 100%; flex: 1; min-height: 0;
+  background: transparent; border: none; outline: none; resize: none;
+  color: rgba(244, 246, 249, 0.94);
+  font-size: 15.5px; line-height: 1.65; font-family: inherit;
+}
+.bbs-fn-ta::placeholder { color: rgba(236, 238, 241, 0.36); }
+.bbs-fn-card-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding-top: 10px;
+}
+.bbs-fn-chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.bbs-fn-chip {
+  display: inline-flex; align-items: center;
+  max-width: 420px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  padding: 4px 10px; border-radius: 7px;
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(242, 244, 247, 0.88);
+  font-size: 12px; font-weight: 400;
+}
+.bbs-fn-cnt {
+  font-size: 12px; color: rgba(236, 238, 241, 0.45);
+  font-variant-numeric: tabular-nums; flex-shrink: 0;
+}
+.bbs-fn-bottom {
+  padding: 0 38px 26px 38px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-shrink: 0;
+}
+#bb-study-layer[data-tone="light"] .bbs-fn-top { color: #181b22; }
+#bb-study-layer[data-tone="light"] .bbs-fn-card {
+  background: rgba(255, 255, 255, 0.46);
+  border-color: rgba(24, 27, 35, 0.12);
+}
+#bb-study-layer[data-tone="light"] .bbs-fn-ta { color: #181b22; }
+#bb-study-layer[data-tone="light"] .bbs-fn-ta::placeholder { color: rgba(24, 27, 35, 0.38); }
+#bb-study-layer[data-tone="light"] .bbs-fn-chip {
+  background: rgba(24, 27, 35, 0.09); color: rgba(24, 27, 35, 0.82);
+}
+#bb-study-layer[data-tone="light"] .bbs-fn-cnt { color: rgba(24, 27, 35, 0.45); }
 
 /* Inline Modals (Quit-Spelling Confirm & Quick-Note from Wrong Choice ✎+ N!) */
 .bbs-modal-backdrop {
@@ -1277,6 +1442,13 @@ def render_study_overlay_js() -> str:
       <path d="M6 10v4"/>
       <path d="M10.5 8.5a5 5 0 0 1 0 7"/>
       <path d="M14.5 5.5a9.5 9.5 0 0 1 0 13"/>
+    </svg>`;
+
+  const BULB_SVG = `
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18h6"/>
+      <path d="M10 22h4"/>
+      <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>
     </svg>`;
 
   const EX_SUBTITLE_SVG = `
@@ -2186,6 +2358,10 @@ def render_study_overlay_js() -> str:
       renderSummaryScreen(stage);
       return;
     }
+    if (session.screen === 'card' && (session.editingNote || session.quickNoteOpen)) {
+      renderFullscreenNoteScreen(stage);
+      return;
+    }
 
     const item = currentItem();
     if (!item) {
@@ -2531,6 +2707,45 @@ def render_study_overlay_js() -> str:
     }
   }
 
+  function renderFullscreenNoteScreen(stage) {
+    const it = currentItem();
+    if (!it) return;
+    const c = it.card;
+    const defTxt = (c.pos ? c.pos + ' ' : '') + (c.meaning || '');
+    const curNote = String(c.note || '');
+    stage.innerHTML = `
+      <div class="bbs-fn-wrap">
+        <div class="bbs-fn-top">${esc(c.word)} 的笔记</div>
+        <div class="bbs-fn-center">
+          <div class="bbs-fn-card">
+            <textarea id="bbs-fn-ta" class="bbs-fn-ta" maxlength="1000" placeholder="写下你的笔记..." oninput="window._bbStudy.onFullscreenNoteInput(this)">${esc(curNote)}</textarea>
+            <div class="bbs-fn-card-foot">
+              <div class="bbs-fn-chips">
+                <span class="bbs-fn-chip">${esc(c.word)}</span>
+                ${defTxt ? `<span class="bbs-fn-chip">${esc(defTxt)}</span>` : ''}
+              </div>
+              <span id="bbs-fn-cnt" class="bbs-fn-cnt">${curNote.length}/1000</span>
+            </div>
+          </div>
+        </div>
+        <div class="bbs-fn-bottom">
+          <button class="bbs-sp-pill" onclick="window._bbStudy.cancelFullscreenNote()" title="取消 (Esc)">
+            <span>×</span><span class="bbs-kbd">Esc</span>
+          </button>
+          <button class="bbs-sp-pill" onclick="window._bbStudy.saveFullscreenNote()" title="保存笔记 (⌥S)">
+            <span>✓</span><span class="bbs-kbd">⌥ S</span>
+          </button>
+        </div>
+      </div>`;
+    setTimeout(() => {
+      const ta = document.getElementById('bbs-fn-ta');
+      if (ta) {
+        ta.focus();
+        ta.setSelectionRange(ta.value.length, ta.value.length);
+      }
+    }, 20);
+  }
+
   // ---- SCREEN 1: Post-Recognition Spelling Gate ----
   function renderGateScreen(stage) {
     const isLearn = session.mode === 'learn';
@@ -2579,9 +2794,92 @@ def render_study_overlay_js() -> str:
   }
 
   // ---- SCREEN 2: Minimalist Spelling Screen ----
+  function buildSpellingDiffHtml(userRaw, targetWord, syllablesStr) {
+    const u = normalizeAlpha(userRaw);
+    const t = normalizeAlpha(targetWord);
+    const rawSyls = String(syllablesStr || targetWord || '').split('·').map(s => normalizeAlpha(s)).filter(Boolean);
+    const syls = rawSyls.length ? rawSyls : [t];
+    const sylIndex = [];
+    syls.forEach((chunk, sIdx) => {
+      for (let k = 0; k < chunk.length; k++) sylIndex.push(sIdx);
+    });
+    while (sylIndex.length < t.length) sylIndex.push(Math.max(0, syls.length - 1));
+
+    if (!u) return '<span class="bbs-sp-caret"></span>';
+
+    const m = u.length, n = t.length;
+    const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+    for (let i = 0; i <= m; i++) dp[i][0] = i;
+    for (let j = 0; j <= n; j++) dp[0][j] = j;
+    for (let i = 1; i <= m; i++) {
+      for (let j = 1; j <= n; j++) {
+        if (u[i - 1] === t[j - 1]) {
+          dp[i][j] = dp[i - 1][j - 1];
+        } else {
+          dp[i][j] = 1 + Math.min(dp[i - 1][j - 1], dp[i - 1][j], dp[i][j - 1]);
+        }
+      }
+    }
+
+    const ops = [];
+    let i = m, j = n;
+    while (i > 0 || j > 0) {
+      if (i > 0 && j > 0 && u[i - 1] === t[j - 1] && dp[i][j] === dp[i - 1][j - 1]) {
+        ops.push({ type: 'match', ui: i - 1, tj: j - 1 });
+        i--; j--;
+      } else if (i > 0 && j > 0 && dp[i][j] === dp[i - 1][j - 1] + 1) {
+        ops.push({ type: 'sub', ui: i - 1, tj: j - 1 });
+        i--; j--;
+      } else if (j > 0 && dp[i][j] === dp[i][j - 1] + 1) {
+        ops.push({ type: 'miss', tj: j - 1 });
+        j--;
+      } else {
+        ops.push({ type: 'extra', ui: i - 1, tj: Math.max(0, j - 1) });
+        i--;
+      }
+    }
+    ops.reverse();
+
+    const sylHasErr = new Array(syls.length).fill(false);
+    for (const op of ops) {
+      if (op.type === 'sub' || op.type === 'miss') {
+        sylHasErr[sylIndex[op.tj]] = true;
+      }
+    }
+
+    let html = '';
+    let prevSyl = -1;
+    let hasErrToken = false;
+    for (const op of ops) {
+      if (op.type === 'miss') continue;
+      const ch = esc(u[op.ui]);
+      const sIdx = sylIndex[op.tj];
+      if (op.type !== 'extra' && prevSyl !== -1 && sIdx !== prevSyl) {
+        html += `<span class="bbs-sp-syl-dot" style="animation-delay:${Math.min(180, sIdx * 36)}ms;">·</span>`;
+      }
+      if (op.type === 'extra') {
+        html += `<span class="bbs-sp-tok-extra">${ch}</span>`;
+      } else if (sylHasErr[sIdx]) {
+        hasErrToken = true;
+        html += `<span class="bbs-sp-tok-err">${ch}</span>`;
+        prevSyl = sIdx;
+      } else {
+        html += `<span class="bbs-sp-tok-ok">${ch}</span>`;
+        prevSyl = sIdx;
+      }
+    }
+    html += '<span class="bbs-sp-caret"></span>';
+    return { html, hasErrToken };
+  }
+
+  let spDragStartX = null;
+  let spDragStartY = null;
+  let spWheelLockTs = 0;
+
   function renderSpellingScreen(stage) {
     const sp = session.spelling;
-    if (!sp || !sp.queue.length) {
+    if (!sp || !sp.items || !sp.items.length) {
+      pycmd('bubei:ime_lock:0');
       session.screen = 'summary';
       session._animMode = 'screen';
       renderStage();
@@ -2589,11 +2887,23 @@ def render_study_overlay_js() -> str:
       return;
     }
 
-    const cur = sp.queue[0];
+    const doneCount = sp.items.filter(x => x.passed).length;
+    if (doneCount >= sp.total) {
+      pycmd('bubei:ime_lock:0');
+      session.spelling = null;
+      session.screen = 'summary';
+      session._animMode = 'screen';
+      renderStage();
+      session._animMode = 'none';
+      return;
+    }
+
+    if (sp.curIdx < 0 || sp.curIdx >= sp.total) sp.curIdx = 0;
+    const cur = sp.items[sp.curIdx];
     const c = cur.card;
-    const progressTxt = `${sp.done}/${sp.total}`;
-    const dotsHtml = `<div class="bbs-sp-dots">${Array.from({ length: sp.total }, (_, i) => {
-      const cls = i < sp.done ? 'done' : (i === sp.done ? 'cur' : '');
+    const progressTxt = `${doneCount}/${sp.total}`;
+    const dotsHtml = `<div class="bbs-sp-dots">${sp.items.map((it, idx) => {
+      const cls = [it.passed ? 'done' : '', idx === sp.curIdx ? 'cur' : ''].filter(Boolean).join(' ');
       return `<span class="bbs-sp-dot ${cls}"></span>`;
     }).join('')}</div>`;
 
@@ -2605,14 +2915,49 @@ def render_study_overlay_js() -> str:
       </div>`;
 
     const defLine = (c.pos ? c.pos + ' ' : '') + (c.meaning || '');
-    let fbText = sp.feedback || '';
-    if (!fbText && sp.hintLevel === 1) {
-      const showN = Math.min(2, c.word.length);
-      fbText = `提示：${c.word.slice(0, showN)}${'_'.repeat(Math.max(0, c.word.length - showN))}`;
-    } else if (!fbText && sp.hintLevel >= 2) {
-      fbText = `完整拼写：${c.word}`;
+    const ipaText = (session.prefs && session.prefs.accent === 'uk') ? (c.uk_ipa || c.ipa || c.us_ipa || '') : (c.us_ipa || c.ipa || c.uk_ipa || '');
+    const middlePillHtml = sp.hintShown && ipaText
+      ? `<button class="bbs-sp-pill ipa-mode" onclick="window._bbStudy.spellHint()" title="重听发音 (⌥T)"><span>${esc(ipaText)}</span></button>`
+      : `<button class="bbs-sp-pill" onclick="window._bbStudy.spellHint()" title="音标提示 (⌥T)">${BULB_SVG}<span class="bbs-kbd">⌥ T</span></button>`;
+
+    const rightPillHtml = sp.phase === 'correct'
+      ? `<button class="bbs-sp-pill" onclick="window._bbStudy.confirmOrNextSpelling()" title="下一个 (↵)"><span>→</span><span class="bbs-kbd">↵</span></button>`
+      : `<button class="bbs-sp-pill" onclick="window._bbStudy.confirmOrNextSpelling()" title="提交校验 (↵)"><span>✓</span><span class="bbs-kbd">↵</span></button>`;
+
+    let wordAreaHtml = '';
+    let subAreaHtml = '';
+    if (sp.phase === 'typing') {
+      wordAreaHtml = `<input id="bbs-sp-input" class="bbs-sp-bare-input" type="text" autocomplete="off" spellcheck="false" value="${esc(sp.inputVal || '')}" placeholder="" oninput="window._bbStudy.onSpellingInput(this)">`;
+      subAreaHtml = `
+        <div class="bbs-sp-meaning-line" onclick="window._bbStudy.speakText(${JSON.stringify(c.speak || c.word)})" title="点击重听发音">
+          <span>${esc(defLine)}</span>
+          <span style="display:inline-flex;align-items:center;opacity:.55;">${AUDIO_WAVE_SVG}</span>
+        </div>`;
+    } else if (sp.phase === 'correct') {
+      const sylWord = fmtSyl(c.syllables || c.word);
+      wordAreaHtml = `
+        <div class="bbs-sp-word-display" onclick="window._bbStudy.focusSpellingEdit()">
+          <span class="bbs-sp-tok-ok">${sylWord}</span><span class="bbs-sp-caret"></span>
+        </div>`;
+      subAreaHtml = `
+        <div class="bbs-sp-meaning-line" onclick="window._bbStudy.speakText(${JSON.stringify(c.speak || c.word)})" title="点击重听发音">
+          <span>${esc(defLine)}</span>
+        </div>`;
+    } else {
+      const diff = buildSpellingDiffHtml(sp.inputVal, c.word, c.syllables || c.word);
+      const diffHtml = typeof diff === 'string' ? diff : diff.html;
+      const errCls = (typeof diff === 'object' && diff.hasErrToken) ? 'has-err' : '';
+      wordAreaHtml = `
+        <div class="bbs-sp-word-display err-shake ${errCls}" onclick="window._bbStudy.clearWrongSpelling()">
+          ${diffHtml}
+        </div>`;
+      subAreaHtml = `
+        <div class="bbs-sp-answer-line" onclick="window._bbStudy.speakText(${JSON.stringify(c.speak || c.word)})" title="点击重听发音">
+          ${fmtSyl(c.syllables || c.word)}
+        </div>`;
     }
 
+    const slideCls = sp.slideDir === 'next' ? 'slide-next' : (sp.slideDir === 'prev' ? 'slide-prev' : '');
     const confirmHtml = sp.confirmQuit ? `
       <div class="bbs-modal-backdrop" onclick="window._bbStudy.cancelQuitSpelling()">
         <div class="bbs-modal-card" onclick="event.stopPropagation()">
@@ -2631,32 +2976,52 @@ def render_study_overlay_js() -> str:
         rightHtml: starRightHtml,
         backAction: 'window._bbStudy.requestQuitSpelling()',
       })}
-      <div class="bbs-sp-canvas ${session._animMode === 'screen' ? 'bbs-anim-screen' : ''}">
-        <input id="bbs-sp-input" class="bbs-sp-bare-input ${sp.inputState || ''}" type="text"
-               autocomplete="off" spellcheck="false" value="${esc(sp.inputVal || '')}" placeholder="">
-        <div class="bbs-sp-meaning-line" onclick="window._bbStudy.speakText(${JSON.stringify(c.speak || c.word)})" title="点击重听发音">
-          <span>${esc(defLine)}</span>
-          <span style="display:inline-flex;align-items:center;opacity:.55;">${AUDIO_WAVE_SVG}</span>
+      <div id="bbs-sp-canvas" class="bbs-sp-canvas">
+        <div class="bbs-sp-word-stage ${slideCls}">
+          ${wordAreaHtml}
+          ${subAreaHtml}
         </div>
-        <div id="bbs-sp-fb" class="bbs-sp-fb-line">${esc(fbText)}</div>
-        <div style="margin-top:6px;font-size:11.5px;color:rgba(236,238,241,0.32);">仅校验字母部分，自动忽略大小写、符号与数字</div>
       </div>
       <div class="bbs-bottom" style="padding-bottom:28px;">
         <div class="bbs-sp-bottom-pills">
           <button class="bbs-sp-pill" onclick="window._bbStudy.requestQuitSpelling()" title="放弃拼写 (Esc)">
             <span>×</span><span class="bbs-kbd">Esc</span>
           </button>
-          <button class="bbs-sp-pill" onclick="window._bbStudy.spellHint()" title="提示 (⌥T)">
-            <span>💡</span><span class="bbs-kbd">⌥T</span>
-          </button>
-          <button class="bbs-sp-pill" onclick="window._bbStudy.checkSpellingSubmit()" title="提交校验 (↵)">
-            <span>✓</span><span class="bbs-kbd">↵</span>
-          </button>
+          ${middlePillHtml}
+          ${rightPillHtml}
         </div>
       </div>
       ${confirmHtml}`;
 
-    if (!sp.confirmQuit) {
+    sp.slideDir = '';
+    const canvas = document.getElementById('bbs-sp-canvas');
+    if (canvas) {
+      canvas.onpointerdown = (ev) => {
+        spDragStartX = ev.clientX;
+        spDragStartY = ev.clientY;
+      };
+      canvas.onpointerup = (ev) => {
+        if (spDragStartX === null) return;
+        const dx = ev.clientX - spDragStartX;
+        const dy = ev.clientY - (spDragStartY || 0);
+        spDragStartX = null;
+        spDragStartY = null;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+          api.stepSpellingWord(dx < 0 ? 1 : -1);
+        }
+      };
+      canvas.onwheel = (ev) => {
+        if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY) && Math.abs(ev.deltaX) > 28) {
+          ev.preventDefault();
+          const now = Date.now();
+          if (now - spWheelLockTs < 380) return;
+          spWheelLockTs = now;
+          api.stepSpellingWord(ev.deltaX > 0 ? 1 : -1);
+        }
+      };
+    }
+
+    if (!sp.confirmQuit && sp.phase === 'typing') {
       setTimeout(() => {
         const inp = document.getElementById('bbs-sp-input');
         if (inp) {
@@ -3066,42 +3431,50 @@ def render_study_overlay_js() -> str:
     },
     openNoteEdit() {
       if (!session) return;
+      pycmd('bubei:ime_lock:0');
       session.curTab = 'note';
       session.editingNote = true;
       renderStage();
     },
-    saveNote() {
+    onFullscreenNoteInput(ta) {
+      const cnt = document.getElementById('bbs-fn-cnt');
+      if (cnt && ta) cnt.textContent = `${(ta.value || '').length}/1000`;
+    },
+    cancelFullscreenNote() {
+      if (!session) return;
+      session.editingNote = false;
+      session.quickNoteOpen = false;
+      renderStage();
+    },
+    saveFullscreenNote() {
       const it = currentItem();
-      const ta = document.getElementById('bbs-note-ta');
+      const ta = document.getElementById('bbs-fn-ta') || document.getElementById('bbs-note-ta') || document.getElementById('bbs-qnote-ta');
       if (!it || !ta) return;
       it.card.note = ta.value.trim();
       session.editingNote = false;
+      session.quickNoteOpen = false;
+      session.curTab = 'note';
       pycmd('bubei:save_note:' + it.card.nid + ':' + encodeURIComponent(it.card.note));
       renderStage();
       if (window.bbToast) window.bbToast('笔记已保存');
     },
+    saveNote() {
+      api.saveFullscreenNote();
+    },
     openQuickNote() {
       if (!session || !isQuizRevealPhase(session.phase)) return;
       clearTimeout(rightQuizTimer);
+      pycmd('bubei:ime_lock:0');
       session.quizHold = true;
       session._quizPinTs = Date.now();
       session.quickNoteOpen = true;
       renderStage();
     },
     closeQuickNote() {
-      if (!session) return;
-      session.quickNoteOpen = false;
-      renderStage();
+      api.cancelFullscreenNote();
     },
     saveQuickNote() {
-      const it = currentItem();
-      const ta = document.getElementById('bbs-qnote-ta');
-      if (!it || !ta) return;
-      it.card.note = ta.value.trim();
-      session.quickNoteOpen = false;
-      pycmd('bubei:save_note:' + it.card.nid + ':' + encodeURIComponent(it.card.note));
-      renderStage();
-      if (window.bbToast) window.bbToast('易混词笔记已保存');
+      api.saveFullscreenNote();
     },
     toggleStar() {
       const it = currentItem();
@@ -3114,6 +3487,7 @@ def render_study_overlay_js() -> str:
     toggleInlineSpell() {
       if (!session || session.screen !== 'card') return;
       session.inlineSpellOpen = !session.inlineSpellOpen;
+      pycmd('bubei:ime_lock:' + (session.inlineSpellOpen ? '1' : '0'));
       renderStage();
     },
     markMastered() {
@@ -3392,42 +3766,45 @@ def render_study_overlay_js() -> str:
       const source = (scope === 'mistakes')
         ? session.completed.filter(it => it.hadMistake || it.hadFuzzy)
         : session.completed;
-      const list = (source.length ? source : session.completed).map(it => ({ card: it.card, tried: false }));
+      const list = (source.length ? source : session.completed).map(it => ({ card: it.card }));
       if (!list.length) {
+        pycmd('bubei:ime_lock:0');
         session.screen = 'summary';
         renderStage();
         return;
       }
       session.screen = 'spelling';
       session.spelling = {
-        queue: list,
+        items: list.map(it => ({ card: it.card, passed: false, visitHadMistake: false, everMistake: false })),
+        curIdx: 0,
         total: list.length,
-        done: 0,
-        firstTryRight: 0,
+        phase: 'typing',
         inputVal: '',
-        inputState: '',
-        feedback: '',
-        hintLevel: 0,
+        hintShown: false,
+        slideDir: '',
         confirmQuit: false,
       };
+      pycmd('bubei:ime_lock:1');
       session._animMode = 'screen';
       renderStage();
       session._animMode = 'none';
       if (session.prefs.auto_audio) {
-        speak(list[0].card.speak || list[0].card.word);
+        speak(list[0].card.speak || list[0].card.word, list[0].card.word_audio_url);
       }
     },
     toggleSpellStar() {
-      if (!session || !session.spelling || !session.spelling.queue.length) return;
-      const c = session.spelling.queue[0].card;
+      if (!session || !session.spelling || !session.spelling.items.length) return;
+      const c = session.spelling.items[session.spelling.curIdx].card;
       c.starred = !c.starred;
       pycmd('bubei:toggle_star:' + c.nid);
       renderStage();
     },
     spellHint() {
-      if (!session || !session.spelling || !session.spelling.queue.length) return;
-      session.spelling.hintLevel = Math.min(2, (session.spelling.hintLevel || 0) + 1);
-      session.spelling.feedback = '';
+      if (!session || !session.spelling || !session.spelling.items.length) return;
+      const sp = session.spelling;
+      const cur = sp.items[sp.curIdx];
+      sp.hintShown = true;
+      speak(cur.card.speak || cur.card.word, cur.card.word_audio_url);
       renderStage();
     },
     requestQuitSpelling() {
@@ -3442,49 +3819,125 @@ def render_study_overlay_js() -> str:
     },
     confirmQuitSpelling() {
       if (!session) return;
+      pycmd('bubei:ime_lock:0');
       session.spelling = null;
       session.screen = 'summary';
       session._animMode = 'screen';
       renderStage();
       session._animMode = 'none';
     },
+    onSpellingInput(inp) {
+      if (!session || !session.spelling) return;
+      session.spelling.inputVal = inp ? inp.value : '';
+    },
+    clearWrongSpelling(initialChar) {
+      if (!session || !session.spelling) return;
+      const sp = session.spelling;
+      const cur = sp.items[sp.curIdx];
+      if (!cur) return;
+      cur.passed = false;
+      sp.phase = 'typing';
+      sp.inputVal = initialChar || '';
+      renderStage();
+    },
+    focusSpellingEdit() {
+      if (!session || !session.spelling) return;
+      const sp = session.spelling;
+      const cur = sp.items[sp.curIdx];
+      if (!cur) return;
+      cur.passed = false;
+      sp.phase = 'typing';
+      renderStage();
+    },
+    stepSpellingWord(delta) {
+      if (!session || !session.spelling) return;
+      const sp = session.spelling;
+      const pending = [];
+      for (let k = 0; k < sp.total; k++) {
+        if (!sp.items[k].passed) pending.push(k);
+      }
+      if (!pending.length) {
+        api.confirmQuitSpelling();
+        return;
+      }
+      if (pending.length === 1) {
+        const onlyIdx = pending[0];
+        const cur = sp.items[onlyIdx];
+        sp.curIdx = onlyIdx;
+        cur.visitHadMistake = false;
+        sp.phase = 'typing';
+        sp.inputVal = '';
+        sp.hintShown = false;
+        sp.slideDir = '';
+        renderStage();
+        if (session.prefs.auto_audio) {
+          speak(cur.card.speak || cur.card.word, cur.card.word_audio_url);
+        }
+        return;
+      }
+      let nextIdx = sp.curIdx;
+      for (let step = 1; step <= sp.total; step++) {
+        const cand = (sp.curIdx + delta * step + sp.total * 2) % sp.total;
+        if (!sp.items[cand].passed) {
+          nextIdx = cand;
+          break;
+        }
+      }
+      sp.curIdx = nextIdx;
+      const nxt = sp.items[nextIdx];
+      nxt.visitHadMistake = false;
+      sp.phase = 'typing';
+      sp.inputVal = '';
+      sp.hintShown = false;
+      sp.slideDir = delta >= 0 ? 'next' : 'prev';
+      renderStage();
+      if (session.prefs.auto_audio) {
+        speak(nxt.card.speak || nxt.card.word, nxt.card.word_audio_url);
+      }
+    },
+    confirmOrNextSpelling() {
+      if (!session || !session.spelling) return;
+      const sp = session.spelling;
+      if (sp.phase === 'typing') {
+        api.checkSpellingSubmit();
+      } else if (sp.phase === 'correct') {
+        const doneCount = sp.items.filter(x => x.passed).length;
+        if (doneCount >= sp.total) {
+          pycmd('bubei:ime_lock:0');
+          const firstRight = sp.items.filter(x => !x.everMistake).length;
+          session.spelling = null;
+          session.screen = 'summary';
+          session._animMode = 'screen';
+          if (window.bbToast) window.bbToast(`拼写完成 · 一次拼对 ${firstRight}/${sp.total} 词`);
+          renderStage();
+          session._animMode = 'none';
+        } else {
+          api.stepSpellingWord(1);
+        }
+      } else if (sp.phase === 'wrong') {
+        api.clearWrongSpelling('');
+      }
+    },
     checkSpellingSubmit() {
-      if (!session || !session.spelling || !session.spelling.queue.length) return;
+      if (!session || !session.spelling || !session.spelling.items.length) return;
       const sp = session.spelling;
       const inp = document.getElementById('bbs-sp-input');
       const val = inp ? inp.value : sp.inputVal;
       sp.inputVal = val;
-      const cur = sp.queue[0];
+      const cur = sp.items[sp.curIdx];
+      // Always speak once on Enter regardless of whether spelling is right or wrong!
+      speak(cur.card.speak || cur.card.word, cur.card.word_audio_url);
       if (matchesSpelling(val, cur.card.word)) {
-        if (!cur.tried) sp.firstTryRight += 1;
-        sp.inputState = 'ok';
-        sp.feedback = '拼写正确 ✓';
+        if (!cur.visitHadMistake) {
+          cur.passed = true;
+        }
+        sp.phase = 'correct';
         renderStage();
-        setTimeout(() => {
-          if (!session || !session.spelling) return;
-          sp.queue.shift();
-          sp.done += 1;
-          sp.inputVal = '';
-          sp.inputState = '';
-          sp.feedback = '';
-          sp.hintLevel = 0;
-          if (!sp.queue.length) {
-            session.spelling = null;
-            session.screen = 'summary';
-            session._animMode = 'screen';
-            if (window.bbToast) window.bbToast(`拼写完成 · 一次拼对 ${sp.firstTryRight}/${sp.total} 词`);
-            renderStage();
-            session._animMode = 'none';
-            return;
-          }
-          renderStage();
-          const nxt = sp.queue[0];
-          if (nxt && session.prefs.auto_audio) speak(nxt.card.speak || nxt.card.word);
-        }, 380);
       } else {
-        cur.tried = true;
-        sp.inputState = 'err';
-        sp.feedback = `拼写有误，正确拼写：${cur.card.word}`;
+        cur.visitHadMistake = true;
+        cur.everMistake = true;
+        cur.passed = false;
+        sp.phase = 'wrong';
         renderStage();
       }
     },
@@ -3514,6 +3967,7 @@ def render_study_overlay_js() -> str:
       }
     },
     exitToHome() {
+      pycmd('bubei:ime_lock:0');
       clearTimeout(rightQuizTimer);
       clearTimeout(audioDeferTimer);
       audioDeferTimer = null;
@@ -3553,43 +4007,93 @@ def render_study_overlay_js() -> str:
       }
     },
 
+    handleKey(e) {
+      return api.onKey(e);
+    },
     onKey(e) {
       if (!api.isOpen()) return false;
       const tag = (document.activeElement && document.activeElement.tagName) || '';
 
-      if (tag === 'TEXTAREA') {
-        if (e.key === 'Escape') {
-          e.preventDefault();
-          session.editingNote = false;
-          session.quickNoteOpen = false;
-          renderStage();
-        }
+      if (session.screen === 'card' && (session.editingNote || session.quickNoteOpen)) {
+        if (e.key === 'Escape') { e.preventDefault(); api.cancelFullscreenNote(); return true; }
+        if (e.altKey && e.code === 'KeyS') { e.preventDefault(); api.saveFullscreenNote(); return true; }
         return true;
       }
 
-      if (session.quickNoteOpen) {
-        if (e.key === 'Escape') { e.preventDefault(); api.closeQuickNote(); }
+      if (tag === 'TEXTAREA') {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          api.cancelFullscreenNote();
+        }
         return true;
       }
 
       // Gate screen shortcuts
       if (session.screen === 'gate') {
         if (e.key === 'Escape') { e.preventDefault(); api.skipGateToSummary(); return true; }
-        if (e.key === 'Enter' && e.altKey) { e.preventDefault(); api.startSpelling('mistakes'); return true; }
+        if (e.altKey && e.code === 'Enter') { e.preventDefault(); api.startSpelling('mistakes'); return true; }
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); api.startSpelling('all'); return true; }
         return true;
       }
 
       // Minimalist Spelling shortcuts
       if (session.screen === 'spelling') {
-        if (session.spelling && session.spelling.confirmQuit) {
+        const sp = session.spelling;
+        if (sp && sp.confirmQuit) {
           if (e.key === 'Escape') { e.preventDefault(); api.cancelQuitSpelling(); }
           else if (e.key === 'Enter') { e.preventDefault(); api.confirmQuitSpelling(); }
           return true;
         }
-        if (e.altKey && e.key.toLowerCase() === 't') { e.preventDefault(); api.spellHint(); return true; }
-        if (e.key === 'Enter') { e.preventDefault(); api.checkSpellingSubmit(); return true; }
+        if (e.altKey && e.code === 'KeyT') { e.preventDefault(); api.spellHint(); return true; }
         if (e.key === 'Escape') { e.preventDefault(); api.requestQuitSpelling(); return true; }
+        if (e.key === 'Enter') { e.preventDefault(); api.confirmOrNextSpelling(); return true; }
+
+        if (sp && sp.phase === 'wrong') {
+          if (e.key === ' ' || e.key === 'Backspace') {
+            e.preventDefault();
+            api.clearWrongSpelling('');
+            return true;
+          }
+          if (!e.metaKey && !e.ctrlKey && !e.altKey && /^[a-zA-Z]$/.test(e.key)) {
+            e.preventDefault();
+            api.clearWrongSpelling(e.key);
+            return true;
+          }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); api.stepSpellingWord(-1); return true; }
+          if (e.key === 'ArrowRight') { e.preventDefault(); api.stepSpellingWord(1); return true; }
+          return true;
+        }
+
+        if (sp && sp.phase === 'correct') {
+          if (e.key === ' ') {
+            e.preventDefault();
+            api.clearWrongSpelling('');
+            return true;
+          }
+          if (e.key === 'Backspace') {
+            e.preventDefault();
+            sp.items[sp.curIdx].passed = false;
+            sp.phase = 'typing';
+            sp.inputVal = sp.inputVal.slice(0, -1);
+            renderStage();
+            return true;
+          }
+          if (!e.metaKey && !e.ctrlKey && !e.altKey && /^[a-zA-Z]$/.test(e.key)) {
+            e.preventDefault();
+            api.clearWrongSpelling(e.key);
+            return true;
+          }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); api.stepSpellingWord(-1); return true; }
+          if (e.key === 'ArrowRight') { e.preventDefault(); api.stepSpellingWord(1); return true; }
+          return true;
+        }
+
+        if (e.key === 'ArrowLeft' && (!sp || !sp.inputVal || e.altKey)) {
+          e.preventDefault(); api.stepSpellingWord(-1); return true;
+        }
+        if (e.key === 'ArrowRight' && (!sp || !sp.inputVal || e.altKey)) {
+          e.preventDefault(); api.stepSpellingWord(1); return true;
+        }
         return true;
       }
 
