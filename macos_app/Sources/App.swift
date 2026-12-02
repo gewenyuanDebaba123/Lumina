@@ -171,11 +171,11 @@ final class WallpaperBlurCache {
         }
 
         let isLight = computeIsLight(srcImage)
-        guard let jpegData = renderBlurredJPEG(srcImage, isLight: isLight) else {
+        guard let pngData = renderBlurredPNG(srcImage, isLight: isLight) else {
             return nil
         }
 
-        let item = (data: jpegData, isLight: isLight)
+        let item = (data: pngData, isLight: isLight)
         lock.lock()
         cache[safeName] = item
         lock.unlock()
@@ -214,12 +214,12 @@ final class WallpaperBlurCache {
             let b = Double(pixels[off + 2])
             sumY += 0.299 * r + 0.587 * g + 0.114 * b
         }
-        return (sumY / Double(max(1, count))) >= 132.0
+        return (sumY / Double(max(1, count))) >= 156.0
     }
 
-    private func renderBlurredJPEG(_ image: CGImage, isLight: Bool) -> Data? {
-        let sw = 64
-        let sh = 40
+    private func renderBlurredPNG(_ image: CGImage, isLight: Bool) -> Data? {
+        let sw = 320
+        let sh = 200
         guard let smallCtx = CGContext(
             data: nil,
             width: sw,
@@ -242,19 +242,19 @@ final class WallpaperBlurCache {
         let extent = CGRect(x: 0, y: 0, width: sw, height: sh)
         let blurredCI = CIImage(cgImage: smallCG)
             .clampedToExtent()
-            .applyingGaussianBlur(sigma: 6.5)
+            .applyingGaussianBlur(sigma: 32.0)
             .applyingFilter("CIColorControls", parameters: [
-                kCIInputSaturationKey: isLight ? 1.22 : 1.20,
-                kCIInputBrightnessKey: isLight ? 0.0 : -0.08
+                kCIInputSaturationKey: isLight ? 1.32 : 1.28,
+                kCIInputBrightnessKey: isLight ? 0.08 : -0.14
             ])
             .cropped(to: extent)
 
-        guard let blurredCG = ciContext.createCGImage(blurredCI, from: extent, format: .RGBA8, colorSpace: srgb) else {
+        guard let blurredCG = ciContext.createCGImage(blurredCI, from: extent, format: .RGBAh, colorSpace: srgb) else {
             return nil
         }
 
-        let ow = 256
-        let oh = 160
+        let ow = 512
+        let oh = 320
         guard let outCtx = CGContext(
             data: nil,
             width: ow,
@@ -268,14 +268,16 @@ final class WallpaperBlurCache {
         }
         outCtx.interpolationQuality = .high
         outCtx.draw(blurredCG, in: CGRect(x: 0, y: 0, width: ow, height: oh))
-        if !isLight {
-            outCtx.setFillColor(red: 10/255.0, green: 14/255.0, blue: 22/255.0, alpha: 0.14)
-            outCtx.fill(CGRect(x: 0, y: 0, width: ow, height: oh))
+        if isLight {
+            outCtx.setFillColor(red: 1.0, green: 1.0, blue: 1.0, alpha: 0.18)
+        } else {
+            outCtx.setFillColor(red: 8/255.0, green: 12/255.0, blue: 20/255.0, alpha: 0.28)
         }
+        outCtx.fill(CGRect(x: 0, y: 0, width: ow, height: oh))
         guard let finalCG = outCtx.makeImage() else { return nil }
 
         let rep = NSBitmapImageRep(cgImage: finalCG)
-        return rep.representation(using: .jpeg, properties: [.compressionFactor: 0.88])
+        return rep.representation(using: .png, properties: [:])
     }
 }
 
@@ -303,7 +305,7 @@ final class LuminaSchemeHandler: NSObject, WKURLSchemeHandler {
                 let fname = String(relPath.dropFirst("blur/".count))
                 if let entry = WallpaperBlurCache.shared.entry(forFilename: fname) {
                     memData = entry.data
-                    mime = "image/jpeg"
+                    mime = "image/png"
                     extraHeaders["X-Lumina-Tone"] = entry.isLight ? "light" : "dark"
                 }
             } else {

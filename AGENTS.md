@@ -6,7 +6,7 @@
 
 ## 1. Project Identity & Current State
 - **App Name**: **Lumina** (`com.gewenyuan.lumina`) — a 100% standalone native macOS vocabulary-learning app inspired by 不背单词 (BuBeiDanCi).
-- **Repository**: `https://github.com/gewenyuanDebaba123/Lumina` (branch `main`, latest verified release tag `v1.1.1` / Build `102`).
+- **Repository**: `https://github.com/gewenyuanDebaba123/Lumina` (branch `main`, latest verified release tag `v1.1.2` / Build `103`).
 - **Workspace Path**: `/Users/chentable/Antigravity default workplace/Lumina`
 - **Architecture**: **Pure native Swift (`AppKit` + `WKWebView` + `SQLite3` + `CoreImage` + `AVFoundation` + `Vision` + `PDFKit`)** wrapping a single-file HTML/CSS/JS SPA (`app/Resources/ui/index.html`) served over custom scheme `lumina://app/`.
 - **CRITICAL**: Lumina is **100% independent of Anki and Python at runtime**. Do **NOT** reintroduce AnkiWeb login, Anki desktop dependencies, or Python runtime requirements into the macOS app.
@@ -17,7 +17,7 @@
 
 ### Native macOS App (`macos_app/`)
 - [`macos_app/Sources/App.swift`](macos_app/Sources/App.swift)
-  - `WallpaperBlurCache`: Thread-safe `CoreImage` + `CGContext` pre-blurred `256×160` JPEG backdrop cache (`lumina://app/blur/<file>`) + `isLight` luma detector (`>= 132.0`). Eliminates live CSS `blur(84px)` during animations.
+  - `WallpaperBlurCache`: Thread-safe `CoreImage` (`CIFormat.RGBAh` 16-bit half-float) + `CGContext` pre-blurred `512×320` lossless PNG backdrop cache (`lumina://app/blur/<file>`, `320×200` downscale + `sigma: 32.0` + velvet/soft-light tint) + `isLight` luma detector (`>= 156.0`). Eliminates live CSS `blur(84px)` and 8-bit JPEG banding/noise.
   - `LuminaSchemeHandler`: Serves `lumina://app/index.html`, `lumina://app/wallpapers/<file>`, `lumina://app/blur/<file>`, and `lumina://audio/<file>` from the same `lumina://app` origin (prevents canvas taint).
   - `LuminaAppDelegate`: Sets up `NSWindow` + **opaque** `WKWebView` (do NOT set `drawsBackground = false`), native macOS Edit menu (`⌘C/⌘V/⌘A/⌘Z`), `window.pycmd` bridge (`WKScriptMessageHandler` `"lumina"`), Dock badge counter, and cloud sync lifecycle hooks (`applicationDidFinishLaunching`, `applicationDidBecomeActive`, `applicationWillTerminate`).
 - [`macos_app/Sources/Database.swift`](macos_app/Sources/Database.swift)
@@ -50,13 +50,14 @@
 
 ---
 
-## 3. Recently Completed Milestones (Up to `v1.1.1` Build `102`)
+## 3. Recently Completed Milestones (Up to `v1.1.2` Build `103`)
 1. Converted Lumina into 100% standalone native macOS Swift app with 14 bundled wordbooks, real study timer, and date-grouped `单词本` + bottom capsule bar.
 2. Added conflict-free 2-way iCloud Drive / Cloud Folder sync + hardened `.icloud` stub waiting, empty-DB overwrite guard, and fixed `scheduleCloudPush()` `syncQueue` deadlock.
 3. Eliminated horizontal push frame drops via native `CoreImage` `WallpaperBlurCache`, opaque `WKWebView`, single `.bb-home-fg` GPU wrapper, double-`rAF` + `transitionend`, and lazy drawer hydration.
 4. Boosted 4-choice correct/wrong card contrast (`9f77107`) and fixed 3-dot progress visibility + `bbsDotPop` / `bbsSealPop` animations (`0730998`).
 5. **v1.1.0 Overhaul**: Fixed `onKey` vs `handleKey` study shortcut dispatch + `e.code` for `⌥T`/`⌥S`; rebuilt fullscreen minimalist blur note editor (`N` / `✎+ N`); rebuilt minimalist Spelling Mode (Levenshtein + syllable diff green/red/orange, right-left-right error shake with caret, Enter-always-speaks, two-step Enter confirm, wrap-around mouse drag & trackpad swipe, enlarged current dot, `💡 ⌥T` -> IPA pill); added Carbon `InputMethodLock` forcing ABC during spelling; added version display in Settings & Personal Center.
 6. **v1.1.1 Summary & Contrast Alignment**: Tuned `WallpaperBlurCache` and light-mode scrim/ink contrast (`#111318` light / `#f5f7fa` dark); redesigned `小结` screen to full-width borderless layout matching BuBeiDanCi, replaced emoji tip with translucent SVG pill, added top-right eye button (`E`) to toggle all meanings, normalized & sorted interval labels (`3小时后复习` / `X天后复习` neutral gray, `复习完成` teal), and replaced boxed footer button with minimal `继续 ↵` + teal indicator bar.
+7. **v1.1.2 Backdrop & Spelling Contrast Overhaul**: Upgraded `WallpaperBlurCache` to `320×200` -> `CIFormat.RGBAh` 16-bit half-float `sigma: 32.0` -> `512×320` lossless PNG (`image/png`) with `isLight >= 156.0` eliminating gray dead-zone banding/noise; removed legacy CSS overrides on `.bbs-sp-meaning-line` / `.bbs-sp-bare-input`; boosted spelling typography (`font-weight: 700`) and dark/light emerald/red/orange contrast (`#2fe0b2`/`#047857`, `#ff5c6c`/`#dc2626`, `#ffad28`/`#d97706`); compacted `.bbs-word` (`<= 34px`).
 
 ---
 

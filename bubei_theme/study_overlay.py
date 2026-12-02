@@ -270,7 +270,7 @@ def render_study_overlay_css() -> str:
   width: fit-content;
 }
 .bbs-word {
-  font-size: clamp(calc(32px * var(--bb-fs, 1)), 4vw, calc(44px * var(--bb-fs, 1)));
+  font-size: clamp(calc(26px * var(--bb-fs, 1)), 2.8vw, calc(34px * var(--bb-fs, 1)));
   font-weight: 700;
   letter-spacing: -0.015em;
   line-height: 1.15;
@@ -300,7 +300,7 @@ def render_study_overlay_css() -> str:
   justify-content: center;
   width: 20px;
   height: 20px;
-  transform: translateY(-9px);
+  transform: translateY(-6px);
   flex-shrink: 0;
 }
 .bbs-seal-badge.pop {
@@ -1043,29 +1043,29 @@ def render_study_overlay_css() -> str:
 
 .bbs-sp-bare-input {
   width: 100%; background: transparent; border: none; outline: none; text-align: center;
-  color: #f3f4f6; caret-color: #f5a623; font-size: clamp(34px, 4.4vw, 46px);
-  font-weight: 600; letter-spacing: 0.03em; line-height: 1.25; padding: 6px 8px;
+  color: #ffffff; caret-color: #f5a623; font-size: clamp(32px, 3.8vw, 42px);
+  font-weight: 700; letter-spacing: 0.03em; line-height: 1.25; padding: 6px 8px;
 }
 .bbs-sp-bare-input::placeholder { color: rgba(236, 238, 241, 0.14); font-weight: 400; }
 
 .bbs-sp-word-display {
   display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap;
   min-height: 62px; padding: 6px 8px;
-  font-size: clamp(34px, 4.4vw, 46px); font-weight: 600;
+  font-size: clamp(32px, 3.8vw, 42px); font-weight: 700;
   letter-spacing: 0.03em; line-height: 1.25; cursor: text;
 }
 .bbs-sp-word-display.err-shake {
   animation: bbsSpErrShake 320ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
-.bbs-sp-tok-ok { color: #2ea994; }
-.bbs-sp-tok-err { color: #ef4444; }
-.bbs-sp-tok-extra { color: #f5a623; }
+.bbs-sp-tok-ok { color: #2fe0b2; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.22); }
+.bbs-sp-tok-err { color: #ff5c6c; }
+.bbs-sp-tok-extra { color: #ffad28; }
 .bbs-sp-syl-dot {
-  display: inline-block; color: #2ea994; opacity: 0.78;
+  display: inline-block; color: #2fe0b2; opacity: 0.78;
   margin: 0 1px; overflow: hidden; vertical-align: baseline;
   animation: bbsSpSylExpand 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.bbs-sp-word-display.has-err .bbs-sp-syl-dot { color: rgba(239, 68, 68, 0.72); }
+.bbs-sp-word-display.has-err .bbs-sp-syl-dot { color: rgba(255, 92, 108, 0.78); }
 .bbs-sp-caret {
   display: inline-block; width: 2px; height: 0.92em;
   background: #f5a623; vertical-align: -0.08em; margin-left: 2px;
@@ -1073,24 +1073,32 @@ def render_study_overlay_css() -> str:
 }
 
 .bbs-sp-meaning-line {
-  margin-top: 12px; font-size: 16px; font-weight: 400;
-  color: rgba(255, 255, 255, 0.92); line-height: 1.55;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.24);
+  margin-top: 12px; font-size: 16.5px; font-weight: 500;
+  color: rgba(255, 255, 255, 0.96); line-height: 1.55;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.28);
   display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
 }
 .bbs-sp-meaning-line:hover { color: #ffffff; }
 #bb-study-layer[data-tone="light"] .bbs-sp-meaning-line {
-  color: #181b22; font-weight: 500; text-shadow: none;
+  color: #111318; font-weight: 600; text-shadow: none;
 }
 #bb-study-layer[data-tone="light"] .bbs-sp-meaning-line:hover { color: #000000; }
 
 .bbs-sp-answer-line {
   margin-top: 8px;
-  font-size: clamp(28px, 3.6vw, 38px);
-  font-weight: 600; letter-spacing: 0.025em; line-height: 1.25;
-  color: #2ea994; cursor: pointer;
+  font-size: clamp(28px, 3.4vw, 36px);
+  font-weight: 700; letter-spacing: 0.025em; line-height: 1.25;
+  color: #2fe0b2; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.22); cursor: pointer;
 }
-.bbs-sp-answer-line .syl-dot { color: rgba(46, 169, 148, 0.72); margin: 0 1.5px; }
+.bbs-sp-answer-line .syl-dot { color: rgba(47, 224, 178, 0.78); margin: 0 1.5px; }
+#bb-study-layer[data-tone="light"] .bbs-sp-bare-input { color: #0d1016; font-weight: 700; }
+#bb-study-layer[data-tone="light"] .bbs-sp-tok-ok { color: #047857; text-shadow: none; }
+#bb-study-layer[data-tone="light"] .bbs-sp-tok-err { color: #dc2626; }
+#bb-study-layer[data-tone="light"] .bbs-sp-tok-extra { color: #d97706; }
+#bb-study-layer[data-tone="light"] .bbs-sp-syl-dot { color: #047857; }
+#bb-study-layer[data-tone="light"] .bbs-sp-word-display.has-err .bbs-sp-syl-dot { color: rgba(220, 38, 38, 0.78); }
+#bb-study-layer[data-tone="light"] .bbs-sp-answer-line { color: #047857; text-shadow: none; }
+#bb-study-layer[data-tone="light"] .bbs-sp-answer-line .syl-dot { color: rgba(4, 120, 87, 0.75); }
 
 .bbs-sp-bottom-pills {
   width: 100%; padding: 0 38px;
@@ -1323,9 +1331,7 @@ def render_study_overlay_css() -> str:
 #bb-study-layer[data-tone="light"] .bbs-ex-cn,
 #bb-study-layer[data-tone="light"] .bbs-pos,
 #bb-study-layer[data-tone="light"] .bbs-col-cn,
-#bb-study-layer[data-tone="light"] .bbs-sum-item-exp,
-#bb-study-layer[data-tone="light"] .bbs-sp-meaning-line { color: rgba(24, 27, 35, 0.68); }
-#bb-study-layer[data-tone="light"] .bbs-sp-meaning-line:hover { color: #111318; }
+#bb-study-layer[data-tone="light"] .bbs-sum-item-exp { color: rgba(24, 27, 35, 0.68); }
 #bb-study-layer[data-tone="light"] .bbs-meaning-txt,
 #bb-study-layer[data-tone="light"] .bbs-col-en { border-bottom-color: rgba(24, 27, 35, 0.26); }
 #bb-study-layer[data-tone="light"] .bbs-col-row:hover .bbs-col-en { color: #111318; border-bottom-color: rgba(24, 27, 35, 0.56); }
@@ -1400,11 +1406,8 @@ def render_study_overlay_css() -> str:
 #bb-study-layer[data-tone="light"] .bbs-act { color: #181b22 !important; }
 #bb-study-layer[data-tone="light"] .bbs-act:active { background: rgba(24, 27, 35, 0.07) !important; }
 #bb-study-layer[data-tone="light"] .bbs-gate-title,
-#bb-study-layer[data-tone="light"] .bbs-sp-bare-input,
 #bb-study-layer[data-tone="light"] .bbs-sum-item-word { color: #111318; font-weight: 500; }
 #bb-study-layer[data-tone="light"] .bbs-sp-bare-input::placeholder { color: rgba(24, 27, 35, 0.20); }
-#bb-study-layer[data-tone="light"] .bbs-sp-bare-input.ok { color: #059669; }
-#bb-study-layer[data-tone="light"] .bbs-sp-bare-input.err { color: #dc2626; }
 #bb-study-layer[data-tone="light"] .bbs-sp-fb-line { color: #b45309; }
 #bb-study-layer[data-tone="light"] .bbs-sp-dot { background: rgba(24, 27, 35, 0.16); }
 #bb-study-layer[data-tone="light"] .bbs-spell-input,

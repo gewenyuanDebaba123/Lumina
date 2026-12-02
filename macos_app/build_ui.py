@@ -1358,7 +1358,7 @@ __STUDY_OVERLAY_JS__
   window._bbHydrate = function(data) {
     if (!data) return;
     APP = data;
-    const verTxt = `v${data.app_version || '1.1.1'} (Build ${data.app_build || '102'})`;
+    const verTxt = `v${data.app_version || '1.1.2'} (Build ${data.app_build || '103'})`;
     const vp1 = document.getElementById('bb-app-ver-prefs');
     const vp2 = document.getElementById('bb-app-ver-profile');
     if (vp1) vp1.textContent = verTxt;
