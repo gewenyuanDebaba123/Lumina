@@ -363,7 +363,7 @@ table, #studiedToday, .callout {
 .bb-search-drawer {
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: 85;
   background: rgba(22, 26, 36, 0.78);
   backdrop-filter: blur(52px) saturate(118%);
   -webkit-backdrop-filter: blur(52px) saturate(118%);

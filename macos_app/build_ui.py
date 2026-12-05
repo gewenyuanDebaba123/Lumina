@@ -132,6 +132,7 @@ def patch_study_js_for_standalone(study_js: str) -> str:
       inlineSpellOpen: false, showSyllables: false, summaryExpandedCid: null, summaryShowAllMeanings: false, showSkipTip: false,
       _animMode: 'screen', _badgePop: false, _wrongShake: false,
       startTs: Date.now(), cardStartTs: Date.now(),
+      _screenEnteredAt: Date.now(), _phaseEnteredAt: Date.now(),
       spelling: {
         items: list.map(it => ({ card: it.card, passed: false, visitHadMistake: false, everMistake: false })),
         curIdx: 0,
@@ -140,6 +141,8 @@ def patch_study_js_for_standalone(study_js: str) -> str:
         inputVal: '',
         hintShown: false,
         slideDir: '',
+        outgoingHtml: '',
+        justWrong: false,
         confirmQuit: false,
       },
     };
@@ -159,9 +162,6 @@ def patch_study_js_for_standalone(study_js: str) -> str:
     renderStage();
     session._animMode = 'none';
     openStudyLayer();
-    if (session.prefs.auto_audio) {
-      setTimeout(() => speak(list[0].card.speak || list[0].card.word), 220);
-    }
   };
 
   window._bbStudy = api;
@@ -185,7 +185,7 @@ html, body {
 .bb-top-bar { padding: 36px 26px 0 26px !important; }
 .bb-panel-header { padding: 34px 22px 12px 22px !important; }
 .bbs-top { padding-top: 34px !important; height: 74px !important; }
-.bb-search-drawer { padding-top: 36px !important; }
+.bb-search-drawer { padding-top: 36px !important; z-index: 85 !important; }
 .bb-mac-drag-strip {
   position: fixed;
   top: 0;
@@ -1358,7 +1358,7 @@ __STUDY_OVERLAY_JS__
   window._bbHydrate = function(data) {
     if (!data) return;
     APP = data;
-    const verTxt = `v${data.app_version || '1.1.2'} (Build ${data.app_build || '103'})`;
+    const verTxt = `v${data.app_version || '1.1.3'} (Build ${data.app_build || '104'})`;
     const vp1 = document.getElementById('bb-app-ver-prefs');
     const vp2 = document.getElementById('bb-app-ver-profile');
     if (vp1) vp1.textContent = verTxt;
@@ -2323,9 +2323,24 @@ __STUDY_OVERLAY_JS__
     }, wait);
   };
 
-  // ---- Pull-Down Velocity-Capped Search + Collins Detail ----
-  let pullActive = false, pullStartY = 0, pullTarget = 0, pullDisp = 0, pullRaf = 0, pullLastTs = 0;
+  // ---- Pull-Down Velocity-Capped Search + Collins Detail (Home + Study/Review Detail) ----
+  let pullActive = false, pullDidDrag = false, pullStartX = 0, pullStartY = 0, pullTarget = 0, pullDisp = 0, pullRaf = 0, pullLastTs = 0;
+  let pullCtx = { mode: 'none', word: '' }, pullBlockedToasted = false, pullLastBlockedToastTs = 0, pullQueriedWord = '';
+  let wheelPullActive = false, wheelPullAcc = 0, wheelPullTimer = null, lastStudyScrolledTs = 0;
   let searchTimer = null, lastSearchPayload = null, searchDetailState = null;
+
+  document.addEventListener('scroll', e => {
+    if (e.target && e.target.classList && e.target.classList.contains('bbs-main') && e.target.scrollTop > 2) {
+      lastStudyScrolledTs = Date.now();
+    }
+  }, true);
+
+  function showBlockedPullToast(msg) {
+    const now = Date.now();
+    if (now - pullLastBlockedToastTs < 1200) return;
+    pullLastBlockedToastTs = now;
+    if (window.bbToast) window.bbToast(msg || '答题后可下拉查词');
+  }
 
   function applySearchVisual(p) {
     const d = document.getElementById('bb-search-drawer');
@@ -2347,6 +2362,29 @@ __STUDY_OVERLAY_JS__
     d.style.webkitBackdropFilter = ''; d.style.transform = '';
   }
 
+  function preparePullSearchDrawer(prefillWord) {
+    const d = document.getElementById('bb-search-drawer');
+    if (!d) return;
+    d.classList.remove('hidden');
+    searchDetailState = null;
+    setSearchDetailChrome(false);
+    const inp = document.getElementById('bb-sd-input');
+    const cleanW = String(prefillWord || '').trim();
+    if (inp) inp.value = cleanW;
+    document.getElementById('bb-sd-clear')?.classList.toggle('hidden', !cleanW);
+    if (cleanW) {
+      if (pullQueriedWord !== cleanW) {
+        pullQueriedWord = cleanW;
+        const body = document.getElementById('bb-sd-body');
+        if (body) body.innerHTML = `<div style="text-align:center;padding:34px 0;color:rgba(236,238,241,.42);font-size:13px;">正在查询 ${esc(cleanW)} ...</div>`;
+        pycmd('bubei:dict_search:' + encodeURIComponent(cleanW));
+      }
+    } else {
+      pullQueriedWord = '';
+      renderSearchHistory();
+    }
+  }
+
   function stepPullLoop(now) {
     const dt = Math.min(0.05, Math.max(0.008, (now - (pullLastTs || now)) / 1000));
     pullLastTs = now;
@@ -2355,7 +2393,7 @@ __STUDY_OVERLAY_JS__
     if (Math.abs(diff) <= maxStep) pullDisp = pullTarget;
     else pullDisp += Math.sign(diff) * maxStep;
     applySearchVisual(pullDisp);
-    if (pullActive || Math.abs(pullTarget - pullDisp) > 0.004) {
+    if (pullActive || wheelPullActive || Math.abs(pullTarget - pullDisp) > 0.004) {
       pullRaf = requestAnimationFrame(stepPullLoop);
     } else {
       pullRaf = 0;
@@ -2363,35 +2401,77 @@ __STUDY_OVERLAY_JS__
         const d = document.getElementById('bb-search-drawer');
         if (d) { d.classList.add('open'); clearSearchInline(d); }
         const inp = document.getElementById('bb-sd-input');
-        if (inp) inp.focus();
+        if (inp) {
+          inp.focus();
+          if (inp.value) inp.select();
+        }
       } else if (pullTarget <= 0.01) {
         const d = document.getElementById('bb-search-drawer');
         if (d) { d.classList.remove('open'); d.classList.add('hidden'); clearSearchInline(d); }
+        pullQueriedWord = '';
       }
     }
   }
 
-  function canPullHome() {
+  function isStudyMainAtTop() {
+    const m = document.querySelector('#bb-study-layer .bbs-main');
+    return !m || m.scrollTop <= 2;
+  }
+
+  function getPullContext() {
     const p = document.getElementById('bb-panel');
     const s = document.getElementById('bb-study-layer');
     const sd = document.getElementById('bb-search-drawer');
-    return p && p.classList.contains('hidden') && s && s.classList.contains('hidden') && sd && sd.classList.contains('hidden');
+    if (!sd || !sd.classList.contains('hidden')) return { mode: 'none' };
+    if (p && !p.classList.contains('hidden')) return { mode: 'none' };
+    if (s && s.classList.contains('hidden')) return { mode: 'home', word: '' };
+    if (window._bbStudy && window._bbStudy.getPullSearchState) {
+      const st = window._bbStudy.getPullSearchState();
+      if (st && st.mode === 'allow') return { mode: 'study_allow', word: st.word || '' };
+      if (st && st.mode === 'blocked') return { mode: 'study_blocked', reason: st.reason || '答题后可下拉查词' };
+    }
+    return { mode: 'none' };
   }
 
   document.addEventListener('mousedown', e => {
-    if (e.button !== 0 || !canPullHome()) return;
+    if (e.button !== 0) return;
     if (e.target.closest('button, input, textarea, a')) return;
-    pullActive = true; pullStartY = e.clientY; pullTarget = 0; pullDisp = 0; pullLastTs = performance.now();
+    const ctx = getPullContext();
+    if (ctx.mode === 'none') return;
+    if (ctx.mode === 'study_allow' && !isStudyMainAtTop()) return;
+    pullCtx = ctx;
+    pullBlockedToasted = false;
+    pullQueriedWord = '';
+    pullDidDrag = false;
+    pullActive = true;
+    pullStartX = e.clientX;
+    pullStartY = e.clientY;
+    pullTarget = 0;
+    pullDisp = 0;
+    pullLastTs = performance.now();
   });
 
   document.addEventListener('mousemove', e => {
     if (!pullActive) return;
+    const dx = e.clientX - pullStartX;
     const dy = e.clientY - pullStartY;
     if (dy <= 14) return;
+    if (pullCtx.mode !== 'home' && Math.abs(dx) > dy * 0.85) {
+      pullActive = false;
+      return;
+    }
+    pullDidDrag = true;
+    if (pullCtx.mode === 'study_blocked') {
+      if (dy > 28 && !pullBlockedToasted) {
+        pullBlockedToasted = true;
+        showBlockedPullToast(pullCtx.reason);
+      }
+      return;
+    }
     const d = document.getElementById('bb-search-drawer');
     if (d && d.classList.contains('hidden')) {
-      d.classList.remove('hidden');
-      renderSearchHistory();
+      try { window.getSelection()?.removeAllRanges(); } catch (_) {}
+      preparePullSearchDrawer(pullCtx.word);
     }
     pullTarget = Math.min(1, (dy - 14) / 145);
     if (!pullRaf) pullRaf = requestAnimationFrame(stepPullLoop);
@@ -2400,11 +2480,65 @@ __STUDY_OVERLAY_JS__
   document.addEventListener('mouseup', () => {
     if (!pullActive) return;
     pullActive = false;
+    if (pullDidDrag) setTimeout(() => { pullDidDrag = false; }, 60);
     const d = document.getElementById('bb-search-drawer');
     if (!d || d.classList.contains('hidden')) return;
     pullTarget = (pullTarget >= 0.32) ? 1 : 0;
     if (!pullRaf) pullRaf = requestAnimationFrame(stepPullLoop);
   });
+
+  document.addEventListener('click', e => {
+    if (pullDidDrag) {
+      e.stopPropagation();
+      e.preventDefault();
+      pullDidDrag = false;
+    }
+  }, true);
+
+  // Also support trackpad two-finger downward pull at top on Home & Study/Review!
+  document.addEventListener('wheel', e => {
+    if (pullActive) return;
+    if (e.deltaY >= 0 || Math.abs(e.deltaY) <= Math.abs(e.deltaX) * 1.4) return;
+    const ctx = getPullContext();
+    if (ctx.mode === 'none') return;
+    if (ctx.mode === 'study_allow') {
+      if (!isStudyMainAtTop() || (Date.now() - lastStudyScrolledTs < 320)) return;
+    }
+    if (ctx.mode === 'study_blocked') {
+      wheelPullAcc += -e.deltaY;
+      clearTimeout(wheelPullTimer);
+      wheelPullTimer = setTimeout(() => { wheelPullAcc = 0; }, 220);
+      if (wheelPullAcc > 55) {
+        wheelPullAcc = 0;
+        showBlockedPullToast(ctx.reason);
+      }
+      return;
+    }
+    e.preventDefault();
+    wheelPullActive = true;
+    wheelPullAcc = Math.min(200, wheelPullAcc + (-e.deltaY));
+    if (wheelPullAcc > 12) {
+      const d = document.getElementById('bb-search-drawer');
+      if (d && d.classList.contains('hidden')) {
+        pullCtx = ctx;
+        pullQueriedWord = '';
+        pullDisp = 0;
+        pullLastTs = performance.now();
+        preparePullSearchDrawer(ctx.word);
+      }
+      pullTarget = Math.min(1, (wheelPullAcc - 12) / 145);
+      if (!pullRaf) pullRaf = requestAnimationFrame(stepPullLoop);
+    }
+    clearTimeout(wheelPullTimer);
+    wheelPullTimer = setTimeout(() => {
+      wheelPullActive = false;
+      wheelPullAcc = 0;
+      const d = document.getElementById('bb-search-drawer');
+      if (!d || d.classList.contains('hidden')) return;
+      pullTarget = (pullTarget >= 0.32) ? 1 : 0;
+      if (!pullRaf) pullRaf = requestAnimationFrame(stepPullLoop);
+    }, 180);
+  }, { passive: false });
 
   function setSearchDetailChrome(show) {
     document.getElementById('bb-sd-detail-scrim')?.classList.toggle('hidden', !show);
@@ -2419,6 +2553,7 @@ __STUDY_OVERLAY_JS__
     requestAnimationFrame(() => d.classList.add('open'));
     const inp = document.getElementById('bb-sd-input');
     if (inp) inp.value = word || '';
+    document.getElementById('bb-sd-clear')?.classList.toggle('hidden', !(word || '').trim());
     if (word) bbOpenSearchDetail(word, null);
     else renderSearchHistory();
   };
@@ -2426,7 +2561,10 @@ __STUDY_OVERLAY_JS__
   window.bbCloseSearch = function() {
     const d = document.getElementById('bb-search-drawer');
     if (!d) return;
+    const inp = document.getElementById('bb-sd-input');
+    if (inp) inp.blur();
     searchDetailState = null;
+    pullQueriedWord = '';
     setSearchDetailChrome(false);
     d.classList.remove('open');
     setTimeout(() => d.classList.add('hidden'), 180);
@@ -2626,20 +2764,23 @@ __STUDY_OVERLAY_JS__
     document.getElementById('bb-vb-more-pop')?.classList.add('hidden');
   });
 
-  // Global keyboard shortcuts on Home / Panel
+  // Global keyboard shortcuts on Home / Panel / Search Drawer
   document.addEventListener('keydown', e => {
+    const sdOpen = document.getElementById('bb-search-drawer');
+    if (sdOpen && !sdOpen.classList.contains('hidden')) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        if (searchDetailState) bbCloseSearchDetail();
+        else bbCloseSearch();
+      }
+      return;
+    }
     if (window._bbStudy && window._bbStudy.isOpen && window._bbStudy.isOpen()) {
       if (window._bbStudy.onKey) window._bbStudy.onKey(e);
       else if (window._bbStudy.handleKey) window._bbStudy.handleKey(e);
       return;
     }
     if (e.key === 'Escape') {
-      const sd = document.getElementById('bb-search-drawer');
-      if (sd && !sd.classList.contains('hidden')) {
-        if (searchDetailState) bbCloseSearchDetail();
-        else bbCloseSearch();
-        return;
-      }
       const panel = document.getElementById('bb-panel');
       if (panel && !panel.classList.contains('hidden')) {
         bbClosePanel();

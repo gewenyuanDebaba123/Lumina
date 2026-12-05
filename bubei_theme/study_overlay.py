@@ -987,21 +987,29 @@ def render_study_overlay_css() -> str:
   70%  { transform: translateX(5px); }
   100% { transform: translateX(0); }
 }
-@keyframes bbsSpSylExpand {
-  from { max-width: 0; opacity: 0; transform: scaleX(0.35); }
-  to   { max-width: 18px; opacity: 0.72; transform: scaleX(1); }
+@keyframes bbsSpAnswerFadeIn {
+  from { opacity: 0; transform: translate3d(0, 3px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @keyframes bbsCaretBlink {
   0%, 49% { opacity: 1; }
   50%, 100% { opacity: 0; }
 }
-@keyframes bbsSpSlideNext {
-  from { opacity: 0; transform: translate3d(42px, 0, 0); }
-  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+@keyframes bbsSpOutNext {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-100vw, 0, 0); }
 }
-@keyframes bbsSpSlidePrev {
-  from { opacity: 0; transform: translate3d(-42px, 0, 0); }
-  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+@keyframes bbsSpInNext {
+  from { transform: translate3d(100vw, 0, 0); }
+  to   { transform: translate3d(0, 0, 0); }
+}
+@keyframes bbsSpOutPrev {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(100vw, 0, 0); }
+}
+@keyframes bbsSpInPrev {
+  from { transform: translate3d(-100vw, 0, 0); }
+  to   { transform: translate3d(0, 0, 0); }
 }
 
 .bbs-sp-dots { display: inline-flex; align-items: center; gap: 6px; }
@@ -1029,41 +1037,53 @@ def render_study_overlay_css() -> str:
 }
 
 .bbs-sp-canvas {
-  flex: 1; width: min(680px, 88vw); margin: 0 auto;
+  flex: 1; width: 100%; position: relative; overflow: hidden;
   display: flex; flex-direction: column; align-items: center;
   justify-content: center; padding-bottom: 34px; text-align: center;
   touch-action: pan-y; user-select: none;
 }
-.bbs-sp-word-stage {
-  width: 100%;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
+.bbs-sp-track {
+  position: relative; width: 100%;
+  display: grid; place-items: center;
 }
-.bbs-sp-word-stage.slide-next { animation: bbsSpSlideNext 240ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-.bbs-sp-word-stage.slide-prev { animation: bbsSpSlidePrev 240ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.bbs-sp-word-stage {
+  grid-area: 1 / 1;
+  width: min(680px, 88vw);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  will-change: transform;
+}
+.bbs-sp-word-stage.outgoing { pointer-events: none; }
+.bbs-sp-word-stage.out-next { animation: bbsSpOutNext 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.bbs-sp-word-stage.in-next  { animation: bbsSpInNext 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.bbs-sp-word-stage.out-prev { animation: bbsSpOutPrev 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.bbs-sp-word-stage.in-prev  { animation: bbsSpInPrev 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
 .bbs-sp-bare-input {
   width: 100%; background: transparent; border: none; outline: none; text-align: center;
-  color: #ffffff; caret-color: #f5a623; font-size: clamp(32px, 3.8vw, 42px);
-  font-weight: 700; letter-spacing: 0.03em; line-height: 1.25; padding: 6px 8px;
+  font-family: 'DIN Alternate', 'SF Compact Display', 'Avenir Next', -apple-system, sans-serif;
+  color: #ffffff; caret-color: #f5a623; font-size: clamp(36px, 4.2vw, 48px);
+  font-weight: 700; letter-spacing: 0.01em; line-height: 1.2; padding: 6px 8px;
 }
 .bbs-sp-bare-input::placeholder { color: rgba(236, 238, 241, 0.14); font-weight: 400; }
 
 .bbs-sp-word-display {
   display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap;
   min-height: 62px; padding: 6px 8px;
-  font-size: clamp(32px, 3.8vw, 42px); font-weight: 700;
-  letter-spacing: 0.03em; line-height: 1.25; cursor: text;
+  font-family: 'DIN Alternate', 'SF Compact Display', 'Avenir Next', -apple-system, sans-serif;
+  font-size: clamp(36px, 4.2vw, 48px); font-weight: 700;
+  letter-spacing: 0.01em; line-height: 1.2; cursor: text;
 }
 .bbs-sp-word-display.err-shake {
-  animation: bbsSpErrShake 320ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  animation: bbsSpErrShake 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
 .bbs-sp-tok-ok { color: #2fe0b2; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.22); }
 .bbs-sp-tok-err { color: #ff5c6c; }
 .bbs-sp-tok-extra { color: #ffad28; }
-.bbs-sp-syl-dot {
-  display: inline-block; color: #2fe0b2; opacity: 0.78;
-  margin: 0 1px; overflow: hidden; vertical-align: baseline;
-  animation: bbsSpSylExpand 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.bbs-sp-syl-dot,
+.bbs-sp-word-display .syl-dot {
+  display: inline-block; color: #2fe0b2; opacity: 0.82;
+  margin: 0 -0.06em; padding: 0; letter-spacing: 0;
+  font-size: 0.86em; line-height: 1; vertical-align: 0.02em;
 }
 .bbs-sp-word-display.has-err .bbs-sp-syl-dot { color: rgba(255, 92, 108, 0.78); }
 .bbs-sp-caret {
@@ -1086,19 +1106,28 @@ def render_study_overlay_css() -> str:
 
 .bbs-sp-answer-line {
   margin-top: 8px;
-  font-size: clamp(28px, 3.4vw, 36px);
-  font-weight: 700; letter-spacing: 0.025em; line-height: 1.25;
+  font-family: 'DIN Alternate', 'SF Compact Display', 'Avenir Next', -apple-system, sans-serif;
+  font-size: clamp(30px, 3.5vw, 38px);
+  font-weight: 700; letter-spacing: 0.01em; line-height: 1.2;
   color: #2fe0b2; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.22); cursor: pointer;
 }
-.bbs-sp-answer-line .syl-dot { color: rgba(47, 224, 178, 0.78); margin: 0 1.5px; }
+.bbs-sp-answer-line.fade-in {
+  animation: bbsSpAnswerFadeIn 240ms ease-out both;
+}
+.bbs-sp-answer-line .syl-dot {
+  display: inline-block; color: rgba(47, 224, 178, 0.82);
+  margin: 0 -0.06em; padding: 0; letter-spacing: 0;
+  font-size: 0.86em; line-height: 1; vertical-align: 0.02em;
+}
 #bb-study-layer[data-tone="light"] .bbs-sp-bare-input { color: #0d1016; font-weight: 700; }
 #bb-study-layer[data-tone="light"] .bbs-sp-tok-ok { color: #047857; text-shadow: none; }
 #bb-study-layer[data-tone="light"] .bbs-sp-tok-err { color: #dc2626; }
 #bb-study-layer[data-tone="light"] .bbs-sp-tok-extra { color: #d97706; }
-#bb-study-layer[data-tone="light"] .bbs-sp-syl-dot { color: #047857; }
+#bb-study-layer[data-tone="light"] .bbs-sp-syl-dot,
+#bb-study-layer[data-tone="light"] .bbs-sp-word-display .syl-dot { color: #047857; }
 #bb-study-layer[data-tone="light"] .bbs-sp-word-display.has-err .bbs-sp-syl-dot { color: rgba(220, 38, 38, 0.78); }
 #bb-study-layer[data-tone="light"] .bbs-sp-answer-line { color: #047857; text-shadow: none; }
-#bb-study-layer[data-tone="light"] .bbs-sp-answer-line .syl-dot { color: rgba(4, 120, 87, 0.75); }
+#bb-study-layer[data-tone="light"] .bbs-sp-answer-line .syl-dot { color: rgba(4, 120, 87, 0.78); }
 
 .bbs-sp-bottom-pills {
   width: 100%; padding: 0 38px;
@@ -1538,6 +1567,26 @@ def render_study_overlay_js() -> str:
   let openRaf2 = 0;
   let audioDeferTimer = null;
   let bakedBackdropSrc = '';
+
+  function markScreenEnter() {
+    if (!session) return;
+    const now = Date.now();
+    session._screenEnteredAt = now;
+    session._phaseEnteredAt = now;
+  }
+  function markPhaseEnter() {
+    if (!session) return;
+    session._phaseEnteredAt = Date.now();
+  }
+  function isScreenCooling(ms) {
+    if (!session) return false;
+    return (Date.now() - (session._screenEnteredAt || 0)) < ms;
+  }
+  function isPhaseCooling(ms) {
+    if (!session) return false;
+    const last = Math.max(session._screenEnteredAt || 0, session._phaseEnteredAt || 0);
+    return (Date.now() - last) < ms;
+  }
 
   function cancelPendingOpenClose() {
     clearTimeout(closeLayerTimer);
@@ -2105,6 +2154,7 @@ def render_study_overlay_js() -> str:
     if (!session || !isQuizRevealPhase(session.phase) || session.quizHold) return;
     session.quizHold = true;
     session._quizPinTs = Date.now();
+    markPhaseEnter();
     clearTimeout(rightQuizTimer);
     updateQuizBottomBtnToContinue();
   }
@@ -2112,6 +2162,7 @@ def render_study_overlay_js() -> str:
   function enterDetailPhase(it, badgeAnim) {
     clearTimeout(rightQuizTimer);
     session.phase = 'detail';
+    markPhaseEnter();
     session.quickNoteOpen = false;
     session._animMode = 'to_detail';
     session._badgePop = !!badgeAnim;
@@ -2131,6 +2182,7 @@ def render_study_overlay_js() -> str:
     }
     session.screen = 'card';
     session.cardStartTs = Date.now();
+    markPhaseEnter();
     session.editingNote = false;
     session.quickNoteOpen = false;
     session.inlineSpellOpen = false;
@@ -2221,6 +2273,7 @@ def render_study_overlay_js() -> str:
     } else {
       session.screen = 'summary';
     }
+    markScreenEnter();
     session._animMode = 'screen';
     syncStudyToneFromImg();
     renderStage();
@@ -2891,7 +2944,7 @@ def render_study_overlay_js() -> str:
       const ch = esc(u[op.ui]);
       const sIdx = sylIndex[op.tj];
       if (op.type !== 'extra' && prevSyl !== -1 && sIdx !== prevSyl) {
-        html += `<span class="bbs-sp-syl-dot" style="animation-delay:${Math.min(180, sIdx * 36)}ms;">·</span>`;
+        html += `<span class="bbs-sp-syl-dot">·</span>`;
       }
       if (op.type === 'extra') {
         html += `<span class="bbs-sp-tok-extra">${ch}</span>`;
@@ -2917,6 +2970,7 @@ def render_study_overlay_js() -> str:
     if (!sp || !sp.items || !sp.items.length) {
       pycmd('bubei:ime_lock:0');
       session.screen = 'summary';
+      markScreenEnter();
       session._animMode = 'screen';
       renderStage();
       session._animMode = 'none';
@@ -2928,6 +2982,7 @@ def render_study_overlay_js() -> str:
       pycmd('bubei:ime_lock:0');
       session.spelling = null;
       session.screen = 'summary';
+      markScreenEnter();
       session._animMode = 'screen';
       renderStage();
       session._animMode = 'none';
@@ -2983,17 +3038,24 @@ def render_study_overlay_js() -> str:
       const diff = buildSpellingDiffHtml(sp.inputVal, c.word, c.syllables || c.word);
       const diffHtml = typeof diff === 'string' ? diff : diff.html;
       const errCls = (typeof diff === 'object' && diff.hasErrToken) ? 'has-err' : '';
+      const shakeCls = sp.justWrong ? 'err-shake' : '';
+      const fadeCls = sp.justWrong ? 'fade-in' : '';
       wordAreaHtml = `
-        <div class="bbs-sp-word-display err-shake ${errCls}" onclick="window._bbStudy.clearWrongSpelling()">
+        <div class="bbs-sp-word-display ${shakeCls} ${errCls}" onclick="window._bbStudy.clearWrongSpelling()">
           ${diffHtml}
         </div>`;
       subAreaHtml = `
-        <div class="bbs-sp-answer-line" onclick="window._bbStudy.speakText(${JSON.stringify(c.speak || c.word)})" title="点击重听发音">
+        <div class="bbs-sp-answer-line ${fadeCls}" onclick="window._bbStudy.speakText(${JSON.stringify(c.speak || c.word)})" title="点击重听发音">
           ${fmtSyl(c.syllables || c.word)}
         </div>`;
     }
 
-    const slideCls = sp.slideDir === 'next' ? 'slide-next' : (sp.slideDir === 'prev' ? 'slide-prev' : '');
+    const hasFullSlide = (sp.slideDir === 'next' || sp.slideDir === 'prev');
+    const inCls = sp.slideDir === 'next' ? 'in-next' : (sp.slideDir === 'prev' ? 'in-prev' : '');
+    const outCls = sp.slideDir === 'next' ? 'out-next' : (sp.slideDir === 'prev' ? 'out-prev' : '');
+    const outgoingStageHtml = (hasFullSlide && sp.outgoingHtml)
+      ? `<div id="bbs-sp-outgoing-stage" class="bbs-sp-word-stage outgoing ${outCls}">${sp.outgoingHtml}</div>`
+      : '';
     const confirmHtml = sp.confirmQuit ? `
       <div class="bbs-modal-backdrop" onclick="window._bbStudy.cancelQuitSpelling()">
         <div class="bbs-modal-card" onclick="event.stopPropagation()">
@@ -3013,9 +3075,12 @@ def render_study_overlay_js() -> str:
         backAction: 'window._bbStudy.requestQuitSpelling()',
       })}
       <div id="bbs-sp-canvas" class="bbs-sp-canvas">
-        <div class="bbs-sp-word-stage ${slideCls}">
-          ${wordAreaHtml}
-          ${subAreaHtml}
+        <div class="bbs-sp-track">
+          ${outgoingStageHtml}
+          <div id="bbs-sp-active-stage" class="bbs-sp-word-stage ${inCls}">
+            ${wordAreaHtml}
+            ${subAreaHtml}
+          </div>
         </div>
       </div>
       <div class="bbs-bottom" style="padding-bottom:28px;">
@@ -3030,6 +3095,14 @@ def render_study_overlay_js() -> str:
       ${confirmHtml}`;
 
     sp.slideDir = '';
+    sp.outgoingHtml = '';
+    sp.justWrong = false;
+    const outEl = document.getElementById('bbs-sp-outgoing-stage');
+    if (outEl) {
+      const rmOut = () => { if (outEl.parentNode) outEl.parentNode.removeChild(outEl); };
+      outEl.addEventListener('animationend', rmOut, { once: true });
+      setTimeout(rmOut, 400);
+    }
     const canvas = document.getElementById('bbs-sp-canvas');
     if (canvas) {
       canvas.onpointerdown = (ev) => {
@@ -3061,7 +3134,7 @@ def render_study_overlay_js() -> str:
       setTimeout(() => {
         const inp = document.getElementById('bbs-sp-input');
         if (inp) {
-          inp.focus();
+          try { inp.focus({ preventScroll: true }); } catch (_) { inp.focus(); }
           inp.setSelectionRange(inp.value.length, inp.value.length);
         }
       }, 20);
@@ -3286,6 +3359,8 @@ def render_study_overlay_js() -> str:
       _wrongShake: false,
       startTs: Date.now(),
       cardStartTs: Date.now(),
+      _screenEnteredAt: Date.now(),
+      _phaseEnteredAt: Date.now(),
       spelling: null,
     };
 
@@ -3825,6 +3900,7 @@ def render_study_overlay_js() -> str:
         session.prefs.spelling_skip_count = (session.prefs.spelling_skip_count || 0) + 1;
       }
       session.screen = 'summary';
+      markScreenEnter();
       session._animMode = 'screen';
       renderStage();
       session._animMode = 'none';
@@ -3838,10 +3914,13 @@ def render_study_overlay_js() -> str:
       if (!list.length) {
         pycmd('bubei:ime_lock:0');
         session.screen = 'summary';
+        markScreenEnter();
         renderStage();
         return;
       }
+      stopAudio();
       session.screen = 'spelling';
+      markScreenEnter();
       session.spelling = {
         items: list.map(it => ({ card: it.card, passed: false, visitHadMistake: false, everMistake: false })),
         curIdx: 0,
@@ -3850,15 +3929,14 @@ def render_study_overlay_js() -> str:
         inputVal: '',
         hintShown: false,
         slideDir: '',
+        outgoingHtml: '',
+        justWrong: false,
         confirmQuit: false,
       };
       pycmd('bubei:ime_lock:1');
       session._animMode = 'screen';
       renderStage();
       session._animMode = 'none';
-      if (session.prefs.auto_audio) {
-        speak(list[0].card.speak || list[0].card.word, list[0].card.word_audio_url);
-      }
     },
     toggleSpellStar() {
       if (!session || !session.spelling || !session.spelling.items.length) return;
@@ -3878,11 +3956,13 @@ def render_study_overlay_js() -> str:
     requestQuitSpelling() {
       if (!session || !session.spelling) return;
       session.spelling.confirmQuit = true;
+      markPhaseEnter();
       renderStage();
     },
     cancelQuitSpelling() {
       if (!session || !session.spelling) return;
       session.spelling.confirmQuit = false;
+      markPhaseEnter();
       renderStage();
     },
     confirmQuitSpelling() {
@@ -3890,6 +3970,7 @@ def render_study_overlay_js() -> str:
       pycmd('bubei:ime_lock:0');
       session.spelling = null;
       session.screen = 'summary';
+      markScreenEnter();
       session._animMode = 'screen';
       renderStage();
       session._animMode = 'none';
@@ -3905,7 +3986,9 @@ def render_study_overlay_js() -> str:
       if (!cur) return;
       cur.passed = false;
       sp.phase = 'typing';
+      sp.justWrong = false;
       sp.inputVal = initialChar || '';
+      markPhaseEnter();
       renderStage();
     },
     focusSpellingEdit() {
@@ -3915,6 +3998,8 @@ def render_study_overlay_js() -> str:
       if (!cur) return;
       cur.passed = false;
       sp.phase = 'typing';
+      sp.justWrong = false;
+      markPhaseEnter();
       renderStage();
     },
     stepSpellingWord(delta) {
@@ -3928,6 +4013,7 @@ def render_study_overlay_js() -> str:
         api.confirmQuitSpelling();
         return;
       }
+      stopAudio();
       if (pending.length === 1) {
         const onlyIdx = pending[0];
         const cur = sp.items[onlyIdx];
@@ -3937,11 +4023,29 @@ def render_study_overlay_js() -> str:
         sp.inputVal = '';
         sp.hintShown = false;
         sp.slideDir = '';
+        sp.outgoingHtml = '';
+        sp.justWrong = false;
+        markPhaseEnter();
         renderStage();
-        if (session.prefs.auto_audio) {
-          speak(cur.card.speak || cur.card.word, cur.card.word_audio_url);
-        }
         return;
+      }
+      // Snapshot current word stage so it truly glides across the full viewport while next glides in
+      let outHtml = '';
+      const activeStage = document.getElementById('bbs-sp-active-stage');
+      if (activeStage) {
+        const clone = activeStage.cloneNode(true);
+        const cloneInp = clone.querySelector('#bbs-sp-input');
+        if (cloneInp) {
+          const fake = document.createElement('div');
+          fake.className = 'bbs-sp-bare-input';
+          fake.textContent = cloneInp.value || '';
+          cloneInp.replaceWith(fake);
+        }
+        clone.querySelectorAll('.err-shake, .fade-in').forEach(el => {
+          el.classList.remove('err-shake', 'fade-in');
+        });
+        clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+        outHtml = clone.innerHTML;
       }
       let nextIdx = sp.curIdx;
       for (let step = 1; step <= sp.total; step++) {
@@ -3957,11 +4061,11 @@ def render_study_overlay_js() -> str:
       sp.phase = 'typing';
       sp.inputVal = '';
       sp.hintShown = false;
+      sp.outgoingHtml = outHtml;
       sp.slideDir = delta >= 0 ? 'next' : 'prev';
+      sp.justWrong = false;
+      markPhaseEnter();
       renderStage();
-      if (session.prefs.auto_audio) {
-        speak(nxt.card.speak || nxt.card.word, nxt.card.word_audio_url);
-      }
     },
     confirmOrNextSpelling() {
       if (!session || !session.spelling) return;
@@ -3975,6 +4079,7 @@ def render_study_overlay_js() -> str:
           const firstRight = sp.items.filter(x => !x.everMistake).length;
           session.spelling = null;
           session.screen = 'summary';
+          markScreenEnter();
           session._animMode = 'screen';
           if (window.bbToast) window.bbToast(`拼写完成 · 一次拼对 ${firstRight}/${sp.total} 词`);
           renderStage();
@@ -3993,19 +4098,22 @@ def render_study_overlay_js() -> str:
       const val = inp ? inp.value : sp.inputVal;
       sp.inputVal = val;
       const cur = sp.items[sp.curIdx];
-      // Always speak once on Enter regardless of whether spelling is right or wrong!
+      // Speak ONLY on Enter/Submit (regardless of right or wrong)
       speak(cur.card.speak || cur.card.word, cur.card.word_audio_url);
+      markPhaseEnter();
       if (matchesSpelling(val, cur.card.word)) {
         if (!cur.visitHadMistake) {
           cur.passed = true;
         }
         sp.phase = 'correct';
+        sp.justWrong = false;
         renderStage();
       } else {
         cur.visitHadMistake = true;
         cur.everMistake = true;
         cur.passed = false;
         sp.phase = 'wrong';
+        sp.justWrong = true;
         renderStage();
       }
     },
@@ -4031,6 +4139,7 @@ def render_study_overlay_js() -> str:
     },
     continueOrHome() {
       if (!session) return;
+      if (session.screen === 'summary' && isScreenCooling(650)) return;
       const isLearn = session.mode === 'learn';
       const rem = isLearn ? session.liveNewCount : session.liveDueReview;
       if (rem > 0) {
@@ -4038,6 +4147,19 @@ def render_study_overlay_js() -> str:
       } else {
         api.exitToHome();
       }
+    },
+    getPullSearchState() {
+      if (!api.isOpen() || !session) return { mode: 'none' };
+      if (session.screen !== 'card' || session.editingNote || session.quickNoteOpen || session.inlineSpellOpen) {
+        return { mode: 'none' };
+      }
+      const it = currentItem();
+      if (!it || !it.card) return { mode: 'none' };
+      if (session.phase === 'detail') {
+        const w = String(it.card.word || '').split('=')[0].trim();
+        return { mode: 'allow', word: w };
+      }
+      return { mode: 'blocked', reason: '答题后可下拉查词' };
     },
     exitToHome() {
       pycmd('bubei:ime_lock:0');
@@ -4101,9 +4223,14 @@ def render_study_overlay_js() -> str:
         return true;
       }
 
-      // Gate screen shortcuts
+      // Gate screen shortcuts (with cooldown to prevent accidental double-Enter)
       if (session.screen === 'gate') {
+        if (e.repeat) { e.preventDefault(); return true; }
         if (e.key === 'Escape') { e.preventDefault(); api.skipGateToSummary(); return true; }
+        if (isScreenCooling(800)) {
+          if (e.key === 'Enter' || e.key === ' ') e.preventDefault();
+          return true;
+        }
         if (e.altKey && e.code === 'Enter') { e.preventDefault(); api.startSpelling('mistakes'); return true; }
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); api.startSpelling('all'); return true; }
         return true;
@@ -4113,17 +4240,33 @@ def render_study_overlay_js() -> str:
       if (session.screen === 'spelling') {
         const sp = session.spelling;
         if (sp && sp.confirmQuit) {
+          if (e.repeat) { e.preventDefault(); return true; }
           if (e.key === 'Escape') { e.preventDefault(); api.cancelQuitSpelling(); }
-          else if (e.key === 'Enter') { e.preventDefault(); api.confirmQuitSpelling(); }
+          else if (e.key === 'Enter' && !isPhaseCooling(350)) { e.preventDefault(); api.confirmQuitSpelling(); }
           return true;
         }
-        if (e.altKey && e.code === 'KeyT') { e.preventDefault(); api.spellHint(); return true; }
-        if (e.key === 'Escape') { e.preventDefault(); api.requestQuitSpelling(); return true; }
-        if (e.key === 'Enter') { e.preventDefault(); api.confirmOrNextSpelling(); return true; }
+        if (e.altKey && e.code === 'KeyT') { e.preventDefault(); if (!e.repeat) api.spellHint(); return true; }
+        if (e.key === 'Escape') { e.preventDefault(); if (!e.repeat) api.requestQuitSpelling(); return true; }
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.repeat) return true;
+          if (sp && sp.phase === 'typing') {
+            const inpEl = document.getElementById('bbs-sp-input');
+            const curTxt = inpEl ? inpEl.value : (sp.inputVal || '');
+            if (!curTxt && isPhaseCooling(380)) return true;
+          } else if (sp && sp.phase === 'correct') {
+            if (isPhaseCooling(360)) return true;
+          } else if (sp && sp.phase === 'wrong') {
+            if (isPhaseCooling(380)) return true;
+          }
+          api.confirmOrNextSpelling();
+          return true;
+        }
 
         if (sp && sp.phase === 'wrong') {
           if (e.key === ' ' || e.key === 'Backspace') {
             e.preventDefault();
+            if (e.repeat || (e.key === ' ' && isPhaseCooling(380))) return true;
             api.clearWrongSpelling('');
             return true;
           }
@@ -4132,14 +4275,15 @@ def render_study_overlay_js() -> str:
             api.clearWrongSpelling(e.key);
             return true;
           }
-          if (e.key === 'ArrowLeft') { e.preventDefault(); api.stepSpellingWord(-1); return true; }
-          if (e.key === 'ArrowRight') { e.preventDefault(); api.stepSpellingWord(1); return true; }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); if (!e.repeat) api.stepSpellingWord(-1); return true; }
+          if (e.key === 'ArrowRight') { e.preventDefault(); if (!e.repeat) api.stepSpellingWord(1); return true; }
           return true;
         }
 
         if (sp && sp.phase === 'correct') {
           if (e.key === ' ') {
             e.preventDefault();
+            if (e.repeat || isPhaseCooling(320)) return true;
             api.clearWrongSpelling('');
             return true;
           }
@@ -4148,6 +4292,7 @@ def render_study_overlay_js() -> str:
             sp.items[sp.curIdx].passed = false;
             sp.phase = 'typing';
             sp.inputVal = sp.inputVal.slice(0, -1);
+            markPhaseEnter();
             renderStage();
             return true;
           }
@@ -4156,25 +4301,36 @@ def render_study_overlay_js() -> str:
             api.clearWrongSpelling(e.key);
             return true;
           }
-          if (e.key === 'ArrowLeft') { e.preventDefault(); api.stepSpellingWord(-1); return true; }
-          if (e.key === 'ArrowRight') { e.preventDefault(); api.stepSpellingWord(1); return true; }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); if (!e.repeat) api.stepSpellingWord(-1); return true; }
+          if (e.key === 'ArrowRight') { e.preventDefault(); if (!e.repeat) api.stepSpellingWord(1); return true; }
           return true;
         }
 
         if (e.key === 'ArrowLeft' && (!sp || !sp.inputVal || e.altKey)) {
-          e.preventDefault(); api.stepSpellingWord(-1); return true;
+          e.preventDefault(); if (!e.repeat) api.stepSpellingWord(-1); return true;
         }
         if (e.key === 'ArrowRight' && (!sp || !sp.inputVal || e.altKey)) {
-          e.preventDefault(); api.stepSpellingWord(1); return true;
+          e.preventDefault(); if (!e.repeat) api.stepSpellingWord(1); return true;
         }
         return true;
       }
 
-      // Summary "小结" shortcuts
+      // Summary "小结" shortcuts (850ms anti-misclick cooldown after entering summary!)
       if (session.screen === 'summary') {
+        if (e.repeat) { e.preventDefault(); return true; }
         if (e.key === 'Escape') { e.preventDefault(); api.exitToHome(); return true; }
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); api.continueOrHome(); return true; }
-        if (e.key.toLowerCase() === 'f') { e.preventDefault(); api.startSpelling('all'); return true; }
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (isScreenCooling(850)) return true;
+          api.continueOrHome();
+          return true;
+        }
+        if (e.key.toLowerCase() === 'f') {
+          e.preventDefault();
+          if (isScreenCooling(500)) return true;
+          api.startSpelling('all');
+          return true;
+        }
         if (e.key.toLowerCase() === 'e') { e.preventDefault(); api.toggleSummaryAllMeanings(); return true; }
         return true;
       }
@@ -4204,6 +4360,7 @@ def render_study_overlay_js() -> str:
       }
 
       if (e.metaKey || e.ctrlKey || e.altKey) return false;
+      if (e.repeat) { e.preventDefault(); return true; }
       const k = e.key.toLowerCase();
 
       if (e.key === 'Escape') {
@@ -4221,14 +4378,16 @@ def render_study_overlay_js() -> str:
       if (k === 'v' && session.phase !== 'cn_to_en') { e.preventDefault(); api.speakWord(); return true; }
       if (k === 'c') { e.preventDefault(); api.toggleStar(); return true; }
       if (k === 'f') { e.preventDefault(); api.toggleInlineSpell(); return true; }
-      if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); api.markMastered(); return true; }
+      if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); if (!isPhaseCooling(380)) api.markMastered(); return true; }
 
       if (session.phase === 'quiz') {
         if (k === '1' || k === '2' || k === '3' || k === '4') {
           e.preventDefault();
+          if (isPhaseCooling(380)) return true;
           api.onChoiceClick(parseInt(k, 10) - 1);
         } else if (e.key === ' ' || e.key === 'Enter') {
           e.preventDefault();
+          if (isPhaseCooling(380)) return true;
           api.giveUpQuiz();
         }
         return true;
@@ -4236,6 +4395,7 @@ def render_study_overlay_js() -> str:
       if (isQuizRevealPhase(session.phase)) {
         if (session.quizHold && (e.key === ' ' || e.key === 'Enter')) {
           e.preventDefault();
+          if (isPhaseCooling(360)) return true;
           api.continueAfterQuizHold();
         } else if (!session.quizHold && (k === '1' || k === '2' || k === '3' || k === '4')) {
           e.preventDefault();
@@ -4247,33 +4407,37 @@ def render_study_overlay_js() -> str:
         return true;
       }
       if (session.phase === 'learn_ctx') {
-        if (k === 'q' || k === '3') { e.preventDefault(); api.chooseLearnBinary('know'); }
-        else if (k === 'e' || k === '1') { e.preventDefault(); api.chooseLearnBinary('dontknow'); }
+        if (k === 'q' || k === '3') { e.preventDefault(); if (!isPhaseCooling(380)) api.chooseLearnBinary('know'); }
+        else if (k === 'e' || k === '1') { e.preventDefault(); if (!isPhaseCooling(380)) api.chooseLearnBinary('dontknow'); }
         else if (k === 't') { e.preventDefault(); api.revealCtxHint(); }
         return true;
       }
       if (session.phase === 'learn_final') {
-        if (k === 'q' || k === '3') { e.preventDefault(); api.chooseLearnBinary('know'); }
-        else if (k === 'e' || k === '1') { e.preventDefault(); api.chooseLearnBinary('dontknow'); }
+        if (k === 'q' || k === '3') { e.preventDefault(); if (!isPhaseCooling(380)) api.chooseLearnBinary('know'); }
+        else if (k === 'e' || k === '1') { e.preventDefault(); if (!isPhaseCooling(380)) api.chooseLearnBinary('dontknow'); }
         return true;
       }
       if (session.phase === 'recall') {
-        if (k === 'q' || k === '3') { e.preventDefault(); api.chooseReviewRecall('know'); }
-        else if (k === 'w' || k === '2') { e.preventDefault(); api.chooseReviewRecall('fuzzy'); }
-        else if (k === 'e' || k === '1') { e.preventDefault(); api.chooseReviewRecall('forgot'); }
+        if (k === 'q' || k === '3') { e.preventDefault(); if (!isPhaseCooling(380)) api.chooseReviewRecall('know'); }
+        else if (k === 'w' || k === '2') { e.preventDefault(); if (!isPhaseCooling(380)) api.chooseReviewRecall('fuzzy'); }
+        else if (k === 'e' || k === '1') { e.preventDefault(); if (!isPhaseCooling(380)) api.chooseReviewRecall('forgot'); }
         return true;
       }
       if (session.phase === 'cn_to_en') {
-        if (k === 'q' || k === '3') { e.preventDefault(); api.chooseCnToEn('know'); }
-        else if (k === 'w' || k === '2') { e.preventDefault(); api.chooseCnToEn('fuzzy'); }
-        else if (k === 'e' || k === '1') { e.preventDefault(); api.chooseCnToEn('forgot'); }
+        if (k === 'q' || k === '3') { e.preventDefault(); if (!isPhaseCooling(380)) api.chooseCnToEn('know'); }
+        else if (k === 'w' || k === '2') { e.preventDefault(); if (!isPhaseCooling(380)) api.chooseCnToEn('fuzzy'); }
+        else if (k === 'e' || k === '1') { e.preventDefault(); if (!isPhaseCooling(380)) api.chooseCnToEn('forgot'); }
         return true;
       }
       if (session.phase === 'detail') {
-        if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); api.nextFromDetail(); }
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          if (isPhaseCooling(420)) return true;
+          api.nextFromDetail();
+        }
         else if (k === 'e' && (session.revealAction === 'know' || session.revealAction === 'fuzzy')) {
           e.preventDefault();
-          api.markMisremembered();
+          if (!isPhaseCooling(320)) api.markMisremembered();
         }
         else if (k === 's') { e.preventDefault(); api.speakExample(); }
         else if (k === 'j') { e.preventDefault(); api.stepTab(-1); }

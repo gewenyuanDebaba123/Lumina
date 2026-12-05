@@ -1366,8 +1366,8 @@ final class LuminaDB {
             }
 
             let curFile = curWp["file"] ?? "cantabria.jpg"
-            let appVer = (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "1.1.2"
-            let appBuild = (Bundle.main.infoDictionary?["CFBundleVersion"] as? String) ?? "103"
+            let appVer = (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "1.1.3"
+            let appBuild = (Bundle.main.infoDictionary?["CFBundleVersion"] as? String) ?? "104"
             return [
                 "app_version": appVer,
                 "app_build": appBuild,
