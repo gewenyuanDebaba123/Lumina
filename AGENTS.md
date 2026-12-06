@@ -6,7 +6,7 @@
 
 ## 1. Project Identity & Current State
 - **App Name**: **Lumina** (`com.gewenyuan.lumina`) — a 100% standalone native macOS vocabulary-learning app inspired by 不背单词 (BuBeiDanCi).
-- **Repository**: `https://github.com/gewenyuanDebaba123/Lumina` (branch `main`, latest verified release tag `v1.2.4` / Build `111`).
+- **Repository**: `https://github.com/gewenyuanDebaba123/Lumina` (branch `main`, latest verified release tag `v1.2.5` / Build `112`).
 - **Workspace Path**: `/Users/chentable/Antigravity default workplace/Lumina`
 - **Architecture**: **Pure native Swift (`AppKit` + `WKWebView` + `SQLite3` + `CoreImage` + `AVFoundation` + `Vision` + `PDFKit`)** wrapping a single-file HTML/CSS/JS SPA (`app/Resources/ui/index.html`) served over custom scheme `lumina://app/`.
 - **CRITICAL**: Lumina is **100% independent of Anki and Python at runtime**. Do **NOT** reintroduce AnkiWeb login, Anki desktop dependencies, or Python runtime requirements into the macOS app.
@@ -50,7 +50,7 @@
 
 ---
 
-## 3. Recently Completed Milestones (Up to `v1.2.4` Build `111`)
+## 3. Recently Completed Milestones (Up to `v1.2.5` Build `112`)
 1. Converted Lumina into 100% standalone native macOS Swift app with 14 bundled wordbooks, real study timer, and date-grouped `单词本` + bottom capsule bar.
 2. Added conflict-free 2-way iCloud Drive / Cloud Folder sync + hardened `.icloud` stub waiting, empty-DB overwrite guard, and fixed `scheduleCloudPush()` `syncQueue` deadlock.
 3. Eliminated horizontal push frame drops via native `CoreImage` `WallpaperBlurCache`, opaque `WKWebView`, single `.bb-home-fg` GPU wrapper, double-`rAF` + `transitionend`, and lazy drawer hydration.
@@ -66,6 +66,7 @@
 13. **v1.2.2 Unified Spelling Typography & BuBei-Exact Fade-In Completion Gate**: Unified spelling screen input/display/answer font family, weight, tracking, and responsive `--bb-fs` sizing 100% with `.bbs-word` (`SF Pro Text` / system sans); redesigned post-recognition completion gate screen (`renderGateScreen`) to match BuBei's ultra-clean layout (empty top-left, frosted top-right `→ Esc` capsule pill, glossy golden rosette badge with white checkmark, centered title/subtitle, dual wide full-capsule glass pills with coral-orange `拼全部`/`拼错词` + subtle mini shortcut badges, and calm full-screen `bbsGateFadeIn` fade-in animation).
 14. **v1.2.3 Full-Width Equal Bottom Action Hitboxes**: Restored `.bbs-actions-3` (`1fr 1fr 1fr`), `.bbs-actions-2` (`1fr 1fr`), `.bbs-actions-1` (`1fr`) and summary `.bbs-sum-continue` (`width: 100%`) so bottom controls fill the full bottom bar width cleanly without tiny narrow hitboxes.
 15. **v1.2.4 Quota Bug Fix, Malformed Word Auto-Repair, Fade-Out/Fade-In Spelling Transition & Word-Only Spelling Audio**: Fixed `getDeckSummaryLocked()` counting all today's `revlog` reviews against daily new-word quota instead of `HAVING MIN(ts) >= todayStart`; allowed clicking `Learn` to keep studying remaining unseen words even after daily quota is reached; cleaned `innovative = original` / `accordingly = thus` in `ielts_146.json.gz` and added `repairMalformedCardsLocked()` + importer primary-word dictionary fallback; updated Preferences label to `每轮复习词汇`; added smooth `bbsStageFadeOut` -> `.bbs-spell-screen.bbs-anim-screen` transition without moving backdrop and auto-plays full word-only pronunciation (no example audio) on entering/stepping spelling cards.
+16. **v1.2.5 Instant 4-Choice Render**: Removed `bbsChoiceIn` / `.bbs-choice.stagger-in` fade-in animation from 4-choice options so cards render instantaneously.
 
 ---
 

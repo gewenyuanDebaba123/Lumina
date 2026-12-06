@@ -114,11 +114,7 @@ def render_study_overlay_css() -> str:
     linear-gradient(180deg, rgba(12, 16, 24, 0.12) 0%, rgba(12, 16, 24, 0.08) 52%, rgba(10, 14, 22, 0.24) 100%);
 }
 
-/* ---- Restrained Native Animations (4-choice fade-in + wrong shake + upper example card rise!) ---- */
-@keyframes bbsChoiceIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
+/* ---- Restrained Native Animations (wrong shake + upper example card rise!) ---- */
 @keyframes bbsWrongShake {
   0%, 100% { transform: translateX(0); }
   22%      { transform: translateX(-5px); }
@@ -540,9 +536,6 @@ def render_study_overlay_css() -> str:
   user-select: none;
   -webkit-user-select: none;
   transition: background 180ms ease;
-}
-.bbs-choice.stagger-in {
-  animation: bbsChoiceIn 200ms ease both;
 }
 .bbs-choice:hover:not(.locked) {
   background: rgba(255, 255, 255, 0.135) !important;
@@ -2295,8 +2288,6 @@ def render_study_overlay_js() -> str:
     session.choices.forEach((opt, idx) => {
       const el = document.getElementById('bbs-choice-' + idx);
       if (!el) return;
-      el.classList.remove('stagger-in');
-      el.style.animationDelay = '';
       el.classList.add('locked');
 
       const numEl = el.querySelector('.bbs-choice-num');
@@ -2702,10 +2693,6 @@ def render_study_overlay_js() -> str:
       const choicesHtml = session.choices.map((opt, idx) => {
         let cls = 'bbs-choice';
         let styleAttr = '';
-        if (session._animMode === 'card_in') {
-          cls += ' stagger-in';
-          styleAttr = `style="animation-delay:${idx * 26}ms;"`;
-        }
         if (locked) cls += ' locked';
         if (locked && opt.isCorrect) cls += ' correct clickable-word';
         if (isWrongView && idx === session.wrongQuizIdx && !opt.isCorrect) {
