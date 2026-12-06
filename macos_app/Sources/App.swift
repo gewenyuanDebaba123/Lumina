@@ -833,18 +833,17 @@ final class LuminaAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate
         case "clear_search_history":
             _ = LuminaDB.shared.updateState { $0["search_history"] = [[String: Any]]() }
 
-        // ---- Smart File / Photo OCR Importer ----
+        // ---- Structured Wordlist Importer (TXT / CSV / JSON / Paste — No Built-in OCR) ----
         case "ai_pick_file":
             DispatchQueue.main.async { [weak self] in
                 let panel = NSOpenPanel()
-                panel.title = "选择词表文件或照片（图片 / PDF / Word / TXT / CSV）"
+                panel.title = "选择整理好的词表文件（.txt / .csv / .json）"
                 panel.canChooseFiles = true
                 panel.canChooseDirectories = false
                 panel.allowsMultipleSelection = false
                 panel.allowedContentTypes = [
-                    .png, .jpeg, .heic, .tiff, .bmp, .pdf, .plainText, .commaSeparatedText,
-                    UTType(filenameExtension: "webp") ?? .image,
-                    UTType(filenameExtension: "docx") ?? .data,
+                    .plainText, .commaSeparatedText, .json,
+                    UTType(filenameExtension: "tsv") ?? .plainText,
                     UTType(filenameExtension: "md") ?? .plainText
                 ]
                 if panel.runModal() == .OK, let url = panel.url {
@@ -887,18 +886,6 @@ final class LuminaAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate
                     } else {
                         self.toast((res["error"] as? String) ?? "导入失败")
                     }
-                }
-            }
-
-        case "ai_save_cfg":
-            if let decoded = fullArg.removingPercentEncoding,
-               let d = decoded.data(using: .utf8),
-               let cfg = try? JSONSerialization.jsonObject(with: d) as? [String: Any] {
-                _ = LuminaDB.shared.updateState { st in
-                    if let p = cfg["provider"] as? String { st["ai_provider"] = p }
-                    if let m = cfg["model"] as? String { st["ai_model"] = m }
-                    if let k = cfg["api_key"] as? String { st["ai_api_key"] = k }
-                    if let b = cfg["base_url"] as? String { st["ai_base_url"] = b }
                 }
             }
 

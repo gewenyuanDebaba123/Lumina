@@ -158,11 +158,7 @@ final class LuminaDB {
             "active_deck_id": 0,
             "search_history": [[String: Any]](),
             "checkins": [String](),
-            "active_rounds": [String: Any](),
-            "ai_provider": "zhipu",
-            "ai_api_key": "",
-            "ai_base_url": "https://open.bigmodel.cn/api/paas/v4",
-            "ai_model": "glm-4v-flash"
+            "active_rounds": [String: Any]()
         ]
         var stmt: OpaquePointer?
         if sqlite3_prepare_v2(db, "SELECT val FROM kv WHERE key = 'user_state'", -1, &stmt, nil) == SQLITE_OK {
@@ -1370,8 +1366,8 @@ final class LuminaDB {
             }
 
             let curFile = curWp["file"] ?? "cur_pastel_sky.jpg"
-            let appVer = (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "1.2.0"
-            let appBuild = (Bundle.main.infoDictionary?["CFBundleVersion"] as? String) ?? "107"
+            let appVer = (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "1.2.1"
+            let appBuild = (Bundle.main.infoDictionary?["CFBundleVersion"] as? String) ?? "108"
             return [
                 "app_version": appVer,
                 "app_build": appBuild,

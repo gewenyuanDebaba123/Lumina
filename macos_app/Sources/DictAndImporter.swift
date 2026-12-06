@@ -1,9 +1,7 @@
 import Foundation
 import AppKit
-import Vision
-import PDFKit
 
-/// Native Swift Bilingual Dictionary (Youdao + Collins) & Compiled Native Apple Vision OCR + PDFKit + Cloud Vision Importer.
+/// Native Swift Bilingual Dictionary (Youdao + Collins) & Clean Structured Wordlist Importer (TXT / CSV / JSON / Paste).
 final class DictAndImporter {
     static let shared = DictAndImporter()
 
@@ -304,139 +302,187 @@ final class DictAndImporter {
         return ["query": q, "mode": isCn ? "cn" : "en", "results": Array(results.prefix(16))]
     }
 
-    // MARK: - Compiled Native Apple Vision OCR & PDFKit & Smart Importer
+    // MARK: - Clean Structured Wordlist Importer (TXT / CSV / JSON / Paste — No Built-in OCR)
 
-    func ocrImageNative(at url: URL) -> String {
-        guard let nsImg = NSImage(contentsOf: url),
-              let cgImg = nsImg.cgImage(forProposedRect: nil, context: nil, hints: nil) else {
-            return ""
+    private func splitCsvRow(_ line: String) -> [String] {
+        var fields: [String] = []
+        var cur = ""
+        var inQuotes = false
+        let chars = Array(line)
+        var i = 0
+        while i < chars.count {
+            let ch = chars[i]
+            if ch == "\"" {
+                if inQuotes && i + 1 < chars.count && chars[i + 1] == "\"" {
+                    cur.append("\"")
+                    i += 1
+                } else {
+                    inQuotes.toggle()
+                }
+            } else if ch == "," && !inQuotes {
+                fields.append(cur.trimmingCharacters(in: .whitespacesAndNewlines))
+                cur = ""
+            } else {
+                cur.append(ch)
+            }
+            i += 1
         }
-        let req = VNRecognizeTextRequest()
-        req.recognitionLevel = .accurate
-        req.recognitionLanguages = ["zh-Hans", "en-US"]
-        req.usesLanguageCorrection = true
-        if #available(macOS 13.0, *) {
-            req.automaticallyDetectsLanguage = true
-        }
-        let handler = VNImageRequestHandler(cgImage: cgImg, options: [:])
-        do {
-            try handler.perform([req])
-        } catch {
-            return ""
-        }
-        let results = (req.results ?? []).sorted { a, b in
-            let ay = a.boundingBox.midY, by = b.boundingBox.midY
-            if abs(ay - by) > 0.015 { return ay > by }
-            return a.boundingBox.minX < b.boundingBox.minX
-        }
-        return results.compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
+        fields.append(cur.trimmingCharacters(in: .whitespacesAndNewlines))
+        return fields
     }
 
-    func extractPDFNative(at url: URL) -> String {
-        guard let doc = PDFDocument(url: url) else { return "" }
-        var out = ""
-        for i in 0..<doc.pageCount {
-            if let s = doc.page(at: i)?.string { out += s + "\n" }
+    /// Splits malformed synonym pairs like "innovative = original" or "big / large" into clean individual words.
+    private func sanitizeCandidateWords(_ rawEng: String) -> [String] {
+        let cleaned = rawEng
+            .replacingOccurrences(of: #"/[^/]+/|\[[^\]]+\]|\([^)]*\)"#, with: " ", options: .regularExpression)
+            .replacingOccurrences(of: "＝", with: "=")
+            .replacingOccurrences(of: "≈", with: "=")
+            .replacingOccurrences(of: "～", with: "=")
+            .replacingOccurrences(of: "~", with: "=")
+            .replacingOccurrences(of: "；", with: ";")
+            .replacingOccurrences(of: "，", with: ",")
+        let chunks = cleaned.components(separatedBy: CharacterSet(charactersIn: "=/;,|"))
+        var out: [String] = []
+        let posRx = try? NSRegularExpression(pattern: #"\b(n|v|vt|vi|adj|adv|prep|conj|pron|num|art|int|phr|abbr)\b\.?"#, options: .caseInsensitive)
+        for chunk in chunks {
+            var s = chunk.trimmingCharacters(in: .whitespacesAndNewlines)
+            if s.isEmpty { continue }
+            if let rx = posRx, let m = rx.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)),
+               m.range.location > 0, let full = Range(m.range, in: s) {
+                s = String(s[..<full.lowerBound])
+            }
+            s = s.replacingOccurrences(of: #"[^A-Za-z\s'\-]"#, with: " ", options: .regularExpression)
+                .components(separatedBy: .whitespaces).filter { !$0.isEmpty }.joined(separator: " ")
+                .trimmingCharacters(in: CharacterSet(charactersIn: " -'"))
+            if s.count >= 2 && s.split(separator: " ").count <= 4 {
+                out.append(s)
+            }
         }
         return out
-    }
-
-    func extractDocxText(at url: URL) -> String {
-        let p = Process()
-        p.executableURL = URL(fileURLWithPath: "/usr/bin/unzip")
-        p.arguments = ["-p", url.path, "word/document.xml"]
-        let pipe = Pipe()
-        p.standardOutput = pipe
-        p.standardError = FileHandle.nullDevice
-        try? p.run()
-        let data = pipe.fileHandleForReading.readDataToEndOfFile()
-        p.waitUntilExit()
-        guard let xml = String(data: data, encoding: .utf8) else { return "" }
-        let withNewlines = xml.replacingOccurrences(of: "</w:p>", with: "\n")
-            .replacingOccurrences(of: "</w:tc>", with: "\t")
-        return stripHTML(withNewlines)
     }
 
     func parseLinesLocally(_ text: String) -> [[String: Any]] {
         var entries: [[String: Any]] = []
         var seen: Set<String> = []
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return [] }
+
+        func appendEntry(rawEng: String, rawPos: String, rawCn: String) {
+            let cnClean = rawCn.trimmingCharacters(in: CharacterSet(charactersIn: " ;；,，\t\"'"))
+            let words = sanitizeCandidateWords(rawEng)
+            for w in words {
+                let key = w.lowercased()
+                if key == "word" || key == "english" || key == "term" || key == "vocabulary" { continue }
+                if seen.contains(key) { continue }
+                seen.insert(key)
+                entries.append([
+                    "word": w, "syllables": LuminaDB.autoSyllabify(w),
+                    "ipa": "", "pos": rawPos, "meaning": cnClean,
+                    "note": "", "speak": w, "example_en": "", "example_cn": "",
+                    "collocations": [], "derivatives": [], "synonyms": []
+                ])
+            }
+        }
+
+        // 1. JSON array or {"words": [...]} support
+        if (trimmed.hasPrefix("[") || trimmed.hasPrefix("{")),
+           let data = trimmed.data(using: .utf8),
+           let obj = try? JSONSerialization.jsonObject(with: data) {
+            var arr: [Any] = []
+            if let a = obj as? [Any] { arr = a }
+            else if let d = obj as? [String: Any] {
+                arr = (d["words"] as? [Any]) ?? (d["entries"] as? [Any]) ?? (d["items"] as? [Any]) ?? []
+            }
+            for item in arr {
+                if let s = item as? String {
+                    appendEntry(rawEng: s, rawPos: "", rawCn: "")
+                } else if let m = item as? [String: Any] {
+                    let w = (m["word"] as? String) ?? (m["en"] as? String) ?? (m["english"] as? String) ?? ""
+                    let p = (m["pos"] as? String) ?? ""
+                    let cn = (m["meaning"] as? String) ?? (m["cn"] as? String) ?? (m["zh"] as? String) ?? (m["definition"] as? String) ?? ""
+                    if !w.isEmpty { appendEntry(rawEng: w, rawPos: p, rawCn: cn) }
+                }
+            }
+            if !entries.isEmpty { return entries }
+        }
+
+        // 2. Line-by-line TXT / TSV / CSV parsing
         let posRx = try? NSRegularExpression(pattern: #"\b(n|v|vt|vi|adj|adv|prep|conj|pron|num|art|int|phr|abbr)\b\.?"#, options: .caseInsensitive)
 
-        for rawLine in text.components(separatedBy: .newlines) {
+        for rawLine in trimmed.components(separatedBy: .newlines) {
             var line = rawLine.trimmingCharacters(in: .whitespacesAndNewlines)
-            if line.isEmpty { continue }
+            if line.isEmpty || line.hasPrefix("```") || line.hasPrefix("#") { continue }
             line = line.replacingOccurrences(of: #"^\d+[\.\)、:\s]+"#, with: "", options: .regularExpression).trimmingCharacters(in: .whitespaces)
+            line = line.replacingOccurrences(of: #"^[\-\*\u2022]\s+"#, with: "", options: .regularExpression).trimmingCharacters(in: .whitespaces)
             if line.isEmpty { continue }
 
             var eng = ""
             var cn = ""
-            if let r = line.range(of: "：") {
+            if let r = line.range(of: "\t") {
                 eng = String(line[..<r.lowerBound])
                 cn = String(line[r.upperBound...])
-            } else if let r = line.range(of: "\t") {
+            } else if line.contains(",") && !line.contains("：") {
+                let cols = splitCsvRow(line)
+                if cols.count >= 2 {
+                    eng = cols[0]
+                    cn = cols.dropFirst().joined(separator: " ")
+                } else {
+                    eng = line
+                }
+            } else if let r = line.range(of: "：") {
                 eng = String(line[..<r.lowerBound])
                 cn = String(line[r.upperBound...])
             } else if let r = line.range(of: #"[\u4e00-\u9fff]"#, options: .regularExpression) {
                 eng = String(line[..<r.lowerBound])
                 cn = String(line[r.lowerBound...])
-            } else if let r = line.range(of: #"^[A-Za-z][A-Za-z\-']*(?:\s+[A-Za-z][A-Za-z\-']*){0,3}"#, options: .regularExpression) {
-                eng = String(line[r])
+            } else {
+                eng = line
             }
 
-            eng = eng.replacingOccurrences(of: #"/[^/]+/|\[[^\]]+\]"#, with: " ", options: .regularExpression)
             var pos = ""
             if let rx = posRx, let m = rx.firstMatch(in: eng, range: NSRange(eng.startIndex..., in: eng)),
                m.range.location > 0, let r = Range(m.range(at: 1), in: eng), let full = Range(m.range, in: eng) {
                 pos = eng[r].lowercased() + "."
                 eng = String(eng[..<full.lowerBound])
             }
-            eng = eng.replacingOccurrences(of: #"[^A-Za-z\s'\-=]"#, with: " ", options: .regularExpression)
-                .components(separatedBy: .whitespaces).filter { !$0.isEmpty }.joined(separator: " ")
-                .trimmingCharacters(in: CharacterSet(charactersIn: " -'"))
-
-            if eng.count < 2 || eng.split(separator: " ").count > 5 { continue }
-            let key = eng.lowercased()
-            if seen.contains(key) { continue }
-            seen.insert(key)
-
-            let cnClean = cn.trimmingCharacters(in: CharacterSet(charactersIn: " ;；,，\t"))
-            entries.append([
-                "word": eng, "syllables": LuminaDB.autoSyllabify(eng),
-                "ipa": "", "pos": pos, "meaning": cnClean,
-                "note": "", "speak": eng, "example_en": "", "example_cn": "",
-                "collocations": [], "derivatives": [], "synonyms": []
-            ])
+            if pos.isEmpty {
+                let sp = LuminaDB.splitPos(cn)
+                if !sp.0.isEmpty {
+                    pos = sp.0
+                    cn = sp.1
+                }
+            }
+            appendEntry(rawEng: eng, rawPos: pos, rawCn: cn)
         }
         return entries
     }
 
     func extractFromFileOrText(filePath: String?, pastedText: String) -> (ok: Bool, entries: [[String: Any]], msg: String) {
         var rawText = pastedText.trimmingCharacters(in: .whitespacesAndNewlines)
-        let imgExts = Set(["png", "jpg", "jpeg", "webp", "heic", "bmp", "tiff"])
-        var usedOCR = false
 
         if let fp = filePath, !fp.isEmpty {
             let url = URL(fileURLWithPath: fp)
             let ext = url.pathExtension.lowercased()
-            if imgExts.contains(ext) {
-                rawText = ocrImageNative(at: url)
-                usedOCR = true
-            } else if ext == "pdf" {
-                rawText = extractPDFNative(at: url)
-            } else if ext == "docx" {
-                rawText = extractDocxText(at: url)
+            let allowedExts = Set(["txt", "csv", "tsv", "json", "md"])
+            if !allowedExts.contains(ext) {
+                return (false, [], "仅支持 .txt / .csv / .json 词表文件；图片或 PDF 请先按下方提示词发给 AI 整理后拖入")
+            }
+            if let content = try? String(contentsOf: url, encoding: .utf8) {
+                rawText = content
+            } else if let content = try? String(contentsOf: url, encoding: .utf16) {
+                rawText = content
             } else {
-                rawText = (try? String(contentsOf: url, encoding: .utf8)) ?? ""
+                return (false, [], "无法读取该文本文件，请确认文件为 UTF-8 编码")
             }
         }
 
         if rawText.isEmpty {
-            return (false, [], usedOCR ? "未能从图片识别出文字，请确认图片清晰度" : "未读取到有效文本内容")
+            return (false, [], "未读取到有效文本内容，请拖入 .txt / .csv / .json 文件或粘贴词表")
         }
 
         var entries = parseLinesLocally(rawText)
         if entries.isEmpty {
-            return (false, [], "未能提取到英文单词，请检查格式")
+            return (false, [], "未能提取到规范英文单词，请检查词表格式或按下方提示词让 AI 重新整理")
         }
 
         // Concurrent free authoritative dictionary enrichment (up to 100 words)
@@ -474,7 +520,6 @@ final class DictAndImporter {
         }
         group.wait()
 
-        let srcLabel = usedOCR ? "原生 Apple Vision 离线识图" : "本地文本解析"
-        return (true, entries, "\(srcLabel) + 词典补全完成（已提取 \(entries.count) 词，补全 \(enrichedCount) 词音标与例句）")
+        return (true, entries, "词表解析 + 词典补全完成（已提取 \(entries.count) 词，补全 \(enrichedCount) 词音标与例句）")
     }
 }

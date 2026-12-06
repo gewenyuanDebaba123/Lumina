@@ -190,6 +190,66 @@ html, body {
 .bb-panel-header { padding: 34px 22px 12px 22px !important; }
 .bbs-top { padding-top: 34px !important; height: 74px !important; }
 .bb-search-drawer { padding-top: 36px !important; z-index: 85 !important; }
+.bb-drop-zone.dragover {
+  border-color: #2fe0b2 !important;
+  background: rgba(47, 224, 178, 0.10) !important;
+}
+.bb-prompt-card {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.bb-prompt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.bb-prompt-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f3f4f6;
+}
+.bb-prompt-steps {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #9ca3af;
+  margin-bottom: 12px;
+}
+.bb-prompt-box {
+  padding: 12px 14px;
+  border-radius: 9px;
+  background: rgba(10, 14, 24, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: #e2e8f0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.bb-copy-prompt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(47, 224, 178, 0.35) !important;
+  background: rgba(47, 224, 178, 0.14) !important;
+  color: #5eead4 !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 140ms ease, color 140ms ease;
+}
+.bb-copy-prompt-btn:hover {
+  background: rgba(47, 224, 178, 0.24) !important;
+  color: #ffffff !important;
+}
 .bb-mac-drag-strip {
   position: fixed;
   top: 0;
@@ -930,7 +990,7 @@ STANDALONE_BODY_AND_JS = r"""
         <span class="bb-seg-thumb"></span>
         <button id="bb-tab-library" class="bb-seg-btn active" onclick="bbSwitchTab('library')">单词本</button>
         <button id="bb-tab-store" class="bb-seg-btn" onclick="bbSwitchTab('store')">词书库</button>
-        <button id="bb-tab-ai" class="bb-seg-btn" onclick="bbSwitchTab('ai')">智能导入</button>
+        <button id="bb-tab-ai" class="bb-seg-btn" onclick="bbSwitchTab('ai')">导入词书</button>
       </div>
 
       <div style="width:34px;"></div>
@@ -1019,7 +1079,7 @@ STANDALONE_BODY_AND_JS = r"""
           </div>
           <div id="bb-cal-row" class="bb-cal-row"></div>
         </div>
-        <div id="bb-app-ver-profile" style="text-align:center;margin-top:16px;font-size:11.5px;color:#6c748a;">当前版本：Lumina v1.1.1 (Build 102)</div>
+        <div id="bb-app-ver-profile" style="text-align:center;margin-top:16px;font-size:11.5px;color:#6c748a;">当前版本：Lumina v1.2.1 (Build 108)</div>
       </div>
 
       <!-- TAB 2: 单词本 / 生词本 (EXACT BuBei Screenshot Structure!) -->
@@ -1099,37 +1159,53 @@ STANDALONE_BODY_AND_JS = r"""
         <div id="bb-store-grid" class="bb-store-grid"></div>
       </div>
 
-      <!-- TAB 4: 智能导入 (Native Apple Vision OCR + PDFKit + Word + Paste) -->
+      <!-- TAB 4: 词表导入 (Drag-and-drop TXT/CSV/JSON + Paste + One-Click AI Prompt) -->
       <div id="bb-pane-ai" class="bb-pane hidden">
         <div class="bb-sec-row">
-          <div class="bb-sec-title">拍照 / 文档智能导入 · 完全免费</div>
+          <div class="bb-sec-title">自定义词表导入</div>
         </div>
         <div class="bb-card">
-          <div class="bb-drop-zone" onclick="pycmd('bubei:ai_pick_file')">
+          <div id="bb-drop-zone" class="bb-drop-zone" onclick="pycmd('bubei:ai_pick_file')">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8c93a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
               <polyline points="17 8 12 3 7 8"/>
               <line x1="12" y1="3" x2="12" y2="15"/>
             </svg>
-            <div class="bb-drop-title">点击选择图片 / Word / PDF / CSV / TXT</div>
-            <div class="bb-drop-sub">内置 macOS 原生 Apple Vision 识图 + 权威词典自动补全音标、例句与搭配 · 无需任何 API Key</div>
+            <div class="bb-drop-title">将整理好的 .txt / .csv / .json 文件拖入此处，或点击选择</div>
+            <div class="bb-drop-sub">自动拆分清洗异常符号与同义等号，并由权威词典免费补全音标、例句与搭配</div>
             <div id="bb-picked-chip" class="bb-file-chip hidden"></div>
           </div>
 
-          <textarea id="bb-ai-paste" class="bb-textarea" placeholder="或者直接把单词表粘贴到这里（每行一个单词或 英文 中文）..."></textarea>
+          <textarea id="bb-ai-paste" class="bb-textarea" placeholder="或直接把 AI 整理好的词表文本粘贴到这里（每行一个单词，或 英文[Tab]中文释义）..."></textarea>
 
           <div style="margin-top:14px;display:flex;gap:10px;align-items:center;">
             <input id="bb-new-deck-name" class="bb-text-input" type="text" placeholder="新词书名称（如：雅思阅读高频词 Unit 2）" style="flex:1;">
-            <button id="bb-ai-extract-btn" class="bb-primary-amber-btn" style="width:auto;padding:9px 20px !important;" onclick="bbRunAiExtract()">智能识别词表</button>
+            <button id="bb-ai-extract-btn" class="bb-primary-amber-btn" style="width:auto;padding:9px 20px !important;" onclick="bbRunAiExtract()">解析并预览词表</button>
           </div>
           <div id="bb-ai-status" style="margin-top:10px;font-size:12.5px;color:#b8c0d4;"></div>
 
           <div id="bb-ai-preview-wrap" class="hidden" style="margin-top:14px;">
             <div class="bb-sec-row" style="margin-bottom:6px;">
-              <span id="bb-ai-count" class="bb-sec-title">识别预览</span>
+              <span id="bb-ai-count" class="bb-sec-title">词表预览</span>
               <button class="bb-primary-amber-btn" style="width:auto;padding:8px 20px !important;font-size:13px !important;" onclick="bbConfirmAiImport()">一键导入为词书</button>
             </div>
             <div id="bb-ai-preview-list" class="bb-preview-list"></div>
+          </div>
+
+          <div class="bb-prompt-card">
+            <div class="bb-prompt-head">
+              <div class="bb-prompt-title">图片 / PDF / 笔记如何导入？用你自己的 AI 一步整理</div>
+              <button class="bb-copy-prompt-btn" onclick="bbCopyImportPrompt()">一键复制提示词</button>
+            </div>
+            <div class="bb-prompt-steps">
+              1. 先把你要背的图片、截图、PDF、Word 或笔记发给你常用的 AI（DeepSeek / ChatGPT / Gemini / 豆包等），同时发送下方这句话；<br>
+              2. 把 AI 整理好的 <strong>.txt / .csv</strong> 文件直接拖入上方区域（或复制文本粘贴到输入框），即可自动补全音标与例句并生成词书。
+            </div>
+            <div id="bb-ai-prompt-box" class="bb-prompt-box">请帮我从我发送的图片/文件中提取所有需要背诵的英文单词，严格按以下规则整理并生成一个可直接下载的 UTF-8 编码 .txt 文件（如无法生成文件，则放进代码块供我复制）：
+1. 每行只放一个词条，格式为：单词[Tab]词性. 中文释义（如无中文释义可只写英文单词）。
+2. 严禁把同义词或近义词合并在同一行（例如绝对不要出现 "innovative = original" 或 "big / large"），必须拆分成独立的两行单词。
+3. 去掉所有序号、音标、中文标题、页码、注释和多余符号，仅保留规范拼写的英文单词或常见固定短语，并自动去重。
+4. 不要输出额外解释，直接给出干净的词表文件或纯文本。</div>
           </div>
         </div>
       </div>
@@ -1137,7 +1213,7 @@ STANDALONE_BODY_AND_JS = r"""
       <!-- TAB 5: 壁纸与学习偏好 (No Anki Toolbar toggle!) -->
       <div id="bb-pane-prefs" class="bb-pane hidden">
         <div class="bb-sec-row">
-          <div id="bb-wp-title" class="bb-sec-title">精选实景壁纸（100 张实景图库 · 自适应不拉伸）</div>
+          <div id="bb-wp-title" class="bb-sec-title">精选实景壁纸（33 张实景图库 · 自适应不拉伸）</div>
           <span id="bb-wp-refresh" class="bb-wp-refresh-arrow" onclick="bbRefreshWallpapers()" title="随机换一批壁纸">
             <span id="bb-wp-cd" class="bb-wp-cd hidden"></span>
             <svg class="bb-wp-arrow-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1236,7 +1312,7 @@ STANDALONE_BODY_AND_JS = r"""
               <div>应用版本</div>
               <div class="bb-menu-hint">用于核对两台 Mac 上的 Lumina 是否保持同一版本</div>
             </div>
-            <span id="bb-app-ver-prefs" style="font-size:12.5px;font-weight:600;color:#9aa3b8;">v1.1.1 (Build 102)</span>
+            <span id="bb-app-ver-prefs" style="font-size:12.5px;font-weight:600;color:#9aa3b8;">v1.2.1 (Build 108)</span>
           </div>
         </div>
       </div>
@@ -1362,7 +1438,7 @@ __STUDY_OVERLAY_JS__
   window._bbHydrate = function(data) {
     if (!data) return;
     APP = data;
-    const verTxt = `v${data.app_version || '1.2.0'} (Build ${data.app_build || '107'})`;
+    const verTxt = `v${data.app_version || '1.2.1'} (Build ${data.app_build || '108'})`;
     const vp1 = document.getElementById('bb-app-ver-prefs');
     const vp2 = document.getElementById('bb-app-ver-profile');
     if (vp1) vp1.textContent = verTxt;
@@ -2139,7 +2215,7 @@ __STUDY_OVERLAY_JS__
     }).join('');
   };
 
-  // ---- Smart Importer (Apple Vision OCR + PDF + Word + Paste) ----
+  // ---- Clean Wordlist Importer (Drag-and-drop TXT/CSV/JSON + Paste + One-Click AI Prompt) ----
   window._bbOnFilePicked = function(path, name) {
     pickedFilePath = path || '';
     const chip = document.getElementById('bb-picked-chip');
@@ -2153,26 +2229,88 @@ __STUDY_OVERLAY_JS__
     }
   };
 
+  window.bbCopyImportPrompt = function() {
+    const box = document.getElementById('bb-ai-prompt-box');
+    const txt = box ? box.textContent.trim() : '';
+    if (!txt) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => {
+        bbToast('已复制 AI 整理提示词 ✓，直接发给你的 AI 即可');
+      }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+        bbToast('已复制 AI 整理提示词 ✓，直接发给你的 AI 即可');
+      });
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      bbToast('已复制 AI 整理提示词 ✓，直接发给你的 AI 即可');
+    }
+  };
+
+  // Native drag-and-drop onto #bb-drop-zone for .txt / .csv / .tsv / .json / .md files
+  (function bindDropZone() {
+    const dz = document.getElementById('bb-drop-zone');
+    if (!dz) return;
+    const stopEv = (e) => { e.preventDefault(); e.stopPropagation(); };
+    dz.addEventListener('dragenter', e => { stopEv(e); dz.classList.add('dragover'); });
+    dz.addEventListener('dragover', e => { stopEv(e); dz.classList.add('dragover'); });
+    dz.addEventListener('dragleave', e => { stopEv(e); dz.classList.remove('dragover'); });
+    dz.addEventListener('drop', e => {
+      stopEv(e);
+      dz.classList.remove('dragover');
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (!file) return;
+      const ext = (file.name.split('.').pop() || '').toLowerCase();
+      if (!['txt', 'csv', 'tsv', 'json', 'md'].includes(ext)) {
+        bbToast('请先将图片/PDF 发给你的 AI 按下方提示词整理成 .txt 或 .csv 后再拖入');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        pickedFilePath = '';
+        const text = String(reader.result || '');
+        const paste = document.getElementById('bb-ai-paste');
+        if (paste) paste.value = text;
+        const chip = document.getElementById('bb-picked-chip');
+        if (chip) {
+          chip.textContent = '已拖入：' + file.name;
+          chip.classList.remove('hidden');
+        }
+        const nameInp = document.getElementById('bb-new-deck-name');
+        if (nameInp && !nameInp.value.trim()) {
+          nameInp.value = file.name.replace(/\.[^.]+$/, '');
+        }
+        bbRunAiExtract();
+      };
+      reader.readAsText(file, 'utf-8');
+    });
+  })();
+
   window.bbRunAiExtract = function() {
     const pasted = (document.getElementById('bb-ai-paste')?.value || '').trim();
     if (!pickedFilePath && !pasted) {
-      bbToast('请先选择文件/图片，或粘贴单词文本');
+      bbToast('请先拖入/选择 .txt/.csv/.json 词表文件，或粘贴整理好的单词文本');
       return;
     }
     const btn = document.getElementById('bb-ai-extract-btn');
     const st = document.getElementById('bb-ai-status');
-    if (btn) { btn.disabled = true; btn.textContent = '识别补全中...'; }
-    if (st) st.textContent = '正在使用 macOS Apple Vision 识图并连接权威词典补全音标、释义与例句...';
+    if (btn) { btn.disabled = true; btn.textContent = '解析补全中...'; }
+    if (st) st.textContent = '正在清洗词表格式并连接权威词典补全音标、释义与例句...';
     pycmd('bubei:ai_extract:' + encodeURIComponent(JSON.stringify({ file_path: pickedFilePath, text: pasted })));
   };
 
   window._bbOnAiExtractDone = function(ok, entries, msg) {
     const btn = document.getElementById('bb-ai-extract-btn');
     const st = document.getElementById('bb-ai-status');
-    if (btn) { btn.disabled = false; btn.textContent = '智能识别词表'; }
+    if (btn) { btn.disabled = false; btn.textContent = '解析并预览词表'; }
     if (st) st.textContent = msg || '';
     if (!ok || !Array.isArray(entries) || !entries.length) {
-      bbToast(msg || '未能识别到有效单词');
+      bbToast(msg || '未能提取到有效单词');
       return;
     }
     extractedItems = entries;
@@ -2180,7 +2318,7 @@ __STUDY_OVERLAY_JS__
     const cnt = document.getElementById('bb-ai-count');
     const list = document.getElementById('bb-ai-preview-list');
     if (wrap) wrap.classList.remove('hidden');
-    if (cnt) cnt.textContent = `识别预览 · 共 ${entries.length} 词`;
+    if (cnt) cnt.textContent = `词表预览 · 共 ${entries.length} 词`;
     if (list) {
       list.innerHTML = entries.map((e, i) => `
         <div class="bb-preview-row">

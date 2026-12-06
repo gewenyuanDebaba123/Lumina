@@ -6,7 +6,7 @@
 
 ## 1. Project Identity & Current State
 - **App Name**: **Lumina** (`com.gewenyuan.lumina`) — a 100% standalone native macOS vocabulary-learning app inspired by 不背单词 (BuBeiDanCi).
-- **Repository**: `https://github.com/gewenyuanDebaba123/Lumina` (branch `main`, latest verified release tag `v1.2.0` / Build `107`).
+- **Repository**: `https://github.com/gewenyuanDebaba123/Lumina` (branch `main`, latest verified release tag `v1.2.1` / Build `108`).
 - **Workspace Path**: `/Users/chentable/Antigravity default workplace/Lumina`
 - **Architecture**: **Pure native Swift (`AppKit` + `WKWebView` + `SQLite3` + `CoreImage` + `AVFoundation` + `Vision` + `PDFKit`)** wrapping a single-file HTML/CSS/JS SPA (`app/Resources/ui/index.html`) served over custom scheme `lumina://app/`.
 - **CRITICAL**: Lumina is **100% independent of Anki and Python at runtime**. Do **NOT** reintroduce AnkiWeb login, Anki desktop dependencies, or Python runtime requirements into the macOS app.
@@ -30,7 +30,7 @@
     - `pullAndMergeFromCloudSync()`: Handles `.lumina-sync.sqlite.icloud` placeholders (triggers `startDownloadingUbiquitousItem` and polls up to 8s, never overwriting stubs), guards against empty 0-deck DBs overwriting cloud (`action: "empty_cloud"`), and performs row-level 2-way merge (decks, cards by FSRS `last_review_ts`/`reps`, `revlog` deduped by `(card_id, ts)`, `study_time` `MAX`, `checkins` union, `active_deck_id` + `wallpaper` restore on fresh devices).
 - [`macos_app/Sources/FSRS.swift`](macos_app/Sources/FSRS.swift) — FSRS-5 memory model & interval formatter.
 - [`macos_app/Sources/EdgeTTS.swift`](macos_app/Sources/EdgeTTS.swift) — Native Swift Microsoft Edge Copilot V2 TTS (`Sec-MS-GEC v2`) + Youdao audio + `AVAudioPlayer` + local `audio_cache/`.
-- [`macos_app/Sources/DictAndImporter.swift`](macos_app/Sources/DictAndImporter.swift) — Youdao + Collins dictionary lookup, pull-down EN/CN search, Apple `Vision` OCR, `PDFKit`, and `.docx`/`.txt`/`.csv` importer.
+- [`macos_app/Sources/DictAndImporter.swift`](macos_app/Sources/DictAndImporter.swift) — Youdao + Collins dictionary lookup, pull-down EN/CN search, and clean structured `.txt`/`.csv`/`.json`/paste wordlist importer with synonym-pair splitting sanitizer (no built-in OCR/VLM).
 - [`macos_app/build_ui.py`](macos_app/build_ui.py) — **Build generator** that combines `bubei_theme/home_view.py` CSS + `bubei_theme/study_overlay.py` HTML/JS + standalone upgrades into `app/Resources/ui/index.html`.
 - [`macos_app/build_dmg.sh`](macos_app/build_dmg.sh) — Builds `index.html`, compiles `swiftc -O` (linking `AppKit`, `WebKit`, `CoreImage`, `AVFoundation`, `Vision`, `PDFKit`, `CryptoKit`, `UniformTypeIdentifiers`, `sqlite3`, `z`), ad-hoc signs `build/Lumina.app`, and packages `build/Lumina-macOS.dmg`.
 
@@ -50,7 +50,7 @@
 
 ---
 
-## 3. Recently Completed Milestones (Up to `v1.2.0` Build `107`)
+## 3. Recently Completed Milestones (Up to `v1.2.1` Build `108`)
 1. Converted Lumina into 100% standalone native macOS Swift app with 14 bundled wordbooks, real study timer, and date-grouped `单词本` + bottom capsule bar.
 2. Added conflict-free 2-way iCloud Drive / Cloud Folder sync + hardened `.icloud` stub waiting, empty-DB overwrite guard, and fixed `scheduleCloudPush()` `syncQueue` deadlock.
 3. Eliminated horizontal push frame drops via native `CoreImage` `WallpaperBlurCache`, opaque `WKWebView`, single `.bb-home-fg` GPU wrapper, double-`rAF` + `transitionend`, and lazy drawer hydration.
@@ -62,6 +62,7 @@
 9. **v1.1.4 Spelling Font Sizing, Instant Enter Flow & Last-Word Auto-Summary Delay**: Reverted spelling font-family back to system default and scaled spelling sizes down overall (`26–34px` main word, `22–28px` answer line, `14.5px` meaning); removed per-word Enter/Space cooldown inside spelling so rapid Enter submission/advance responds instantly; aligned last-word completion with BuBeiDanCi (1st Enter shows green syllables + all dots green + speaks, then auto-transitions to `summary` after `650ms` delay while keeping `850ms` summary anti-misclick cooldown).
 10. **v1.1.5 Instant Zero-Silence Audio Start, Summary Button Hitbox & Blank-Click Speak**: Fixed cross-host audio fetch by serving cached MP3s on same-origin `lumina://app/audio/<file>`; upgraded Swift `AudioEngine` with `AVAudioFile` leading-silence auto-trim (`computeLeadingSilence`), in-memory pre-prepared `AVAudioPlayer` pool (`preparedPlayers`), and concurrent word-first `precacheAsync`; eliminated async Web Audio fallback stalls and shrank initial card audio defer (`180ms -> 40ms`) + preloaded spelling cards; enlarged `.bbs-sum-continue` hitbox (`min-width: 220px; min-height: 48px`); added Study/Review blank-area click-to-pronounce excluding interactive controls and `cn_to_en`.
 11. **v1.2.0 BuBeiDanCi UI Alignment, Click-to-Lookup Card, Real Warm/Night Wallpaper Library & Audio Fixes**: Curated 33 real-photography wallpapers (20 warm luminous pastel/sakura/sunset light-tone + 13 vibrant aurora/milky-way/city dark-tone, zero AI images, purged 89 dull/gray photos) with explicit `tone` tags & automatic migration away from retired gray wallpapers; fixed muted 4-choice quiz by checking `AudioContext.state === 'running'` in `FastAudio.startDecoded()`; preserved full spelling word audio tail (removed `stopAudio()` in `stepSpellingWord`, extended tail cushion to `140ms`); changed `toggleSyllables()` so expanding speaks and collapsing is silent; added click-to-lookup word tokens (`.bbs-tap-word` coral pill + white floating lookup card + `查看详细释义 ›`) across examples, context & collocations; aligned Study/Review detail page to BuBeiDanCi (`↩ ⌥ Space` revisit previous word, `···` overflow menu, borderless meanings, `10px` luminous frosted cards, `[📖 D]` Collins button, column-aligned bottom actions).
+12. **v1.2.1 Clean Drag-and-Drop Wordlist Importer + One-Click AI Prompt (Removed Built-in OCR/VLM)**: Removed `Vision` OCR, `PDFKit`, `.docx` unzip, and external AI API key config (`ai_save_cfg`); hardened `DictAndImporter.parseLinesLocally` to parse `.txt`/`.csv`/`.json` and automatically split malformed synonym entries like `innovative = original` into separate clean words; rebuilt Import tab (`导入词书`) with HTML5 drag-and-drop file dropzone and a built-in one-click copyable AI prompt guide.
 
 ---
 
