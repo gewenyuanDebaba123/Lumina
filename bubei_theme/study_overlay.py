@@ -1986,17 +1986,9 @@ def render_study_overlay_js() -> str:
       const clean = String(text || '').replace(/\*\*/g, '').trim();
       if (!clean && !explicitUrl) return;
       stop();
-      const myToken = playToken;
-      const url = explicitUrl || urlByKey.get(normKey(clean)) || '';
-
-      if (url && bufCache.has(url)) {
-        if (startDecoded(bufCache.get(url), myToken, null)) return;
-      }
-      // Don't block waiting for async fetch+decode on first play: warm Web Audio in background
-      // and fire native pre-trimmed AVAudioPlayer immediately (<3ms)!
-      if (url && ensureCtx() && typeof fetch === 'function') {
-        preloadUrl(url);
-      }
+      // Always route playback through native macOS AVAudioPlayer (AudioEngine.shared)
+      // instead of WKWebView Web Audio, avoiding intermittent WebKit AudioContext muting
+      // or overly aggressive trimming on short words.
       pyFallbackActive = true;
       pycmd('bubei:speak:' + encodeURIComponent(clean));
     }
@@ -2009,38 +2001,12 @@ def render_study_overlay_js() -> str:
         return;
       }
       stop();
-      const myToken = playToken;
-
-      // Pre-warm all items in sequence in parallel
-      const resolved = valid.map(it => {
-        const clean = String(it.text || '').replace(/\*\*/g, '').trim();
-        const url = it.url || urlByKey.get(normKey(clean)) || '';
-        if (url) preloadUrl(url);
-        return { text: clean, url };
-      });
-
-      const canWebAudio = !!ensureCtx() && typeof fetch === 'function';
-      if (!canWebAudio || resolved.some(r => !r.url) || !bufCache.has(resolved[0].url)) {
-        pyFallbackActive = true;
-        pycmd('bubei:speak_seq:' + encodeURIComponent(JSON.stringify(resolved.map(r => r.text).filter(Boolean))));
-        return;
-      }
-
-      function step(i) {
-        if (myToken !== playToken || i >= resolved.length) return;
-        const r = resolved[i];
-        const nextCb = (i + 1 < resolved.length)
-          ? () => {
-              seqTimer = setTimeout(() => step(i + 1), 90);
-            }
-          : null;
-        if (bufCache.has(r.url)) {
-          if (startDecoded(bufCache.get(r.url), myToken, nextCb)) return;
-        }
-        pyFallbackActive = true;
-        pycmd('bubei:speak_seq:' + encodeURIComponent(JSON.stringify(resolved.slice(i).map(x => x.text).filter(Boolean))));
-      }
-      step(0);
+      const texts = valid
+        .map(it => String(it.text || '').replace(/\*\*/g, '').trim())
+        .filter(Boolean);
+      if (!texts.length) return;
+      pyFallbackActive = true;
+      pycmd('bubei:speak_seq:' + encodeURIComponent(JSON.stringify(texts)));
     }
 
     return { register, preloadUrl, preloadCard, playOne, playSeq, stop };
@@ -2420,22 +2386,10 @@ def render_study_overlay_js() -> str:
     session._animMode = 'none';
     clearTimeout(audioDeferTimer);
     preloadUpcomingCards();
-    if (deferPreload) {
-      if (shouldAutoAudio) {
-        audioDeferTimer = setTimeout(() => {
-          if (session && currentItem() === item) {
-            speak(item.card.speak || item.card.word, item.card.word_audio_url);
-          }
-        }, 40);
-      } else {
-        stopAudio();
-      }
+    if (shouldAutoAudio) {
+      speak(item.card.speak || item.card.word, item.card.word_audio_url);
     } else {
-      if (shouldAutoAudio) {
-        speak(item.card.speak || item.card.word, item.card.word_audio_url);
-      } else {
-        stopAudio();
-      }
+      stopAudio();
     }
   }
 
@@ -4238,10 +4192,6 @@ def render_study_overlay_js() -> str:
         session._animMode = 'screen';
         renderStage();
         session._animMode = 'none';
-        const firstCard = list[0] && list[0].card;
-        if (firstCard) {
-          speak(firstCard.speak || firstCard.word, firstCard.word_audio_url);
-        }
       };
 
       const stageEl = document.getElementById('bbs-stage');
@@ -4388,8 +4338,6 @@ def render_study_overlay_js() -> str:
       sp.justWrong = false;
       markPhaseEnter();
       renderStage();
-      // Auto-pronounce the new spelling word ONLY (never the example sentence)
-      speak(nxt.card.speak || nxt.card.word, nxt.card.word_audio_url);
     },
     confirmOrNextSpelling() {
       if (!session || !session.spelling) return;

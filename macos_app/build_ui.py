@@ -171,12 +171,6 @@ def patch_study_js_for_standalone(study_js: str) -> str:
     renderStage();
     session._animMode = 'none';
     openStudyLayer();
-    const firstSp = payload.cards[0];
-    if (firstSp) {
-      setTimeout(() => {
-        if (window._bbFastAudio) window._bbFastAudio.playOne(firstSp.speak || firstSp.word, firstSp.word_audio_url || '');
-      }, 60);
-    }
   };
 
   window._bbStudy = api;
@@ -1091,7 +1085,7 @@ STANDALONE_BODY_AND_JS = r"""
           </div>
           <div id="bb-cal-row" class="bb-cal-row"></div>
         </div>
-        <div id="bb-app-ver-profile" style="text-align:center;margin-top:16px;font-size:11.5px;color:#6c748a;">当前版本：Lumina v1.2.5 (Build 112)</div>
+        <div id="bb-app-ver-profile" style="text-align:center;margin-top:16px;font-size:11.5px;color:#6c748a;">当前版本：Lumina v1.2.6 (Build 113)</div>
       </div>
 
       <!-- TAB 2: 单词本 / 生词本 (EXACT BuBei Screenshot Structure!) -->
@@ -1324,7 +1318,7 @@ STANDALONE_BODY_AND_JS = r"""
               <div>应用版本</div>
               <div class="bb-menu-hint">用于核对两台 Mac 上的 Lumina 是否保持同一版本</div>
             </div>
-            <span id="bb-app-ver-prefs" style="font-size:12.5px;font-weight:600;color:#9aa3b8;">v1.2.5 (Build 112)</span>
+            <span id="bb-app-ver-prefs" style="font-size:12.5px;font-weight:600;color:#9aa3b8;">v1.2.6 (Build 113)</span>
           </div>
         </div>
       </div>
@@ -1450,7 +1444,7 @@ __STUDY_OVERLAY_JS__
   window._bbHydrate = function(data) {
     if (!data) return;
     APP = data;
-    const verTxt = `v${data.app_version || '1.2.5'} (Build ${data.app_build || '112'})`;
+    const verTxt = `v${data.app_version || '1.2.6'} (Build ${data.app_build || '113'})`;
     const vp1 = document.getElementById('bb-app-ver-prefs');
     const vp2 = document.getElementById('bb-app-ver-profile');
     if (vp1) vp1.textContent = verTxt;

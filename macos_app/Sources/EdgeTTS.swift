@@ -9,6 +9,7 @@ final class AudioEngine {
     let cacheDir: URL
     private let lock = NSLock()
     private var currentPlayer: AVAudioPlayer?
+    private lazy var sysSynth = AVSpeechSynthesizer()
     private var playGen: Int = 0
     private var clockSkew: Double = 0.0
     private var leadTrimCache: [String: TimeInterval] = [:]
@@ -63,10 +64,14 @@ final class AudioEngine {
     @discardableResult
     func stopPlayback() -> Int {
         lock.lock()
-        defer { lock.unlock() }
         playGen += 1
         currentPlayer?.stop()
         currentPlayer = nil
+        let synth = sysSynth
+        lock.unlock()
+        if synth.isSpeaking {
+            synth.stopSpeaking(at: .immediate)
+        }
         return playGen
     }
 
@@ -83,12 +88,30 @@ final class AudioEngine {
         let cached = cacheURL(for: clean, accent: accent)
         if let attrs = try? FileManager.default.attributesOfItem(atPath: cached.path),
            let sz = attrs[.size] as? Int, sz > 1000 {
-            _ = startAVPlayer(url: cached, gen: gen)
-            return
+            if startAVPlayer(url: cached, gen: gen) != nil {
+                return
+            }
+            if !isGenActive(gen) { return }
         }
         DispatchQueue.global(qos: .userInitiated).async {
-            guard let url = self.ensureCached(clean, accent: accent) else { return }
-            _ = self.startAVPlayer(url: url, gen: gen)
+            guard self.isGenActive(gen) else { return }
+            if let url = self.ensureCached(clean, accent: accent),
+               self.startAVPlayer(url: url, gen: gen) != nil {
+                return
+            }
+            self.speakSystemFallback(clean, accent: accent, gen: gen)
+        }
+    }
+
+    private func speakSystemFallback(_ text: String, accent: String, gen: Int) {
+        guard isGenActive(gen) else { return }
+        let utt = AVSpeechUtterance(string: text)
+        utt.voice = AVSpeechSynthesisVoice(language: accent == "uk" ? "en-GB" : "en-US")
+        utt.rate = AVSpeechUtteranceDefaultSpeechRate
+        DispatchQueue.main.async {
+            guard self.isGenActive(gen) else { return }
+            self.sysSynth.stopSpeaking(at: .immediate)
+            self.sysSynth.speak(utt)
         }
     }
 
@@ -115,9 +138,11 @@ final class AudioEngine {
         DispatchQueue.global(qos: .userInitiated).async {
             for (idx, item) in cleaned.enumerated() {
                 if !self.isGenActive(gen) { return }
-                guard let url = self.ensureCached(item, accent: accent) else { continue }
-                if !self.isGenActive(gen) { return }
-                guard let player = self.startAVPlayer(url: url, gen: gen) else { continue }
+                guard let url = self.ensureCached(item, accent: accent),
+                      let player = self.startAVPlayer(url: url, gen: gen) else {
+                    self.speakSystemFallback(item, accent: accent, gen: gen)
+                    continue
+                }
                 while self.isGenActive(gen) {
                     if !player.isPlaying { break }
                     Thread.sleep(forTimeInterval: 0.015)
@@ -207,25 +232,41 @@ final class AudioEngine {
         let key = url.lastPathComponent
         var chosenPlayer: AVAudioPlayer?
         var trimStart: TimeInterval = 0.0
+        var usedPrepared = false
 
         lock.lock()
         if let entry = preparedPlayers.removeValue(forKey: key) {
             chosenPlayer = entry.player
             trimStart = entry.trimStart
+            usedPrepared = true
         }
         lock.unlock()
 
+        func makeFreshPlayer() -> AVAudioPlayer? {
+            let trim = computeLeadingSilence(url: url)
+            trimStart = trim
+            do {
+                let p = try AVAudioPlayer(contentsOf: url)
+                p.currentTime = trim
+                p.prepareToPlay()
+                return p
+            } catch {
+                // Cached file is likely corrupt or truncated; remove so next attempt re-downloads cleanly.
+                try? FileManager.default.removeItem(at: url)
+                lock.lock()
+                leadTrimCache.removeValue(forKey: key)
+                lock.unlock()
+                return nil
+            }
+        }
+
         if chosenPlayer == nil {
-            trimStart = computeLeadingSilence(url: url)
-            guard let p = try? AVAudioPlayer(contentsOf: url) else { return nil }
-            p.currentTime = trimStart
-            p.prepareToPlay()
-            chosenPlayer = p
+            chosenPlayer = makeFreshPlayer()
         } else if let p = chosenPlayer {
             p.currentTime = trimStart
         }
 
-        guard let player = chosenPlayer else { return nil }
+        guard var player = chosenPlayer else { return nil }
 
         lock.lock()
         guard gen == playGen else {
@@ -234,15 +275,35 @@ final class AudioEngine {
         }
         currentPlayer?.stop()
         currentPlayer = player
-        let started = player.play()
+        var started = player.play()
         if !started {
             currentPlayer = nil
         }
         lock.unlock()
 
-        // Replenish a fresh pre-prepared player in the background for instant zero-lag replays
-        preparePlayerAsync(url: url)
-        return started ? player : nil
+        // If a pre-warmed player failed to start, recreate a fresh AVAudioPlayer once and retry.
+        if !started && usedPrepared {
+            if let fresh = makeFreshPlayer() {
+                lock.lock()
+                if gen == playGen {
+                    currentPlayer?.stop()
+                    currentPlayer = fresh
+                    started = fresh.play()
+                    if !started {
+                        currentPlayer = nil
+                    }
+                    player = fresh
+                }
+                lock.unlock()
+            }
+        }
+
+        if started {
+            // Replenish a fresh pre-prepared player in the background for instant zero-lag replays
+            preparePlayerAsync(url: url)
+            return player
+        }
+        return nil
     }
 
     func ensureCached(_ text: String, accent: String) -> URL? {

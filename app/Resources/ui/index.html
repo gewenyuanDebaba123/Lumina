@@ -3778,7 +3778,7 @@ html, body {
           </div>
           <div id="bb-cal-row" class="bb-cal-row"></div>
         </div>
-        <div id="bb-app-ver-profile" style="text-align:center;margin-top:16px;font-size:11.5px;color:#6c748a;">当前版本：Lumina v1.2.5 (Build 112)</div>
+        <div id="bb-app-ver-profile" style="text-align:center;margin-top:16px;font-size:11.5px;color:#6c748a;">当前版本：Lumina v1.2.6 (Build 113)</div>
       </div>
 
       <!-- TAB 2: 单词本 / 生词本 (EXACT BuBei Screenshot Structure!) -->
@@ -4011,7 +4011,7 @@ html, body {
               <div>应用版本</div>
               <div class="bb-menu-hint">用于核对两台 Mac 上的 Lumina 是否保持同一版本</div>
             </div>
-            <span id="bb-app-ver-prefs" style="font-size:12.5px;font-weight:600;color:#9aa3b8;">v1.2.5 (Build 112)</span>
+            <span id="bb-app-ver-prefs" style="font-size:12.5px;font-weight:600;color:#9aa3b8;">v1.2.6 (Build 113)</span>
           </div>
         </div>
       </div>
@@ -4424,17 +4424,9 @@ html, body {
       const clean = String(text || '').replace(/\*\*/g, '').trim();
       if (!clean && !explicitUrl) return;
       stop();
-      const myToken = playToken;
-      const url = explicitUrl || urlByKey.get(normKey(clean)) || '';
-
-      if (url && bufCache.has(url)) {
-        if (startDecoded(bufCache.get(url), myToken, null)) return;
-      }
-      // Don't block waiting for async fetch+decode on first play: warm Web Audio in background
-      // and fire native pre-trimmed AVAudioPlayer immediately (<3ms)!
-      if (url && ensureCtx() && typeof fetch === 'function') {
-        preloadUrl(url);
-      }
+      // Always route playback through native macOS AVAudioPlayer (AudioEngine.shared)
+      // instead of WKWebView Web Audio, avoiding intermittent WebKit AudioContext muting
+      // or overly aggressive trimming on short words.
       pyFallbackActive = true;
       pycmd('bubei:speak:' + encodeURIComponent(clean));
     }
@@ -4447,38 +4439,12 @@ html, body {
         return;
       }
       stop();
-      const myToken = playToken;
-
-      // Pre-warm all items in sequence in parallel
-      const resolved = valid.map(it => {
-        const clean = String(it.text || '').replace(/\*\*/g, '').trim();
-        const url = it.url || urlByKey.get(normKey(clean)) || '';
-        if (url) preloadUrl(url);
-        return { text: clean, url };
-      });
-
-      const canWebAudio = !!ensureCtx() && typeof fetch === 'function';
-      if (!canWebAudio || resolved.some(r => !r.url) || !bufCache.has(resolved[0].url)) {
-        pyFallbackActive = true;
-        pycmd('bubei:speak_seq:' + encodeURIComponent(JSON.stringify(resolved.map(r => r.text).filter(Boolean))));
-        return;
-      }
-
-      function step(i) {
-        if (myToken !== playToken || i >= resolved.length) return;
-        const r = resolved[i];
-        const nextCb = (i + 1 < resolved.length)
-          ? () => {
-              seqTimer = setTimeout(() => step(i + 1), 90);
-            }
-          : null;
-        if (bufCache.has(r.url)) {
-          if (startDecoded(bufCache.get(r.url), myToken, nextCb)) return;
-        }
-        pyFallbackActive = true;
-        pycmd('bubei:speak_seq:' + encodeURIComponent(JSON.stringify(resolved.slice(i).map(x => x.text).filter(Boolean))));
-      }
-      step(0);
+      const texts = valid
+        .map(it => String(it.text || '').replace(/\*\*/g, '').trim())
+        .filter(Boolean);
+      if (!texts.length) return;
+      pyFallbackActive = true;
+      pycmd('bubei:speak_seq:' + encodeURIComponent(JSON.stringify(texts)));
     }
 
     return { register, preloadUrl, preloadCard, playOne, playSeq, stop };
@@ -4858,22 +4824,10 @@ html, body {
     session._animMode = 'none';
     clearTimeout(audioDeferTimer);
     preloadUpcomingCards();
-    if (deferPreload) {
-      if (shouldAutoAudio) {
-        audioDeferTimer = setTimeout(() => {
-          if (session && currentItem() === item) {
-            speak(item.card.speak || item.card.word, item.card.word_audio_url);
-          }
-        }, 40);
-      } else {
-        stopAudio();
-      }
+    if (shouldAutoAudio) {
+      speak(item.card.speak || item.card.word, item.card.word_audio_url);
     } else {
-      if (shouldAutoAudio) {
-        speak(item.card.speak || item.card.word, item.card.word_audio_url);
-      } else {
-        stopAudio();
-      }
+      stopAudio();
     }
   }
 
@@ -6676,10 +6630,6 @@ html, body {
         session._animMode = 'screen';
         renderStage();
         session._animMode = 'none';
-        const firstCard = list[0] && list[0].card;
-        if (firstCard) {
-          speak(firstCard.speak || firstCard.word, firstCard.word_audio_url);
-        }
       };
 
       const stageEl = document.getElementById('bbs-stage');
@@ -6826,8 +6776,6 @@ html, body {
       sp.justWrong = false;
       markPhaseEnter();
       renderStage();
-      // Auto-pronounce the new spelling word ONLY (never the example sentence)
-      speak(nxt.card.speak || nxt.card.word, nxt.card.word_audio_url);
     },
     confirmOrNextSpelling() {
       if (!session || !session.spelling) return;
@@ -7413,12 +7361,6 @@ html, body {
     renderStage();
     session._animMode = 'none';
     openStudyLayer();
-    const firstSp = payload.cards[0];
-    if (firstSp) {
-      setTimeout(() => {
-        if (window._bbFastAudio) window._bbFastAudio.playOne(firstSp.speak || firstSp.word, firstSp.word_audio_url || '');
-      }, 60);
-    }
   };
 
   window._bbStudy = api;
@@ -7517,7 +7459,7 @@ html, body {
   window._bbHydrate = function(data) {
     if (!data) return;
     APP = data;
-    const verTxt = `v${data.app_version || '1.2.5'} (Build ${data.app_build || '112'})`;
+    const verTxt = `v${data.app_version || '1.2.6'} (Build ${data.app_build || '113'})`;
     const vp1 = document.getElementById('bb-app-ver-prefs');
     const vp2 = document.getElementById('bb-app-ver-profile');
     if (vp1) vp1.textContent = verTxt;
