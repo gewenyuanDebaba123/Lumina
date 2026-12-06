@@ -6,7 +6,7 @@
 
 ## 1. Project Identity & Current State
 - **App Name**: **Lumina** (`com.gewenyuan.lumina`) — a 100% standalone native macOS vocabulary-learning app inspired by 不背单词 (BuBeiDanCi).
-- **Repository**: `https://github.com/gewenyuanDebaba123/Lumina` (branch `main`, latest verified release tag `v1.2.2` / Build `109`).
+- **Repository**: `https://github.com/gewenyuanDebaba123/Lumina` (branch `main`, latest verified release tag `v1.2.3` / Build `110`).
 - **Workspace Path**: `/Users/chentable/Antigravity default workplace/Lumina`
 - **Architecture**: **Pure native Swift (`AppKit` + `WKWebView` + `SQLite3` + `CoreImage` + `AVFoundation` + `Vision` + `PDFKit`)** wrapping a single-file HTML/CSS/JS SPA (`app/Resources/ui/index.html`) served over custom scheme `lumina://app/`.
 - **CRITICAL**: Lumina is **100% independent of Anki and Python at runtime**. Do **NOT** reintroduce AnkiWeb login, Anki desktop dependencies, or Python runtime requirements into the macOS app.
@@ -50,7 +50,7 @@
 
 ---
 
-## 3. Recently Completed Milestones (Up to `v1.2.2` Build `109`)
+## 3. Recently Completed Milestones (Up to `v1.2.3` Build `110`)
 1. Converted Lumina into 100% standalone native macOS Swift app with 14 bundled wordbooks, real study timer, and date-grouped `单词本` + bottom capsule bar.
 2. Added conflict-free 2-way iCloud Drive / Cloud Folder sync + hardened `.icloud` stub waiting, empty-DB overwrite guard, and fixed `scheduleCloudPush()` `syncQueue` deadlock.
 3. Eliminated horizontal push frame drops via native `CoreImage` `WallpaperBlurCache`, opaque `WKWebView`, single `.bb-home-fg` GPU wrapper, double-`rAF` + `transitionend`, and lazy drawer hydration.
@@ -64,6 +64,7 @@
 11. **v1.2.0 BuBeiDanCi UI Alignment, Click-to-Lookup Card, Real Warm/Night Wallpaper Library & Audio Fixes**: Curated 33 real-photography wallpapers (20 warm luminous pastel/sakura/sunset light-tone + 13 vibrant aurora/milky-way/city dark-tone, zero AI images, purged 89 dull/gray photos) with explicit `tone` tags & automatic migration away from retired gray wallpapers; fixed muted 4-choice quiz by checking `AudioContext.state === 'running'` in `FastAudio.startDecoded()`; preserved full spelling word audio tail (removed `stopAudio()` in `stepSpellingWord`, extended tail cushion to `140ms`); changed `toggleSyllables()` so expanding speaks and collapsing is silent; added click-to-lookup word tokens (`.bbs-tap-word` coral pill + white floating lookup card + `查看详细释义 ›`) across examples, context & collocations; aligned Study/Review detail page to BuBeiDanCi (`↩ ⌥ Space` revisit previous word, `···` overflow menu, borderless meanings, `10px` luminous frosted cards, `[📖 D]` Collins button, column-aligned bottom actions).
 12. **v1.2.1 Clean Drag-and-Drop Wordlist Importer + One-Click AI Prompt (Removed Built-in OCR/VLM)**: Removed `Vision` OCR, `PDFKit`, `.docx` unzip, and external AI API key config (`ai_save_cfg`); hardened `DictAndImporter.parseLinesLocally` to parse `.txt`/`.csv`/`.json` and automatically split malformed synonym entries like `innovative = original` into separate clean words; rebuilt Import tab (`导入词书`) with HTML5 drag-and-drop file dropzone and a built-in one-click copyable AI prompt guide.
 13. **v1.2.2 Unified Spelling Typography & BuBei-Exact Fade-In Completion Gate**: Unified spelling screen input/display/answer font family, weight, tracking, and responsive `--bb-fs` sizing 100% with `.bbs-word` (`SF Pro Text` / system sans); redesigned post-recognition completion gate screen (`renderGateScreen`) to match BuBei's ultra-clean layout (empty top-left, frosted top-right `→ Esc` capsule pill, glossy golden rosette badge with white checkmark, centered title/subtitle, dual wide full-capsule glass pills with coral-orange `拼全部`/`拼错词` + subtle mini shortcut badges, and calm full-screen `bbsGateFadeIn` fade-in animation).
+14. **v1.2.3 Full-Width Equal Bottom Action Hitboxes**: Restored `.bbs-actions-3` (`1fr 1fr 1fr`), `.bbs-actions-2` (`1fr 1fr`), `.bbs-actions-1` (`1fr`) and summary `.bbs-sum-continue` (`width: 100%`) so bottom controls fill the full bottom bar width cleanly without tiny narrow hitboxes.
 
 ---
 

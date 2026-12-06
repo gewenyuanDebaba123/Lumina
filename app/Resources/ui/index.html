@@ -2205,31 +2205,24 @@ table, #studiedToday, .callout {
   padding: 0 24px;
 }
 .bbs-actions-3 {
-  width: min(680px, 84vw);
+  width: 100%;
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: 8px;
+  gap: 6px;
   align-items: stretch;
 }
 .bbs-actions-2 {
-  width: min(680px, 84vw);
-  display: flex;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
   align-items: stretch;
-  justify-content: space-between;
-  gap: 12px;
-}
-.bbs-actions-2 .bbs-act {
-  width: auto;
-  min-width: 148px;
 }
 .bbs-actions-1 {
-  width: min(680px, 84vw);
-  display: flex;
-  justify-content: center;
-}
-.bbs-actions-1 .bbs-act {
-  width: auto;
-  min-width: 180px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: stretch;
 }
 
 .bbs-act {
@@ -2639,15 +2632,15 @@ table, #studiedToday, .callout {
   display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
 }
 .bbs-sum-foot {
-  flex-shrink: 0; padding: 10px 24px 22px 24px;
+  flex-shrink: 0; width: 100%; padding: 10px 12px 18px 12px;
   display: flex; flex-direction: column; align-items: center; gap: 10px;
 }
 .bbs-sum-count-line { font-size: 12.5px; color: rgba(245, 247, 250, 0.62); }
 .bbs-sum-continue {
   display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-  min-width: 220px; min-height: 48px;
-  padding: 12px 48px 10px 48px !important; margin: 0 !important;
-  border: none !important; border-radius: 12px !important;
+  width: 100%; min-height: 50px;
+  padding: 12px 24px 10px 24px !important; margin: 0 !important;
+  border: none !important; border-radius: 10px !important;
   background: transparent !important; box-shadow: none !important;
   color: #f5f7fa !important; font-size: 15.5px !important; font-weight: 500 !important;
   cursor: pointer; transition: background 140ms ease, transform 120ms ease;
@@ -3773,7 +3766,7 @@ html, body {
           </div>
           <div id="bb-cal-row" class="bb-cal-row"></div>
         </div>
-        <div id="bb-app-ver-profile" style="text-align:center;margin-top:16px;font-size:11.5px;color:#6c748a;">当前版本：Lumina v1.2.2 (Build 109)</div>
+        <div id="bb-app-ver-profile" style="text-align:center;margin-top:16px;font-size:11.5px;color:#6c748a;">当前版本：Lumina v1.2.3 (Build 110)</div>
       </div>
 
       <!-- TAB 2: 单词本 / 生词本 (EXACT BuBei Screenshot Structure!) -->
@@ -4006,7 +3999,7 @@ html, body {
               <div>应用版本</div>
               <div class="bb-menu-hint">用于核对两台 Mac 上的 Lumina 是否保持同一版本</div>
             </div>
-            <span id="bb-app-ver-prefs" style="font-size:12.5px;font-weight:600;color:#9aa3b8;">v1.2.2 (Build 109)</span>
+            <span id="bb-app-ver-prefs" style="font-size:12.5px;font-weight:600;color:#9aa3b8;">v1.2.3 (Build 110)</span>
           </div>
         </div>
       </div>
@@ -7474,7 +7467,7 @@ html, body {
   window._bbHydrate = function(data) {
     if (!data) return;
     APP = data;
-    const verTxt = `v${data.app_version || '1.2.2'} (Build ${data.app_build || '109'})`;
+    const verTxt = `v${data.app_version || '1.2.3'} (Build ${data.app_build || '110'})`;
     const vp1 = document.getElementById('bb-app-ver-prefs');
     const vp2 = document.getElementById('bb-app-ver-profile');
     if (vp1) vp1.textContent = verTxt;
