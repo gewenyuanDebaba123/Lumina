@@ -41,7 +41,7 @@ def load_perfected_pieces() -> tuple[str, str, str]:
             home_css = ns["render_home_css"]()
             break
 
-    study_html = so.render_study_overlay_html("lumina://app/blur/cantabria.jpg")
+    study_html = so.render_study_overlay_html("lumina://app/blur/cur_pastel_sky.jpg")
     study_js = so.render_study_overlay_js()
     return home_css, study_html, study_js
 
@@ -805,8 +805,8 @@ STANDALONE_BODY_AND_JS = r"""
 <div class="bb-mac-drag-strip"></div>
 <div id="bubei-home" data-fs="md">
   <!-- Background Crossfade Layers -->
-  <img id="bb-wp-a" class="bb-wp-layer active" src="lumina://app/wallpapers/cantabria.jpg" alt="" crossorigin="anonymous" draggable="false">
-  <img id="bb-wp-b" class="bb-wp-layer inactive" src="lumina://app/wallpapers/cantabria.jpg" alt="" crossorigin="anonymous" draggable="false">
+  <img id="bb-wp-a" class="bb-wp-layer active" src="lumina://app/wallpapers/cur_pastel_sky.jpg" alt="" crossorigin="anonymous" draggable="false">
+  <img id="bb-wp-b" class="bb-wp-layer inactive" src="lumina://app/wallpapers/cur_pastel_sky.jpg" alt="" crossorigin="anonymous" draggable="false">
   <div class="bb-vignette"></div>
 
   <div class="bb-home-fg">
@@ -1295,10 +1295,10 @@ __STUDY_OVERLAY_JS__
     vocab: []
   };
 
-  const FALLBACK_WP_URL = 'lumina://app/wallpapers/cantabria.jpg';
+  const FALLBACK_WP_URL = 'lumina://app/wallpapers/cur_pastel_sky.jpg';
   let CUR_ACCENT = 'us';
   let CUR_FONT_SIZE = 'md';
-  let ACTIVE_WP_ID = 'cantabria';
+  let ACTIVE_WP_ID = 'cur_pastel_sky';
   let activeWpLayer = 'a';
   let lastWpGridSig = '';
   let bootedPrefs = false;
@@ -1362,7 +1362,7 @@ __STUDY_OVERLAY_JS__
   window._bbHydrate = function(data) {
     if (!data) return;
     APP = data;
-    const verTxt = `v${data.app_version || '1.1.5'} (Build ${data.app_build || '106'})`;
+    const verTxt = `v${data.app_version || '1.2.0'} (Build ${data.app_build || '107'})`;
     const vp1 = document.getElementById('bb-app-ver-prefs');
     const vp2 = document.getElementById('bb-app-ver-profile');
     if (vp1) vp1.textContent = verTxt;

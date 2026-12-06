@@ -1,702 +1,266 @@
 [
   {
-    "id": "cantabria",
-    "file": "cantabria.jpg",
-    "title": "Cantabria Coast",
-    "subtitle": "西班牙坎塔布里亚 · 海岸隐修院与暮浪",
-    "credit": "Getty Images · Bing Spotlight UHD"
-  },
-  {
-    "id": "glacier",
-    "file": "glacier.jpg",
-    "title": "Trail of Cedars",
-    "subtitle": "美国冰川国家公园 · 静谧雪松林",
-    "credit": "Getty Images · Bing Spotlight UHD"
-  },
-  {
-    "id": "bryce",
-    "file": "bryce.jpg",
-    "title": "Bryce Snowfall",
-    "subtitle": "美国布莱斯峡谷国家公园 · 初雪薄雾",
-    "credit": "Alamy · Bing Spotlight UHD"
-  },
-  {
-    "id": "powell",
-    "file": "powell.jpg",
-    "title": "Face Canyon",
-    "subtitle": "美国鲍威尔湖 · 落日峡谷余晖",
-    "credit": "Minden Pictures · Bing Spotlight UHD"
-  },
-  {
-    "id": "norway",
-    "file": "norway.jpg",
-    "title": "Troms Fjord",
-    "subtitle": "挪威特罗姆斯峡湾 · 暮色满月与座头鲸",
-    "credit": "Minden Pictures · Bing Spotlight UHD"
-  },
-  {
-    "id": "bg_vltavaprague",
-    "file": "bg_vltavaprague.jpg",
-    "title": "Bridges through time",
-    "subtitle": "Old town and Vltava River, Prague, Czechia",
-    "credit": "© Lara_Uhryn/Getty Images"
-  },
-  {
-    "id": "bg_rfhilo",
-    "file": "bg_rfhilo.jpg",
-    "title": "彩虹落下的地方",
-    "subtitle": "怀卢库河上的彩虹瀑布，希洛市，夏威夷州，美国",
-    "credit": "© Peter Unger/Getty Images"
-  },
-  {
-    "id": "bg_sunsetpoint",
-    "file": "bg_sunsetpoint.jpg",
-    "title": "A southwestern snowfall",
-    "subtitle": "Sunset Point, Bryce Canyon National Park, Utah",
-    "credit": "© Colin D. Young/Alamy"
-  },
-  {
-    "id": "bg_cairngormssquirrel",
-    "file": "bg_cairngormssquirrel.jpg",
-    "title": "Autumnal camouflage",
-    "subtitle": "Red squirrel in Cairngorms National Park, Highlands, S",
-    "credit": "© Scotland: The Big Picture/Minden Pictures"
-  },
-  {
-    "id": "bg_fibonaccifern",
-    "file": "bg_fibonaccifern.jpg",
-    "title": "Geometry in nature",
-    "subtitle": "Fiddlehead fern",
-    "credit": "© Reza Saputra/Getty Images"
-  },
-  {
-    "id": "bg_justahermitage",
-    "file": "bg_justahermitage.jpg",
-    "title": "Shelter among the waves",
-    "subtitle": "The chapel and hermitage of Santa Justa in Cantabria, ",
-    "credit": "© Tramont_ana/Getty Images"
-  },
-  {
-    "id": "bg_rednice",
-    "file": "bg_rednice.jpg",
-    "title": "Terracotta dreams",
-    "subtitle": "Nice, Provence-Alpes-Côte d'Azur, France",
-    "credit": "© Siripong Kaewla-iad/Getty Images"
-  },
-  {
-    "id": "bg_megaptera",
-    "file": "bg_megaptera.jpg",
-    "title": "Feasting in the fjords",
-    "subtitle": "Diving humpback whale, Kvaloya, Troms, Northern Norway",
-    "credit": "© Espen Bergersen/Minden Pictures"
-  },
-  {
-    "id": "bg_knowledgesculpture",
-    "file": "bg_knowledgesculpture.jpg",
-    "title": "Where ideas take shape",
-    "subtitle": "The \"Body of Knowledge\" sculpture by Jaume Plensa at G",
-    "credit": "© Todamo/Shutterstock"
-  },
-  {
-    "id": "bg_barnowlsunite",
-    "file": "bg_barnowlsunite.jpg",
-    "title": "Hunting from dusk till dawn",
-    "subtitle": "Pair of barn owls",
-    "credit": "© Zahoor Salmi/Getty Images"
-  },
-  {
-    "id": "bg_trailcedars",
-    "file": "bg_trailcedars.jpg",
-    "title": "Step into the great outdoors",
-    "subtitle": "Trail of the Cedars, Glacier National Park, Montana",
-    "credit": "© DBushue Photography/Getty Images"
-  },
-  {
-    "id": "bg_gilacliff",
-    "file": "bg_gilacliff.jpg",
-    "title": "Built to last",
-    "subtitle": "Gila Cliff Dwellings National Monument, New Mexico",
-    "credit": "© Chiara Salvadori/Getty Images"
-  },
-  {
-    "id": "bg_firstfrost",
-    "file": "bg_firstfrost.jpg",
-    "title": "Frosty foliage",
-    "subtitle": "Frozen azalea with red leaves",
-    "credit": "© avoferten/Shutterstock"
-  },
-  {
-    "id": "bg_bluehk",
-    "file": "bg_bluehk.jpg",
-    "title": "The only way is up",
-    "subtitle": "Victoria Harbour, Hong Kong, China",
-    "credit": "© Juan Romero/Cavan Images"
-  },
-  {
-    "id": "bg_wildtom",
-    "file": "bg_wildtom.jpg",
-    "title": "Turkey twins",
-    "subtitle": "Two wild tom turkeys",
-    "credit": "© davidsdodd/Getty Images"
-  },
-  {
-    "id": "bg_greeniceberg",
-    "file": "bg_greeniceberg.jpg",
-    "title": "Info",
-    "subtitle": "Icebergs, Ilulissat, Greenland",
-    "credit": "© James Yu/Getty Images"
-  },
-  {
-    "id": "bg_melbourneredwoods",
-    "file": "bg_melbourneredwoods.jpg",
-    "title": "Info",
-    "subtitle": "Coast redwoods near Melbourne, Victoria, Australia",
-    "credit": "© James Yu/Getty Images"
-  },
-  {
-    "id": "bg_wm_5b4dd27a84",
-    "file": "bg_wm_5b4dd27a84.jpg",
-    "title": "01-พระที่นั่งคูหาคฤหาสน์",
-    "subtitle": "Wikimedia Commons Featured Landscape",
-    "credit": "Bing Spotlight UHD"
-  },
-  {
-    "id": "bg_wm_2dad41df39",
-    "file": "bg_wm_2dad41df39.jpg",
-    "title": "2013 Cogden Bridge",
-    "subtitle": "Wikimedia Commons Featured Landscape",
-    "credit": "Bing Spotlight UHD"
-  },
-  {
-    "id": "bg_wm_c2320dbaf3",
-    "file": "bg_wm_c2320dbaf3.jpg",
-    "title": "2013 Rainbow over Washfold",
-    "subtitle": "Wikimedia Commons Featured Landscape",
-    "credit": "Bing Spotlight UHD"
-  },
-  {
-    "id": "bg_wm_449de90c11",
-    "file": "bg_wm_449de90c11.jpg",
-    "title": "2014 Yorkshire Dales country road Swaledal",
-    "subtitle": "Wikimedia Commons Featured Landscape",
-    "credit": "Bing Spotlight UHD"
-  },
-  {
-    "id": "bg_wm_eedf581277",
-    "file": "bg_wm_eedf581277.jpg",
-    "title": "2015 Ribblehead Viaduct 1",
-    "subtitle": "Wikimedia Commons Featured Landscape",
-    "credit": "Bing Spotlight UHD"
-  },
-  {
-    "id": "bg_wm_b731b25cbf",
-    "file": "bg_wm_b731b25cbf.jpg",
-    "title": "2015 Swaledale from Kisdon Hill",
-    "subtitle": "Wikimedia Commons Featured Landscape",
-    "credit": "Bing Spotlight UHD"
-  },
-  {
-    "id": "bg_wm_9c814014bf",
-    "file": "bg_wm_9c814014bf.jpg",
-    "title": "2019 - Parc national des Pyrenees - Vallée",
-    "subtitle": "Wikimedia Commons Featured Landscape",
-    "credit": "Bing Spotlight UHD"
-  },
-  {
-    "id": "bg_wm_1711c6f97a",
-    "file": "bg_wm_1711c6f97a.jpg",
-    "title": "2909 vallon moy res",
-    "subtitle": "Wikimedia Commons Featured Landscape",
-    "credit": "Bing Spotlight UHD"
-  },
-  {
-    "id": "bg_wm_fcaed0bd5e",
-    "file": "bg_wm_fcaed0bd5e.jpg",
-    "title": "AB BDe 4-4 Jakobsbad - Urnäsch",
-    "subtitle": "Wikimedia Commons Featured Landscape",
-    "credit": "Bing Spotlight UHD"
-  },
-  {
-    "id": "bg_wm_606b198eb4",
-    "file": "bg_wm_606b198eb4.jpg",
-    "title": "Aguarales de Valpalmas, Zaragoza, España, ",
-    "subtitle": "Wikimedia Commons Featured Landscape",
-    "credit": "Bing Spotlight UHD"
-  },
-  {
-    "id": "bg_wm_b9ab7163d4",
-    "file": "bg_wm_b9ab7163d4.jpg",
-    "title": "Albeck Benesirnitz Leonhard-Kapelle 060520",
-    "subtitle": "Wikimedia Commons Featured Landscape",
-    "credit": "Bing Spotlight UHD"
-  },
-  {
-    "id": "bg_wm_2954bd28a6",
-    "file": "bg_wm_2954bd28a6.jpg",
-    "title": "Albeck Seebachern Fahrweg zum Weissen Kreu",
-    "subtitle": "Wikimedia Commons Featured Landscape",
-    "credit": "Bing Spotlight UHD"
-  },
-  {
-    "id": "bg_wm_1b63280214",
-    "file": "bg_wm_1b63280214.jpg",
-    "title": "Algar do Carvao, isla de Terceira, Azores,",
-    "subtitle": "Wikimedia Commons Featured Landscape",
-    "credit": "Bing Spotlight UHD"
-  },
-  {
-    "id": "bg_wm_c78144d3d0",
-    "file": "bg_wm_c78144d3d0.jpg",
-    "title": "Alone in the unspoilt wilderness (Unsplash",
-    "subtitle": "Wikimedia Commons Featured Landscape",
-    "credit": "Bing Spotlight UHD"
+    "id": "cur_pastel_sky",
+    "file": "cur_pastel_sky.jpg",
+    "tone": "light",
+    "title": "Pastel Sky",
+    "subtitle": "北欧暮空 · 粉霞与薰衣草柔云",
+    "credit": "Wikimedia Commons · Real Photography"
   },
   {
     "id": "bg_wm_4c8ab6c298",
     "file": "bg_wm_4c8ab6c298.jpg",
-    "title": "Amanecer en el lago Titicaca, Puno, Perú, ",
-    "subtitle": "Wikimedia Commons Featured Landscape",
-    "credit": "Bing Spotlight UHD"
+    "tone": "light",
+    "title": "Titicaca Peach Dawn",
+    "subtitle": "秘鲁的的喀喀湖 · 粉橘薰衣草晨曦",
+    "credit": "Wikimedia Commons · Featured Landscape"
   },
   {
-    "id": "bg_wm_7b20fae849",
-    "file": "bg_wm_7b20fae849.jpg",
-    "title": "Amanhecer no Hercules --",
-    "subtitle": "Wikimedia Commons Featured Landscape",
-    "credit": "Bing Spotlight UHD"
+    "id": "cur_provence_sunset",
+    "file": "cur_provence_sunset.jpg",
+    "tone": "light",
+    "title": "Provence Rose Twilight",
+    "subtitle": "法国普罗旺斯 · 紫霞薰衣草落日",
+    "credit": "Wikimedia Commons · Real Photography"
   },
   {
-    "id": "bg_wm_846f3f20a7",
-    "file": "bg_wm_846f3f20a7.jpg",
-    "title": "Andiast-Breil-Brigels. 24-09-2025. (d.j.b.",
-    "subtitle": "Wikimedia Commons Featured Landscape",
-    "credit": "Bing Spotlight UHD"
+    "id": "cur_fuji_sakura",
+    "file": "cur_fuji_sakura.jpg",
+    "tone": "light",
+    "title": "Kawaguchiko Sakura",
+    "subtitle": "日本河口湖 · 富士山与柔粉樱花",
+    "credit": "Wikimedia Commons · Real Photography"
   },
   {
-    "id": "bg_wm_ea9eb81cf7",
-    "file": "bg_wm_ea9eb81cf7.jpg",
-    "title": "Anfiteatro, Valle de la Luna, San Pedro de",
-    "subtitle": "Wikimedia Commons Featured Landscape",
-    "credit": "Bing Spotlight UHD"
+    "id": "cur_valensole_lavender",
+    "file": "cur_valensole_lavender.jpg",
+    "tone": "light",
+    "title": "Valensole Sunrise",
+    "subtitle": "普罗旺斯瓦朗索勒 · 金晖薰衣草田",
+    "credit": "Wikimedia Commons · Real Photography"
   },
   {
-    "id": "bg_wm_16af846abb",
-    "file": "bg_wm_16af846abb.jpg",
-    "title": "Araucárias ao fundo Parque Nacional da Ser",
-    "subtitle": "Wikimedia Commons Featured Landscape",
-    "credit": "Bing Spotlight UHD"
+    "id": "cur_golden_shore",
+    "file": "cur_golden_shore.jpg",
+    "tone": "light",
+    "title": "Golden Waterfront",
+    "subtitle": "暖岸黄昏 · 金橘柔粉晚霞",
+    "credit": "Wikimedia Commons · Real Photography"
   },
   {
-    "id": "bg_wm_2462dbc161",
-    "file": "bg_wm_2462dbc161.jpg",
-    "title": "ARG-2016-Aerial-Tierra del Fuego (Ushuaia)",
-    "subtitle": "Wikimedia Commons Featured Landscape",
-    "credit": "Bing Spotlight UHD"
+    "id": "cur_rose_sea",
+    "file": "cur_rose_sea.jpg",
+    "tone": "light",
+    "title": "Rose Horizon",
+    "subtitle": "静海落日 · 暖橘与绯红霞光",
+    "credit": "Wikimedia Commons · Real Photography"
   },
   {
-    "id": "bg_wm_f67d58d307",
-    "file": "bg_wm_f67d58d307.jpg",
-    "title": "Barranco Valle de la Fuente - Fuerteventur",
-    "subtitle": "Wikimedia Commons Featured Landscape",
-    "credit": "Bing Spotlight UHD"
+    "id": "bg_vltavaprague",
+    "file": "bg_vltavaprague.jpg",
+    "tone": "light",
+    "title": "Prague Golden Bridges",
+    "subtitle": "捷克布拉格伏尔塔瓦河 · 金色暖秋桥梁",
+    "credit": "Bing Spotlight UHD · Real Photography"
   },
   {
-    "id": "bg_wm_f29721933f",
-    "file": "bg_wm_f29721933f.jpg",
-    "title": "Berchtesgaden 02",
-    "subtitle": "Wikimedia Commons Featured Landscape",
-    "credit": "Bing Spotlight UHD"
+    "id": "bg_rednice",
+    "file": "bg_rednice.jpg",
+    "tone": "light",
+    "title": "Nice Terracotta Glow",
+    "subtitle": "法国尼斯 · 暖橘落日红瓦海滨",
+    "credit": "Bing Spotlight UHD · Real Photography"
   },
   {
-    "id": "bg_wm_93c244d30a",
-    "file": "bg_wm_93c244d30a.jpg",
-    "title": "01 Calanche Piana",
-    "subtitle": "Wikimedia Featured · Mountains",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_3733a52d7b",
-    "file": "bg_wm_3733a52d7b.jpg",
-    "title": "01 Gorges du Tarn Roc des Hourtous",
-    "subtitle": "Wikimedia Featured · Mountains",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_c26a94e108",
-    "file": "bg_wm_c26a94e108.jpg",
-    "title": "1 lake louise pano 2019",
-    "subtitle": "Wikimedia Featured · Mountains",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_ebc4d3f00a",
-    "file": "bg_wm_ebc4d3f00a.jpg",
-    "title": "1 tianzishan wulingyuan zhangjiajie 2012",
-    "subtitle": "Wikimedia Featured · Mountains",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_3ced0bee45",
-    "file": "bg_wm_3ced0bee45.jpg",
-    "title": "1 zhangjiajie huangshizhai wulingyuan pa",
-    "subtitle": "Wikimedia Featured · Mountains",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_a516d11278",
-    "file": "bg_wm_a516d11278.jpg",
-    "title": "20090719 Crkva Gospa od Zdravlja Kotor B",
-    "subtitle": "Wikimedia Featured · Mountains",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_5225076b55",
-    "file": "bg_wm_5225076b55.jpg",
-    "title": "20250708 Teide 03",
-    "subtitle": "Wikimedia Featured · Mountains",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_3e051b53e5",
-    "file": "bg_wm_3e051b53e5.jpg",
-    "title": "205kei train in JR Nikko line 02",
-    "subtitle": "Wikimedia Featured · Mountains",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_4f31a44435",
-    "file": "bg_wm_4f31a44435.jpg",
-    "title": "21-224-5054 NNP Synevyr RB 18",
-    "subtitle": "Wikimedia Featured · Mountains",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_192e15a14d",
-    "file": "bg_wm_192e15a14d.jpg",
-    "title": "A small loch in the saddle between Beinn",
-    "subtitle": "Wikimedia Featured · Mountains",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_8ca8d73cd2",
-    "file": "bg_wm_8ca8d73cd2.jpg",
-    "title": "Aerial image of Alicudi (view from the s",
-    "subtitle": "Wikimedia Featured · Mountains",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_1644ab47c1",
-    "file": "bg_wm_1644ab47c1.jpg",
-    "title": "Aerial image of Stromboli (view from the",
-    "subtitle": "Wikimedia Featured · Mountains",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_326259562b",
-    "file": "bg_wm_326259562b.jpg",
-    "title": "Afternoon at Tennfjorden, Raftsundet, Hi",
-    "subtitle": "Wikimedia Featured · Mountains",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_0dd6e521d3",
-    "file": "bg_wm_0dd6e521d3.jpg",
-    "title": "Afternoon at Tennfjorden, Raftsundet, Hi",
-    "subtitle": "Wikimedia Featured · Mountains",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_be60f739c6",
-    "file": "bg_wm_be60f739c6.jpg",
-    "title": "Almsee Nordbucht-4224",
-    "subtitle": "Wikimedia Featured · Mountains",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_f92e70da5d",
-    "file": "bg_wm_f92e70da5d.jpg",
-    "title": "Angelus Hut in the winter, Nelson Lakes ",
-    "subtitle": "Wikimedia Featured · Mountains",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_c6600aaeb6",
-    "file": "bg_wm_c6600aaeb6.jpg",
-    "title": "Babia Góra, 20230304 0651 3162",
-    "subtitle": "Wikimedia Featured · Mountains",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_21ee9bbe14",
-    "file": "bg_wm_21ee9bbe14.jpg",
-    "title": "Bali Khila Rajgad Maharashtra",
-    "subtitle": "Wikimedia Featured · Mountains",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_eae3d8dbb0",
-    "file": "bg_wm_eae3d8dbb0.jpg",
-    "title": "Beskid Sądecki in winter 2016 05",
-    "subtitle": "Wikimedia Featured · Mountains",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_91ba0b3bd6",
-    "file": "bg_wm_91ba0b3bd6.jpg",
-    "title": "Blue Lake in Mount Cook National Park",
-    "subtitle": "Wikimedia Featured · Mountains",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_8be998bc8a",
-    "file": "bg_wm_8be998bc8a.jpg",
-    "title": "2011-08-01 10-31-42 Switzerland Segl-Mar",
-    "subtitle": "Wikimedia Featured · Lakes",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_d09da833f4",
-    "file": "bg_wm_d09da833f4.jpg",
-    "title": "2014 Paczków, staw",
-    "subtitle": "Wikimedia Featured · Lakes",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_359515f4ea",
-    "file": "bg_wm_359515f4ea.jpg",
-    "title": "2015 Spullersee im Lechquellengebirge",
-    "subtitle": "Wikimedia Featured · Lakes",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_85cba1c1c2",
-    "file": "bg_wm_85cba1c1c2.jpg",
-    "title": "Aekingerzand Nationaal Park Drents-Fries",
-    "subtitle": "Wikimedia Featured · Lakes",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_83f7e16598",
-    "file": "bg_wm_83f7e16598.jpg",
-    "title": "Aerial View of Peaks of Khumbu, Ngozumpa",
-    "subtitle": "Wikimedia Featured · Lakes",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_12bc332558",
-    "file": "bg_wm_12bc332558.jpg",
-    "title": "Aurora amazônica no Lago do Cuniã",
-    "subtitle": "Wikimedia Featured · Lakes",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_91c0fab6be",
-    "file": "bg_wm_91c0fab6be.jpg",
-    "title": "Barrou Neighbourhood, Étang de Thau, Sèt",
-    "subtitle": "Wikimedia Featured · Lakes",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_08d8c22cb4",
-    "file": "bg_wm_08d8c22cb4.jpg",
-    "title": "Boats on Lake Oroville during the 2021 d",
-    "subtitle": "Wikimedia Featured · Lakes",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_791dca4d6c",
-    "file": "bg_wm_791dca4d6c.jpg",
-    "title": "Breil-Brigels, Lag da Breil- Flem. 23-09",
-    "subtitle": "Wikimedia Featured · Lakes",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_942ff3a2ef",
-    "file": "bg_wm_942ff3a2ef.jpg",
-    "title": "Breil-Brigels. (actm) 02",
-    "subtitle": "Wikimedia Featured · Lakes",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_49c315d43b",
-    "file": "bg_wm_49c315d43b.jpg",
-    "title": "Buckow Maerkische Schweiz 08-2015 img5",
-    "subtitle": "Wikimedia Featured · Lakes",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_8bae93ae8d",
-    "file": "bg_wm_8bae93ae8d.jpg",
-    "title": "Building of the Salins de Frontignan 14",
-    "subtitle": "Wikimedia Featured · Lakes",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_4cb03b0e3f",
-    "file": "bg_wm_4cb03b0e3f.jpg",
-    "title": "Canberra (AU), Commonwealth Avenue Bridg",
-    "subtitle": "Wikimedia Featured · Lakes",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_5595a62252",
-    "file": "bg_wm_5595a62252.jpg",
-    "title": "Church, castle and lake of Ivenack, NW v",
-    "subtitle": "Wikimedia Featured · Lakes",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_456c7df647",
-    "file": "bg_wm_456c7df647.jpg",
-    "title": "Dagestan-015",
-    "subtitle": "Wikimedia Featured · Lakes",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_42c83b7bb0",
-    "file": "bg_wm_42c83b7bb0.jpg",
-    "title": "Dolina Baryczy 1",
-    "subtitle": "Wikimedia Featured · Lakes",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_6c7351f997",
-    "file": "bg_wm_6c7351f997.jpg",
-    "title": "2014 Park w Kłodzku",
-    "subtitle": "Wikimedia Featured · Forests",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_cc4a17cd36",
-    "file": "bg_wm_cc4a17cd36.jpg",
-    "title": "Baumsilhouetten am Uetliberg mit Novembe",
-    "subtitle": "Wikimedia Featured · Forests",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_566ea76b8d",
-    "file": "bg_wm_566ea76b8d.jpg",
-    "title": "Beech and ferns in Gullmarsskogen",
-    "subtitle": "Wikimedia Featured · Forests",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_d7b57e7e75",
-    "file": "bg_wm_d7b57e7e75.jpg",
-    "title": "Bergtocht van Gimillan (1805m.) naar Col",
-    "subtitle": "Wikimedia Featured · Forests",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_92a2f5888f",
-    "file": "bg_wm_92a2f5888f.jpg",
-    "title": "Bilberry bush and moss in Gullmarsskogen",
-    "subtitle": "Wikimedia Featured · Forests",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_d790ea01b2",
-    "file": "bg_wm_d790ea01b2.jpg",
-    "title": "Birchwood Slavnoe 2012 G1",
-    "subtitle": "Wikimedia Featured · Forests",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_f1ef3d3abb",
-    "file": "bg_wm_f1ef3d3abb.jpg",
-    "title": "Birks of Aberfeldy (55085667062)",
-    "subtitle": "Wikimedia Featured · Forests",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_74294f1826",
-    "file": "bg_wm_74294f1826.jpg",
-    "title": "Bois Raquet, in the High Fens – Eifel Na",
-    "subtitle": "Wikimedia Featured · Forests",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_e9ef5a237e",
-    "file": "bg_wm_e9ef5a237e.jpg",
-    "title": "Dülmen, Börnste, Waldweg -- 2015 -- 4649",
-    "subtitle": "Wikimedia Featured · Forests",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_4e5f6835fa",
-    "file": "bg_wm_4e5f6835fa.jpg",
-    "title": "Dülmen, Kirchspiel, Bauerschaft Börnste ",
-    "subtitle": "Wikimedia Featured · Forests",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_9b6c5e19c0",
-    "file": "bg_wm_9b6c5e19c0.jpg",
-    "title": "Dülmen, Kirchspiel, Dernekamp, Wirtschaf",
-    "subtitle": "Wikimedia Featured · Forests",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_edcce3d9ae",
-    "file": "bg_wm_edcce3d9ae.jpg",
-    "title": "Dülmen, Naturschutzgebiet -Am Enteborn- ",
-    "subtitle": "Wikimedia Featured · Forests",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_b1b09a8caf",
-    "file": "bg_wm_b1b09a8caf.jpg",
-    "title": "Dülmen, Rorup, NSG Roruper Holz -- 2021 ",
-    "subtitle": "Wikimedia Featured · Forests",
-    "credit": "Wikimedia Commons Featured Picture"
-  },
-  {
-    "id": "bg_wm_aae93b268d",
-    "file": "bg_wm_aae93b268d.jpg",
-    "title": "Dülmen, Umland -- 2014 -- 7056",
-    "subtitle": "Wikimedia Featured · Forests",
-    "credit": "Wikimedia Commons Featured Picture"
+    "id": "powell",
+    "file": "powell.jpg",
+    "tone": "light",
+    "title": "Lake Powell Sunset",
+    "subtitle": "美国鲍威尔湖 · 绯红火烧云峡谷",
+    "credit": "Bing Spotlight UHD · Real Photography"
   },
   {
     "id": "bg_wm_eb4869d6e7",
     "file": "bg_wm_eb4869d6e7.jpg",
-    "title": "20220706 Naturschutzgebiet Südliche Fröt",
-    "subtitle": "Wikimedia Featured · Sunsets",
-    "credit": "Wikimedia Commons Featured Picture"
+    "tone": "light",
+    "title": "Sunlit Golden Meadow",
+    "subtitle": "暖阳草浪 · 金色柔光逆影",
+    "credit": "Wikimedia Commons · Featured Sunset"
   },
   {
-    "id": "bg_wm_c4610ec206",
-    "file": "bg_wm_c4610ec206.jpg",
-    "title": "Basel - Sonnenuntergang am Rheinufer",
-    "subtitle": "Wikimedia Featured · Sunsets",
-    "credit": "Wikimedia Commons Featured Picture"
+    "id": "cur_ashino_sakura",
+    "file": "cur_ashino_sakura.jpg",
+    "tone": "light",
+    "title": "Ashino Sakura Tunnel",
+    "subtitle": "日本芦野公园 · 春日暖阳樱花道",
+    "credit": "Wikimedia Commons · Real Photography"
   },
   {
-    "id": "bg_wm_e47e91affb",
-    "file": "bg_wm_e47e91affb.jpg",
-    "title": "Blue stormy clouds at sunset with water ",
-    "subtitle": "Wikimedia Featured · Sunsets",
-    "credit": "Wikimedia Commons Featured Picture"
+    "id": "cur_lamar_alpenglow",
+    "file": "cur_lamar_alpenglow.jpg",
+    "tone": "light",
+    "title": "Lamar Pastel Alpenglow",
+    "subtitle": "黄石拉马尔山谷 · 蓝粉暮色雪岭",
+    "credit": "Wikimedia Commons · Real Photography"
   },
   {
-    "id": "bg_wm_4d0538b293",
-    "file": "bg_wm_4d0538b293.jpg",
-    "title": "Boats on the Mekong with dark clouds and",
-    "subtitle": "Wikimedia Featured · Sunsets",
-    "credit": "Wikimedia Commons Featured Picture"
+    "id": "cur_electric_peak",
+    "file": "cur_electric_peak.jpg",
+    "tone": "light",
+    "title": "Electric Peak Dawn",
+    "subtitle": "电峰晨晖 · 玫瑰金日照金山",
+    "credit": "Wikimedia Commons · Real Photography"
   },
   {
-    "id": "bg_wm_53d02ab7d5",
-    "file": "bg_wm_53d02ab7d5.jpg",
-    "title": "Bodenseeregatta Rund um 2015",
-    "subtitle": "Wikimedia Featured · Sunsets",
-    "credit": "Wikimedia Commons Featured Picture"
+    "id": "cur_baikal_sunset",
+    "file": "cur_baikal_sunset.jpg",
+    "tone": "light",
+    "title": "Baikal Golden Cliffs",
+    "subtitle": "贝加尔湖奥尔洪岛 · 暖金落日悬崖",
+    "credit": "Wikimedia Commons · Real Photography"
+  },
+  {
+    "id": "cur_wairepo_autumn",
+    "file": "cur_wairepo_autumn.jpg",
+    "tone": "light",
+    "title": "Wairepo Golden Autumn",
+    "subtitle": "新西兰怀雷波湾 · 晴空金秋倒影",
+    "credit": "Wikimedia Commons · Real Photography"
   },
   {
     "id": "bg_wm_4699296f14",
     "file": "bg_wm_4699296f14.jpg",
-    "title": "Bridge of Remembrance during the sunset,",
-    "subtitle": "Wikimedia Featured · Sunsets",
-    "credit": "Wikimedia Commons Featured Picture"
+    "tone": "light",
+    "title": "Christchurch Pink Dusk",
+    "subtitle": "新西兰基督城 · 粉紫暮光凯旋门",
+    "credit": "Wikimedia Commons · Featured Sunset"
+  },
+  {
+    "id": "bg_wm_cc4a17cd36",
+    "file": "bg_wm_cc4a17cd36.jpg",
+    "tone": "light",
+    "title": "Uetliberg Golden Mist",
+    "subtitle": "瑞士玉特利山 · 晨雾暖金林影",
+    "credit": "Wikimedia Commons · Featured Forest"
+  },
+  {
+    "id": "bg_wm_1644ab47c1",
+    "file": "bg_wm_1644ab47c1.jpg",
+    "tone": "light",
+    "title": "Stromboli Azure Sea",
+    "subtitle": "意大利斯特龙博利岛 · 晴朗蔚蓝海天",
+    "credit": "Wikimedia Commons · Featured Landscape"
+  },
+  {
+    "id": "cur_finnish_autumn",
+    "file": "cur_finnish_autumn.jpg",
+    "tone": "light",
+    "title": "Finnish Amber Lake",
+    "subtitle": "芬兰秋夕 · 湖畔琥珀霞光",
+    "credit": "Wikimedia Commons · Real Photography"
+  },
+  {
+    "id": "cur_tokyo_night",
+    "file": "cur_tokyo_night.jpg",
+    "tone": "dark",
+    "title": "Tokyo Tower Night",
+    "subtitle": "日本东京港区 · 璀璨都市与赤红铁塔",
+    "credit": "Wikimedia Commons · Real Photography"
+  },
+  {
+    "id": "cur_paris_night",
+    "file": "cur_paris_night.jpg",
+    "tone": "dark",
+    "title": "Paris Seine Golden Night",
+    "subtitle": "法国巴黎塞纳河 · 埃菲尔铁塔华灯夜色",
+    "credit": "Wikimedia Commons · Real Photography"
+  },
+  {
+    "id": "cur_hk_night",
+    "file": "cur_hk_night.jpg",
+    "tone": "dark",
+    "title": "Victoria Harbour Lights",
+    "subtitle": "中国香港维多利亚港 · 霓虹璀璨夜景",
+    "credit": "Wikimedia Commons · Real Photography"
+  },
+  {
+    "id": "bg_bluehk",
+    "file": "bg_bluehk.jpg",
+    "tone": "dark",
+    "title": "Victoria Peak Twilight",
+    "subtitle": "中国香港太平山顶 · 万家灯火暮色",
+    "credit": "Bing Spotlight UHD · Real Photography"
+  },
+  {
+    "id": "cur_iceland_aurora",
+    "file": "cur_iceland_aurora.jpg",
+    "tone": "dark",
+    "title": "Iceland Emerald Aurora",
+    "subtitle": "冰岛极夜 · 翡翠流光北极光",
+    "credit": "Wikimedia Commons · Real Photography"
+  },
+  {
+    "id": "cur_iceland_aurora_snow",
+    "file": "cur_iceland_aurora_snow.jpg",
+    "tone": "dark",
+    "title": "South Iceland Aurora Road",
+    "subtitle": "南冰岛雪岭 · 紫绿极光旷野公路",
+    "credit": "Wikimedia Commons · Real Photography"
+  },
+  {
+    "id": "cur_glacier_aurora",
+    "file": "cur_glacier_aurora.jpg",
+    "tone": "dark",
+    "title": "Glacier Bay Aurora Moon",
+    "subtitle": "阿拉斯加冰川湾 · 极光与皎洁明月",
+    "credit": "Wikimedia Commons · Real Photography"
+  },
+  {
+    "id": "cur_bali_milkyway",
+    "file": "cur_bali_milkyway.jpg",
+    "tone": "dark",
+    "title": "Tamblingan Starry Lake",
+    "subtitle": "巴厘岛坦布林根湖 · 紫蓝银河星空",
+    "credit": "Wikimedia Commons · Real Photography"
+  },
+  {
+    "id": "cur_perseids_milkyway",
+    "file": "cur_perseids_milkyway.jpg",
+    "tone": "dark",
+    "title": "Perseids Milky Way",
+    "subtitle": "英仙座流星雨 · 碧绿深邃星河",
+    "credit": "Wikimedia Commons · Real Photography"
+  },
+  {
+    "id": "cur_alaska_pink",
+    "file": "cur_alaska_pink.jpg",
+    "tone": "dark",
+    "title": "Alaska Dawn Reflections",
+    "subtitle": "阿拉斯加山脉 · 破晓金粉雪峰倒影",
+    "credit": "Wikimedia Commons · Real Photography"
+  },
+  {
+    "id": "bg_wm_c4610ec206",
+    "file": "bg_wm_c4610ec206.jpg",
+    "tone": "dark",
+    "title": "Basel Rhine Sunset",
+    "subtitle": "瑞士巴塞尔莱茵河 · 绯红落日余晖",
+    "credit": "Wikimedia Commons · Featured Sunset"
+  },
+  {
+    "id": "bg_wm_12bc332558",
+    "file": "bg_wm_12bc332558.jpg",
+    "tone": "dark",
+    "title": "Amazon Golden Sunrise",
+    "subtitle": "亚马逊库尼亚湖 · 晨雾金色扁舟",
+    "credit": "Wikimedia Commons · Featured Lake"
+  },
+  {
+    "id": "bg_wm_53d02ab7d5",
+    "file": "bg_wm_53d02ab7d5.jpg",
+    "tone": "dark",
+    "title": "Lake Constance Amber Dusk",
+    "subtitle": "博登湖帆影 · 琥珀暖金暮色",
+    "credit": "Wikimedia Commons · Featured Sunset"
   }
 ]

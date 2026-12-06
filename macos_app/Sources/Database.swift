@@ -141,7 +141,7 @@ final class LuminaDB {
 
     private func loadStateLocked() -> [String: Any] {
         var st: [String: Any] = [
-            "wallpaper": "cantabria",
+            "wallpaper": "cur_pastel_sky",
             "wp_deck_order": [String](),
             "wp_deck_cursor": 0,
             "wp_displayed_ids": [String](),
@@ -216,7 +216,7 @@ final class LuminaDB {
         guard let url = Self.resourceURL("wallpapers/wallpapers.json"),
               let data = try? Data(contentsOf: url),
               let arr = try? JSONSerialization.jsonObject(with: data) as? [[String: String]] else {
-            return [["id": "cantabria", "file": "cantabria.jpg", "title": "Cantabria Coast", "subtitle": "西班牙坎塔布里亚 · 海岸隐修院与暮浪"]]
+            return [["id": "cur_pastel_sky", "file": "cur_pastel_sky.jpg", "tone": "light", "title": "Pastel Sky", "subtitle": "北欧暮空 · 粉霞与薰衣草柔云"]]
         }
         return arr
     }
@@ -230,7 +230,7 @@ final class LuminaDB {
         var displayed = (st["wp_displayed_ids"] as? [String] ?? []).filter { byId[$0] != nil }
         if displayed.count < 6 {
             var order = catalog.compactMap { $0["id"] }.shuffled()
-            let cur = (st["wallpaper"] as? String) ?? "cantabria"
+            let cur = (st["wallpaper"] as? String) ?? "cur_pastel_sky"
             if let idx = order.firstIndex(of: cur) {
                 order.remove(at: idx)
                 order.insert(cur, at: 0)
@@ -1307,13 +1307,17 @@ final class LuminaDB {
         let catalog = loadWordbookCatalog()
         return queue.sync {
             var st = loadStateLocked()
+            let wpCatalog = loadWallpaperCatalog()
+            let savedWpId = (st["wallpaper"] as? String) ?? "cur_pastel_sky"
+            if !wpCatalog.contains(where: { $0["id"] == savedWpId }), let firstId = wpCatalog.first?["id"] {
+                st["wallpaper"] = firstId
+            }
             let wpInfo = getDisplayedWallpapers(state: &st)
             saveStateLocked(st)
             let deck = getDeckSummaryLocked()
             let stats = getStudyStatsLocked(st)
-            let wpCatalog = loadWallpaperCatalog()
-            let curWpId = (st["wallpaper"] as? String) ?? "cantabria"
-            let curWp = wpCatalog.first(where: { $0["id"] == curWpId }) ?? wpCatalog.first ?? ["id": "cantabria", "file": "cantabria.jpg", "title": "Cantabria Coast", "subtitle": ""]
+            let curWpId = (st["wallpaper"] as? String) ?? "cur_pastel_sky"
+            let curWp = wpCatalog.first(where: { $0["id"] == curWpId }) ?? wpCatalog.first ?? ["id": "cur_pastel_sky", "file": "cur_pastel_sky.jpg", "tone": "light", "title": "Pastel Sky", "subtitle": ""]
             let dayOfYear = Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 1
             let dw = dailyWords[(dayOfYear - 1) % dailyWords.count]
 
@@ -1365,9 +1369,9 @@ final class LuminaDB {
                 sqlite3_finalize(stmt)
             }
 
-            let curFile = curWp["file"] ?? "cantabria.jpg"
-            let appVer = (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "1.1.5"
-            let appBuild = (Bundle.main.infoDictionary?["CFBundleVersion"] as? String) ?? "106"
+            let curFile = curWp["file"] ?? "cur_pastel_sky.jpg"
+            let appVer = (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "1.2.0"
+            let appBuild = (Bundle.main.infoDictionary?["CFBundleVersion"] as? String) ?? "107"
             return [
                 "app_version": appVer,
                 "app_build": appBuild,
@@ -1375,7 +1379,7 @@ final class LuminaDB {
                 "stats": stats,
                 "state": st,
                 "current_wallpaper": [
-                    "id": curWp["id"] ?? "cantabria",
+                    "id": curWp["id"] ?? "cur_pastel_sky",
                     "url": "lumina://app/wallpapers/\(curFile)",
                     "blur_url": "lumina://app/blur/\(curFile)",
                     "is_light": WallpaperBlurCache.shared.isLight(forFilename: curFile),

@@ -10,13 +10,13 @@ RES_DIR="$CONTENTS/Resources"
 DMG_STAGE="$BUILD_DIR/dmg_stage"
 DMG_OUT="$BUILD_DIR/Lumina-macOS.dmg"
 
-WP_SRC_DIR="/Users/chentable/Library/Application Support/Anki2/addons21/bubei_theme/web/wallpapers"
-WP_JSON_SRC="/Users/chentable/Library/Application Support/Anki2/addons21/bubei_theme/data/wallpapers.json"
+WP_SRC_DIR="$ROOT/bubei_theme/web/wallpapers"
+WP_JSON_SRC="$ROOT/bubei_theme/data/wallpapers.json"
 if [ ! -d "$WP_SRC_DIR" ]; then
-  WP_SRC_DIR="$ROOT/bubei_theme/web/wallpapers"
+  WP_SRC_DIR="/Users/chentable/Library/Application Support/Anki2/addons21/bubei_theme/web/wallpapers"
 fi
 if [ ! -f "$WP_JSON_SRC" ]; then
-  WP_JSON_SRC="$ROOT/bubei_theme/data/wallpapers.json"
+  WP_JSON_SRC="/Users/chentable/Library/Application Support/Anki2/addons21/bubei_theme/data/wallpapers.json"
 fi
 
 echo "==> [1/5] Generating standalone UI (app/Resources/ui/index.html)..."
@@ -54,9 +54,9 @@ cat > "$CONTENTS/Info.plist" << 'PLIST'
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleShortVersionString</key>
-  <string>1.1.5</string>
+  <string>1.2.0</string>
   <key>CFBundleVersion</key>
-  <string>106</string>
+  <string>107</string>
   <key>LSMinimumSystemVersion</key>
   <string>13.0</string>
   <key>NSHighResolutionCapable</key>

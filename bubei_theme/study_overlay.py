@@ -670,52 +670,61 @@ def render_study_overlay_css() -> str:
 }
 .bbs-meaning-txt {
   display: inline;
-  border-bottom: 1px dashed rgba(255, 255, 255, 0.24);
-  padding-bottom: 1px;
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
-/* Example Sentence Card — Authentic BuBei matte borderless compact panel */
+/* Example Sentence Card — Authentic BuBei matte luminous rounded panel */
 .bbs-example-card {
   position: relative;
   z-index: 2;
   flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.115);
-  border: none;
-  border-radius: 7px;
-  padding: 10px 13px 11px 13px;
+  background: rgba(255, 255, 255, 0.105);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 13px 16px 14px 16px;
 }
 .bbs-example-card.ex-rise {
   animation: bbsExRise 190ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .bbs-ex-en {
-  font-size: calc(17px * var(--bb-fs, 1));
+  position: relative;
+  font-size: calc(16.5px * var(--bb-fs, 1));
   font-weight: 400;
-  line-height: 1.46;
+  line-height: 1.5;
   color: rgba(244, 245, 248, 0.95);
   padding-right: 0;
 }
+.bbs-ex-mark {
+  display: inline-block;
+  font-size: 9px;
+  opacity: 0.42;
+  margin-right: 4px;
+  vertical-align: 0.22em;
+  user-select: none;
+}
 .bbs-ex-en strong { color: #ffffff; font-weight: 700; }
 .bbs-ex-cn {
-  margin-top: 3px;
-  font-size: calc(16px * var(--bb-fs, 1));
+  margin-top: 5px;
+  font-size: calc(15.5px * var(--bb-fs, 1));
   font-weight: 400;
-  line-height: 1.44;
-  color: rgba(240, 242, 246, 0.86);
-  padding-right: 48px;
+  line-height: 1.48;
+  color: rgba(240, 242, 246, 0.84);
+  padding-right: 52px;
 }
 .bbs-ex-audio {
   position: absolute;
-  right: 8px;
-  bottom: 7px;
+  right: 11px;
+  bottom: 10px;
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  height: 20px;
-  padding: 0 6px !important;
+  height: 22px;
+  padding: 0 7px !important;
   margin: 0 !important;
-  border-radius: 5px !important;
+  border-radius: 6px !important;
   border: none !important;
-  background: rgba(255, 255, 255, 0.13) !important;
+  background: rgba(255, 255, 255, 0.14) !important;
   color: rgba(240, 242, 246, 0.78) !important;
   font-size: 10.5px !important;
   font-weight: 500 !important;
@@ -723,17 +732,35 @@ def render_study_overlay_css() -> str:
   cursor: pointer;
   transition: background 150ms ease, color 150ms ease;
 }
-.bbs-ex-audio:hover { background: rgba(255, 255, 255, 0.22) !important; color: #ffffff !important; }
+.bbs-ex-audio:hover { background: rgba(255, 255, 255, 0.24) !important; color: #ffffff !important; }
 
-/* Full-Height Lower Knowledge Card — Tight BuBei margins & hugging dashed underlines */
+/* Tap-to-lookup English word tokens inside examples, context & collocations */
+.bbs-tap-word {
+  border-radius: 4px;
+  padding: 0 1px;
+  margin: 0 -1px;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+}
+.bbs-tap-word:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.bbs-tap-word.active {
+  background: rgba(235, 134, 88, 0.78) !important;
+  color: #16181f !important;
+  padding: 1px 3px;
+  margin: 0 -2px;
+}
+
+/* Full-Height Lower Knowledge Card — Exact BuBei airy translucent panel */
 .bbs-knowledge-card {
   position: relative;
   flex: 1;
-  min-height: 200px;
-  background: rgba(255, 255, 255, 0.115);
-  border: none;
-  border-radius: 7px;
-  padding: 11px 13px 8px 13px;
+  min-height: 210px;
+  background: rgba(255, 255, 255, 0.105);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 14px 16px 10px 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -742,9 +769,9 @@ def render_study_overlay_css() -> str:
   flex: 1;
   overflow-y: auto;
   scrollbar-gutter: stable;
-  font-size: calc(16.5px * var(--bb-fs, 1));
+  font-size: calc(16px * var(--bb-fs, 1));
   font-weight: 400;
-  line-height: 1.45;
+  line-height: 1.5;
   color: rgba(242, 244, 247, 0.92);
 }
 .bbs-k-body::-webkit-scrollbar { width: 5px; }
@@ -754,28 +781,28 @@ def render_study_overlay_css() -> str:
   display: flex;
   align-items: baseline;
   gap: 10px;
-  margin-bottom: 11px;
+  margin-bottom: 12px;
   cursor: pointer;
 }
 .bbs-col-en {
   display: inline-block;
-  font-size: calc(17px * var(--bb-fs, 1));
-  line-height: 1.14;
+  font-size: calc(16.5px * var(--bb-fs, 1));
+  line-height: 1.3;
   color: rgba(244, 245, 248, 0.95);
-  border-bottom: 1px dashed rgba(255, 255, 255, 0.30);
-  padding-bottom: 1px;
-  transition: color 140ms ease, border-color 140ms ease;
+  border-bottom: none;
+  padding-bottom: 0;
+  transition: color 140ms ease;
 }
-.bbs-col-row:hover .bbs-col-en { color: #ffffff; border-bottom-color: rgba(255, 255, 255, 0.56); }
+.bbs-col-row:hover .bbs-col-en { color: #ffffff; }
 .bbs-col-cn {
-  color: rgba(240, 242, 246, 0.86);
-  font-size: calc(16px * var(--bb-fs, 1));
-  line-height: 1.25;
+  color: rgba(240, 242, 246, 0.80);
+  font-size: calc(15.5px * var(--bb-fs, 1));
+  line-height: 1.3;
 }
 .bbs-deriv-row {
   margin-bottom: 9px;
-  font-size: calc(16.5px * var(--bb-fs, 1));
-  line-height: 1.45;
+  font-size: calc(16px * var(--bb-fs, 1));
+  line-height: 1.48;
   color: rgba(242, 244, 247, 0.92);
 }
 
@@ -795,18 +822,19 @@ def render_study_overlay_css() -> str:
 .bbs-syn-pop {
   position: fixed;
   z-index: 80;
-  width: 280px;
-  max-width: 82vw;
-  background: #252942;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  width: 286px;
+  max-width: 84vw;
+  background: #242938;
+  border: 1px solid rgba(255, 255, 255, 0.10);
   border-radius: 10px;
   padding: 14px 16px 13px 16px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
   color: #eceef1;
   text-align: left;
+  animation: bbsExRise 140ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .bbs-syn-pop-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.bbs-syn-pop-word { font-size: 17px; font-weight: 700; color: #f5a623; }
+.bbs-syn-pop-word { font-size: 17px; font-weight: 700; color: #f08b55; cursor: pointer; }
 .bbs-syn-pop-star {
   background: transparent !important; border: none !important; box-shadow: none !important;
   color: rgba(236, 238, 241, 0.62) !important; font-size: 16px !important;
@@ -814,23 +842,44 @@ def render_study_overlay_css() -> str:
 }
 .bbs-syn-pop-star.on { color: #f5a623 !important; }
 .bbs-syn-pop-phon {
-  margin-top: 5px; display: inline-flex; align-items: center; gap: 6px;
-  cursor: pointer; font-size: 12.5px; color: rgba(236, 238, 241, 0.62);
+  margin-top: 6px; display: inline-flex; align-items: center; gap: 6px;
+  cursor: pointer; font-size: 12.5px; color: rgba(236, 238, 241, 0.68);
 }
 .bbs-syn-pop-defs {
-  margin-top: 9px; font-size: 12.5px; line-height: 1.55; color: rgba(236, 238, 241, 0.86);
+  margin-top: 10px; font-size: 12.5px; line-height: 1.58; color: rgba(236, 238, 241, 0.88);
   display: flex; flex-direction: column; gap: 3px;
 }
 .bbs-syn-pop-extra {
   margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 12px; line-height: 1.5; color: rgba(236, 238, 241, 0.72);
 }
-.bbs-syn-pop-foot { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.bbs-syn-pop-foot { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .bbs-syn-pop-link {
   background: transparent !important; border: none !important; padding: 0 !important; margin: 0 !important;
-  box-shadow: none !important; color: rgba(236, 238, 241, 0.56) !important; font-size: 11.5px !important; cursor: pointer;
+  box-shadow: none !important; color: rgba(236, 238, 241, 0.56) !important; font-size: 12px !important; cursor: pointer;
 }
 .bbs-syn-pop-link:hover { color: #ffffff !important; }
+
+/* Overflow "..." menu popover in top bar */
+.bbs-more-wrap { position: relative; display: inline-flex; align-items: center; }
+.bbs-more-pop {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 75;
+  min-width: 174px; padding: 6px; border-radius: 10px;
+  background: rgba(30, 35, 48, 0.96); border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+  display: flex; flex-direction: column; gap: 2px;
+}
+.bbs-more-pop.hidden { display: none !important; }
+.bbs-more-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; padding: 8px 10px !important; margin: 0 !important;
+  border: none !important; border-radius: 7px !important;
+  background: transparent !important; box-shadow: none !important;
+  color: rgba(242, 244, 247, 0.90) !important; font-size: 12.5px !important; font-weight: 400 !important;
+  cursor: pointer; text-align: left;
+}
+.bbs-more-item:hover { background: rgba(255, 255, 255, 0.09) !important; color: #ffffff !important; }
+.bbs-more-dot { font-size: 11px; color: #2fe0b2; font-weight: 600; }
 
 .bbs-note-callout {
   padding: 2px 0; border-radius: 0; background: transparent;
@@ -850,25 +899,34 @@ def render_study_overlay_css() -> str:
 
 /* Knowledge Card Footer Tabs (ZERO horizontal jumping — constant font-weight: 400!) */
 .bbs-k-footer {
-  margin-top: 6px; padding-top: 4px;
+  margin-top: 8px; padding-top: 4px;
   display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
 }
-.bbs-k-tabs { display: flex; align-items: center; gap: 4px; }
+.bbs-k-tabs { display: flex; align-items: center; gap: 5px; }
+.bbs-k-tools { display: inline-flex; align-items: center; gap: 6px; }
 .bbs-k-tab {
   display: inline-flex; align-items: center; gap: 4px;
-  padding: 2px 7px !important; margin: 0 !important; border-radius: 4px !important;
+  padding: 3px 8px !important; margin: 0 !important; border-radius: 6px !important;
   border: none !important; background: transparent !important; box-shadow: none !important;
-  color: rgba(236, 238, 241, 0.50) !important; font-size: 11.5px !important; font-weight: 400 !important;
+  color: rgba(236, 238, 241, 0.54) !important; font-size: 12px !important; font-weight: 400 !important;
   cursor: pointer; transition: background 140ms ease, color 140ms ease;
 }
-.bbs-k-tab:hover { color: rgba(255, 255, 255, 0.88) !important; }
-.bbs-k-tab.active { background: rgba(255, 255, 255, 0.18) !important; color: #f3f4f6 !important; font-weight: 400 !important; }
+.bbs-k-tab:hover { color: rgba(255, 255, 255, 0.90) !important; }
+.bbs-k-tab.active { background: rgba(255, 255, 255, 0.18) !important; color: #f3f4f6 !important; font-weight: 500 !important; }
+.bbs-k-tool-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 24px; padding: 0 8px !important; margin: 0 !important; border-radius: 6px !important;
+  border: none !important; background: rgba(255, 255, 255, 0.10) !important; box-shadow: none !important;
+  color: rgba(236, 238, 241, 0.72) !important; font-size: 11px !important; font-weight: 500 !important;
+  cursor: pointer; transition: background 140ms ease, color 140ms ease;
+}
+.bbs-k-tool-pill:hover { background: rgba(255, 255, 255, 0.20) !important; color: #ffffff !important; }
 
-/* Bottom Action Bar — EXACT BuBei macOS Inset Hitboxes (12px side / 8px bottom margin, NO hover, :active flash only!) */
+/* Bottom Action Bar — Aligned with content column width matching BuBeiDanCi */
 .bbs-bottom {
   flex-shrink: 0;
   width: 100%;
-  padding: 0 12px 8px 12px;
+  padding: 0 12px 10px 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -882,24 +940,31 @@ def render_study_overlay_css() -> str:
   padding: 0 24px;
 }
 .bbs-actions-3 {
-  width: 100%;
+  width: min(680px, 84vw);
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: 6px;
+  gap: 8px;
   align-items: stretch;
 }
 .bbs-actions-2 {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
+  width: min(680px, 84vw);
+  display: flex;
   align-items: stretch;
+  justify-content: space-between;
+  gap: 12px;
+}
+.bbs-actions-2 .bbs-act {
+  width: auto;
+  min-width: 148px;
 }
 .bbs-actions-1 {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: stretch;
+  width: min(680px, 84vw);
+  display: flex;
+  justify-content: center;
+}
+.bbs-actions-1 .bbs-act {
+  width: auto;
+  min-width: 180px;
 }
 
 .bbs-act {
@@ -1346,24 +1411,56 @@ def render_study_overlay_css() -> str:
 }
 #bb-study-layer[data-tone="light"] .bbs-ctx-card,
 #bb-study-layer[data-tone="light"] .bbs-example-card,
-#bb-study-layer[data-tone="light"] .bbs-knowledge-card { background: rgba(255, 255, 255, 0.42); }
+#bb-study-layer[data-tone="light"] .bbs-knowledge-card {
+  background: rgba(255, 255, 255, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
 #bb-study-layer[data-tone="light"] .bbs-ctx-en,
 #bb-study-layer[data-tone="light"] .bbs-ex-en,
 #bb-study-layer[data-tone="light"] .bbs-def-line,
 #bb-study-layer[data-tone="light"] .bbs-col-en,
 #bb-study-layer[data-tone="light"] .bbs-deriv-row,
 #bb-study-layer[data-tone="light"] .bbs-k-body,
-#bb-study-layer[data-tone="light"] .bbs-note-callout { color: rgba(24, 27, 35, 0.90); }
+#bb-study-layer[data-tone="light"] .bbs-note-callout { color: #1a1d24; }
 #bb-study-layer[data-tone="light"] .bbs-ctx-en strong,
-#bb-study-layer[data-tone="light"] .bbs-ex-en strong { color: #111318; }
+#bb-study-layer[data-tone="light"] .bbs-ex-en strong { color: #0e1015; }
 #bb-study-layer[data-tone="light"] .bbs-ctx-cn,
 #bb-study-layer[data-tone="light"] .bbs-ex-cn,
 #bb-study-layer[data-tone="light"] .bbs-pos,
 #bb-study-layer[data-tone="light"] .bbs-col-cn,
-#bb-study-layer[data-tone="light"] .bbs-sum-item-exp { color: rgba(24, 27, 35, 0.68); }
-#bb-study-layer[data-tone="light"] .bbs-meaning-txt,
-#bb-study-layer[data-tone="light"] .bbs-col-en { border-bottom-color: rgba(24, 27, 35, 0.26); }
-#bb-study-layer[data-tone="light"] .bbs-col-row:hover .bbs-col-en { color: #111318; border-bottom-color: rgba(24, 27, 35, 0.56); }
+#bb-study-layer[data-tone="light"] .bbs-sum-item-exp { color: rgba(24, 27, 35, 0.72); }
+#bb-study-layer[data-tone="light"] .bbs-col-row:hover .bbs-col-en { color: #0e1015; }
+#bb-study-layer[data-tone="light"] .bbs-tap-word:hover { background: rgba(24, 27, 35, 0.08); }
+#bb-study-layer[data-tone="light"] .bbs-syn-pop {
+  background: #ffffff;
+  border: 1px solid rgba(17, 19, 24, 0.06);
+  box-shadow: 0 12px 32px rgba(18, 22, 35, 0.14);
+  color: #1f232c;
+}
+#bb-study-layer[data-tone="light"] .bbs-syn-pop-word { color: #e67e45; }
+#bb-study-layer[data-tone="light"] .bbs-syn-pop-star { color: rgba(24, 27, 35, 0.45) !important; }
+#bb-study-layer[data-tone="light"] .bbs-syn-pop-star.on { color: #e67e45 !important; }
+#bb-study-layer[data-tone="light"] .bbs-syn-pop-phon { color: rgba(24, 27, 35, 0.64); }
+#bb-study-layer[data-tone="light"] .bbs-syn-pop-defs { color: #2f343f; }
+#bb-study-layer[data-tone="light"] .bbs-syn-pop-extra { border-top-color: rgba(24, 27, 35, 0.08); color: rgba(24, 27, 35, 0.70); }
+#bb-study-layer[data-tone="light"] .bbs-syn-pop-link { color: rgba(24, 27, 35, 0.56) !important; }
+#bb-study-layer[data-tone="light"] .bbs-syn-pop-link:hover { color: #111318 !important; }
+#bb-study-layer[data-tone="light"] .bbs-more-pop {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(17, 19, 24, 0.08);
+  box-shadow: 0 12px 32px rgba(18, 22, 35, 0.16);
+}
+#bb-study-layer[data-tone="light"] .bbs-more-item { color: #1c2028 !important; }
+#bb-study-layer[data-tone="light"] .bbs-more-item:hover { background: rgba(17, 19, 24, 0.06) !important; color: #0e1015 !important; }
+#bb-study-layer[data-tone="light"] .bbs-more-dot { color: #059669; }
+#bb-study-layer[data-tone="light"] .bbs-k-tool-pill {
+  background: rgba(255, 255, 255, 0.48) !important;
+  color: rgba(24, 27, 35, 0.72) !important;
+}
+#bb-study-layer[data-tone="light"] .bbs-k-tool-pill:hover {
+  background: rgba(255, 255, 255, 0.72) !important;
+  color: #111318 !important;
+}
 #bb-study-layer[data-tone="light"] .bbs-ex-audio,
 #bb-study-layer[data-tone="light"] .bbs-hint-bulb-btn,
 #bb-study-layer[data-tone="light"] .bbs-gate-skip-btn,
@@ -1383,10 +1480,10 @@ def render_study_overlay_css() -> str:
   background: rgba(255, 255, 255, 0.64) !important;
   color: #111318 !important;
 }
-#bb-study-layer[data-tone="light"] .bbs-k-tab { color: rgba(24, 27, 35, 0.52) !important; }
+#bb-study-layer[data-tone="light"] .bbs-k-tab { color: rgba(24, 27, 35, 0.54) !important; }
 #bb-study-layer[data-tone="light"] .bbs-k-tab:hover { color: #111318 !important; }
 #bb-study-layer[data-tone="light"] .bbs-k-tab.active {
-  background: rgba(24, 27, 35, 0.10) !important;
+  background: rgba(255, 255, 255, 0.58) !important;
   color: #111318 !important;
 }
 #bb-study-layer[data-tone="light"] .bbs-k-body::-webkit-scrollbar-thumb,
@@ -1525,6 +1622,26 @@ def render_study_overlay_js() -> str:
       <line x1="12.5" y1="15.5" x2="17" y2="15.5"/>
     </svg>`;
 
+  const UNDO_SVG = `
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 14L4 9l5-5"/>
+      <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
+    </svg>`;
+
+  const DICT_BOOK_SVG = `
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+      <line x1="8" y1="9" x2="16" y2="9"/>
+      <line x1="8" y1="13" x2="13" y2="13"/>
+    </svg>`;
+
+  const MORE_DOTS_SVG = `
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+      <circle cx="5.5" cy="12" r="1.7"/>
+      <circle cx="12" cy="12" r="1.7"/>
+      <circle cx="18.5" cy="12" r="1.7"/>
+    </svg>`;
+
   function esc(s) {
     return String(s || '')
       .replace(/&/g, '&amp;')
@@ -1534,6 +1651,21 @@ def render_study_overlay_js() -> str:
   }
   function fmtBold(s) {
     return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  }
+  function fmtClickableEn(raw, allowBold) {
+    const str = String(raw || '');
+    const wrapWords = (seg) => esc(seg).replace(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g, (m) => {
+      const clean = m.replace(/’/g, "'");
+      return `<span class="bbs-tap-word" data-w="${esc(clean)}" onclick="window._bbStudy.openWordPop(event, this.dataset.w, this)">${m}</span>`;
+    });
+    if (!allowBold) return wrapWords(str);
+    const parts = str.split(/(\*\*[^*]+\*\*)/g);
+    return parts.map(part => {
+      if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+        return `<strong>${wrapWords(part.slice(2, -2))}</strong>`;
+      }
+      return wrapWords(part);
+    }).join('');
   }
   function fmtSyl(s) {
     return esc(s || '').replace(/·/g, '<span class="syl-dot">·</span>');
@@ -1627,14 +1759,19 @@ def render_study_overlay_js() -> str:
     const pop = document.getElementById('bbs-syn-pop');
     if (pop) pop.classList.add('hidden');
     document.querySelectorAll('.bbs-syn-word.selected').forEach(el => el.classList.remove('selected'));
+    document.querySelectorAll('.bbs-tap-word.active').forEach(el => el.classList.remove('active'));
     pendingSynWord = '';
   }
 
   let synPopJustDismissed = false;
   document.addEventListener('mousedown', function(e) {
+    const more = document.getElementById('bbs-more-pop');
+    if (more && !more.classList.contains('hidden') && !more.contains(e.target) && !e.target.closest('.bbs-more-wrap')) {
+      more.classList.add('hidden');
+    }
     const pop = document.getElementById('bbs-syn-pop');
     if (!pop || pop.classList.contains('hidden')) return;
-    if (!pop.contains(e.target) && !e.target.closest('.bbs-syn-word')) {
+    if (!pop.contains(e.target) && !e.target.closest('.bbs-syn-word') && !e.target.closest('.bbs-tap-word')) {
       synPopJustDismissed = true;
       hideSynPop();
       setTimeout(() => { synPopJustDismissed = false; }, 300);
@@ -1698,7 +1835,8 @@ def render_study_overlay_js() -> str:
         const maxTrim = Math.min(0.75, buffer.duration * 0.45);
         // Back off 10ms before first audible sample so sharp consonants (s/t/p) never clip!
         const trimStart = Math.max(0, Math.min(maxTrim, rawLead - 0.010));
-        const trimEnd = Math.min(buffer.duration, (last / sr) + 0.055);
+        // Keep generous 140ms tail cushion so final consonants never cut short!
+        const trimEnd = Math.min(buffer.duration, (last / sr) + 0.14);
         const playDur = Math.max(0.08, trimEnd - trimStart);
         return { buffer, trimStart, playDur };
       } catch (_) {
@@ -1768,7 +1906,9 @@ def render_study_overlay_js() -> str:
     function startDecoded(entry, myToken, onDone) {
       if (myToken !== playToken) return false;
       const ac = ensureCtx();
-      if (!ac || !entry || !entry.buffer) return false;
+      // CRITICAL: Never silently start Web Audio while AudioContext is suspended (causes muted 4-choice quiz!).
+      // Fall through immediately to native pre-trimmed AVAudioPlayer instead!
+      if (!ac || ac.state !== 'running' || !entry || !entry.buffer) return false;
       try {
         const src = ac.createBufferSource();
         src.buffer = entry.buffer;
@@ -2316,8 +2456,14 @@ def render_study_overlay_js() -> str:
     if (opts.rightHtml !== undefined) {
       rightHtml = opts.rightHtml;
     } else if (card) {
+      const hasPrev = !!(session && session.visitedHistory && session.visitedHistory.length > 0 && !session.revisitItem);
+      const autoOn = !!(session && session.prefs && session.prefs.auto_audio !== false);
+      const exOn = !!(session && session.prefs && session.prefs.auto_example_audio);
       rightHtml = `
         <div class="bbs-tools">
+          <button id="bbs-undo-btn" class="bbs-tool-btn" style="${hasPrev ? '' : 'opacity:.38;'}" onclick="window._bbStudy.revisitPrevCard()" title="回顾上一词 (⌥ Space)">
+            ${UNDO_SVG}<span class="bbs-kbd">⌥ Space</span>
+          </button>
           <button id="bbs-star-btn" class="bbs-tool-btn ${starOn ? 'active' : ''}" onclick="window._bbStudy.toggleStar()" title="收藏到生词本 (C)">
             <span>${starOn ? '★' : '☆'}</span><span class="bbs-kbd">C</span>
           </button>
@@ -2327,6 +2473,25 @@ def render_study_overlay_js() -> str:
           <button class="bbs-tool-btn" onclick="window._bbStudy.markMastered()" title="标熟，后续不再出现 (Del)">
             <span>熟</span><span class="bbs-kbd">Del</span>
           </button>
+          <div class="bbs-more-wrap">
+            <button id="bbs-more-btn" class="bbs-tool-btn" onclick="window._bbStudy.toggleMoreMenu(event)" title="更多设置">
+              ${MORE_DOTS_SVG}
+            </button>
+            <div id="bbs-more-pop" class="bbs-more-pop hidden" onclick="event.stopPropagation()">
+              <button class="bbs-more-item" onclick="window._bbStudy.quickTogglePref('auto_audio')">
+                <span>自动发音</span><span class="bbs-more-dot">${autoOn ? '开' : '关'}</span>
+              </button>
+              <button class="bbs-more-item" onclick="window._bbStudy.quickTogglePref('auto_example_audio')">
+                <span>例句自动发音</span><span class="bbs-more-dot">${exOn ? '开' : '关'}</span>
+              </button>
+              <button class="bbs-more-item" onclick="window._bbStudy.openCurrentWordDict()">
+                <span>柯林斯详解 (D)</span><span style="opacity:.5;">›</span>
+              </button>
+              <button class="bbs-more-item" onclick="window._bbStudy.goPrefsFromTip()">
+                <span>学习偏好与壁纸</span><span style="opacity:.5;">›</span>
+              </button>
+            </div>
+          </div>
         </div>`;
     }
 
@@ -2383,7 +2548,7 @@ def render_study_overlay_js() -> str:
       if (card.collocations && card.collocations.length) {
         return card.collocations.map(pair => `
           <div class="bbs-col-row" data-sp="${esc(pair[0])}" onclick="window._bbStudy.speakText(this.dataset.sp)">
-            <span class="bbs-col-en">${esc(pair[0])}</span>
+            <span class="bbs-col-en">${fmtClickableEn(pair[0], false)}</span>
             <span class="bbs-col-cn">${esc(pair[1])}</span>
           </div>`).join('');
       }
@@ -2391,7 +2556,7 @@ def render_study_overlay_js() -> str:
     }
     if (t === 'deriv') {
       if (card.derivatives && card.derivatives.length) {
-        return card.derivatives.map(d => `<div class="bbs-deriv-row">${esc(d)}</div>`).join('');
+        return card.derivatives.map(d => `<div class="bbs-deriv-row">${fmtClickableEn(d, false)}</div>`).join('');
       }
       return '<div style="color:rgba(236,238,241,.42);font-size:15px;">该词暂无常见派生词</div>';
     }
@@ -2453,11 +2618,12 @@ def render_study_overlay_js() -> str:
       return;
     }
 
-    const item = currentItem();
+    const item = session.revisitItem || currentItem();
     if (!item) {
       enterPostRound();
       return;
     }
+    const isRevisit = !!session.revisitItem;
     const c = item.card;
     const progressTxt = `${session.doneCount}/${session.totalCount}`;
     const topHtml = renderTopBar(progressTxt, c);
@@ -2570,7 +2736,7 @@ def render_study_overlay_js() -> str:
         : `${c.pos ? c.pos + ' ' : ''}${(c.meaning || '').slice(0, 6)}…`;
       const ctxCardHtml = hasEx ? `
         <div class="bbs-ctx-card">
-          <div class="bbs-ctx-en">${fmtBold(c.example_en)}</div>
+          <div class="bbs-ctx-en"><span class="bbs-ex-mark">◂</span>${fmtClickableEn(c.example_en, true)}</div>
           ${session.ctxHintShown && c.example_cn ? `<div class="bbs-ctx-cn">${esc(c.example_cn)}</div>` : ''}
         </div>` : (session.ctxHintShown ? `
         <div class="bbs-ctx-card">
@@ -2730,14 +2896,14 @@ def render_study_overlay_js() -> str:
 
     const exHtml = c.example_en ? `
       <div class="bbs-example-card ${exRiseCls}">
-        <div class="bbs-ex-en">${fmtBold(c.example_en)}</div>
+        <div class="bbs-ex-en"><span class="bbs-ex-mark">◂</span>${fmtClickableEn(c.example_en, true)}</div>
         <div class="bbs-ex-cn">${esc(c.example_cn)}</div>
         <button class="bbs-ex-audio" onclick="window._bbStudy.speakExample()" title="朗读例句 (S)">${EX_SUBTITLE_SVG}<span>S</span></button>
       </div>` : '';
 
-    const isLastGraduation = (item.pendingCommit && session.queue.length === 1);
-    const nextLbl = isLastGraduation ? '继续' : '下一词';
-    const showForgotRecovery = (session.revealAction === 'know' || session.revealAction === 'fuzzy');
+    const isLastGraduation = (!isRevisit && item.pendingCommit && session.queue.length === 1);
+    const nextLbl = isRevisit ? '返回当前词' : (isLastGraduation ? '继续' : '下一词');
+    const showForgotRecovery = (!isRevisit && (session.revealAction === 'know' || session.revealAction === 'fuzzy'));
 
     const bottomHtml = showForgotRecovery ? `
       <div class="bbs-bottom">
@@ -2781,9 +2947,13 @@ def render_study_overlay_js() -> str:
             <div class="bbs-k-footer">
               <div class="bbs-k-tabs">
                 ${tabBtns}
-                <span class="bbs-kbd" style="margin-left:3px;">J / K</span>
+                <span class="bbs-kbd" style="margin-left:3px;">J</span>
+                <span class="bbs-kbd">K</span>
               </div>
-              <button class="bbs-k-tab" onclick="window._bbStudy.openNoteEdit()" title="编辑笔记 (N)">${NOTE_PEN_SVG}<span class="bbs-kbd">N</span></button>
+              <div class="bbs-k-tools">
+                <button class="bbs-k-tool-pill" onclick="window._bbStudy.openNoteEdit()" title="编辑笔记 (N)">${NOTE_PEN_SVG}<span>N</span></button>
+                <button class="bbs-k-tool-pill" onclick="window._bbStudy.openCurrentWordDict()" title="柯林斯详细释义 (D)">${DICT_BOOK_SVG}<span>D</span></button>
+              </div>
             </div>
           </div>
         </div>
@@ -3251,29 +3421,21 @@ def render_study_overlay_js() -> str:
       ? detail.defs
       : (detail && detail.meaning ? [detail.meaning] : ['正在查询权威释义...']);
     const accentHtml = ((session && session.prefs.accent === 'us') ? '美' : '英') + AUDIO_WAVE_SVG;
-    const defsHtml = defs.slice(0, expanded ? 5 : 3).map(line => `<div>${esc(line)}</div>`).join('');
-    const extraHtml = (expanded && detail && (detail.example_en || (detail.collocations && detail.collocations.length))) ? `
-      <div class="bbs-syn-pop-extra">
-        ${detail.example_en ? `<div>${fmtBold(detail.example_en)}</div><div style="opacity:.7;margin-top:2px;">${esc(detail.example_cn)}</div>` : ''}
-        ${detail.collocations && detail.collocations.length ? `<div style="margin-top:6px;">搭配：${detail.collocations.slice(0, 2).map(p => esc(p[0]) + ' ' + esc(p[1])).join(' · ')}</div>` : ''}
-      </div>` : '';
+    const defsHtml = defs.slice(0, expanded ? 5 : 4).map(line => `<div>${esc(line)}</div>`).join('');
 
     pop.dataset.detail = JSON.stringify(detail || { word });
     pop.innerHTML = `
       <div class="bbs-syn-pop-top">
-        <span class="bbs-syn-pop-word">${esc(word)}</span>
+        <span class="bbs-syn-pop-word" onclick="window._bbStudy.speakText(${JSON.stringify(word)})" title="点击发音">${esc(word)}</span>
         <button class="bbs-syn-pop-star" onclick="window._bbStudy.addSynWord(${JSON.stringify(word)})" title="加入当前词书并收藏">☆</button>
       </div>
-      <div class="bbs-syn-pop-phon" onclick="window._bbStudy.speakText(${JSON.stringify(word)})">
+      <div class="bbs-syn-pop-phon" onclick="window._bbStudy.speakText(${JSON.stringify(word)})" title="点击发音">
         <span class="bbs-accent-pill" style="height:18px;font-size:10.5px;">${accentHtml}</span>
         <span>${esc(ipa)}</span>
       </div>
       <div class="bbs-syn-pop-defs">${defsHtml}</div>
-      ${extraHtml}
       <div class="bbs-syn-pop-foot">
-        ${expanded
-          ? `<button class="bbs-syn-pop-link" onclick="window._bbStudy.addSynWord(${JSON.stringify(word)})">+ 加入当前词书</button>`
-          : `<button class="bbs-syn-pop-link" onclick="window._bbStudy.expandSynPop()">查看详细释义 ›</button>`}
+        <button class="bbs-syn-pop-link" onclick="window._bbStudy.openWordFullDetail(${JSON.stringify(word)})">查看详细释义 ›</button>
       </div>`;
   }
 
@@ -3362,6 +3524,9 @@ def render_study_overlay_js() -> str:
       cardStartTs: Date.now(),
       _screenEnteredAt: Date.now(),
       _phaseEnteredAt: Date.now(),
+      visitedHistory: [],
+      revisitItem: null,
+      _savedPhase: '',
       spelling: null,
     };
 
@@ -3511,19 +3676,19 @@ def render_study_overlay_js() -> str:
       return !!(session && layer && !layer.classList.contains('hidden'));
     },
     speakWord() {
-      const it = currentItem();
+      const it = (session && session.revisitItem) || currentItem();
       if (it) speak(it.card.speak || it.card.word, it.card.word_audio_url);
     },
     speakExample() {
-      const it = currentItem();
+      const it = (session && session.revisitItem) || currentItem();
       if (it && it.card.example_en) speak(it.card.example_en, it.card.ex_audio_url);
     },
     speakText(txt) { speak(txt); },
 
-    // Click word once -> show syllable dots + speak; click again -> hide syllable dots + speak!
+    // Default un-dotted: click word -> expand syllables & speak; click again -> collapse WITHOUT speaking!
     toggleSyllables() {
       if (!session) return;
-      const it = currentItem();
+      const it = session.revisitItem || currentItem();
       if (!it) return;
       session.showSyllables = !session.showSyllables;
       const wEl = document.getElementById('bbs-word-text');
@@ -3532,7 +3697,9 @@ def render_study_overlay_js() -> str:
           ? fmtSyl(it.card.syllables || it.card.word)
           : esc(it.card.word);
       }
-      speak(it.card.speak || it.card.word, it.card.word_audio_url);
+      if (session.showSyllables) {
+        speak(it.card.speak || it.card.word, it.card.word_audio_url);
+      }
     },
 
     dismissDotsTip(ev) {
@@ -3706,8 +3873,8 @@ def render_study_overlay_js() -> str:
           pinQuizReveal();
           return;
         }
-        // 3) Already pinned: after brief debounce, clicking revealed word cards pronounces them (never advances!)
-        if (Date.now() - (session._quizPinTs || 0) < 360) return;
+        // 3) Already pinned: clicking revealed word cards pronounces them immediately (never advances!)
+        if (Date.now() - (session._quizPinTs || 0) < 120) return;
         const isRevealedCard = opt.isCorrect || (session.phase === 'quiz_wrong' && idx === session.wrongQuizIdx);
         if (isRevealedCard && opt.word) {
           speak(opt.word);
@@ -3846,28 +4013,104 @@ def render_study_overlay_js() -> str:
 
     nextFromDetail() {
       if (!session || session.phase !== 'detail') return;
+      hideSynPop();
+      if (session.revisitItem) {
+        session.revisitItem = null;
+        session.phase = session._savedPhase || 'recall';
+        session._savedPhase = '';
+        session.showSyllables = false;
+        markPhaseEnter();
+        renderStage();
+        return;
+      }
       const it = currentItem();
       if (!it) return;
+      if (!session.visitedHistory) session.visitedHistory = [];
+      session.visitedHistory.push({ card: it.card, streak: it.streak, reviewStage: it.reviewStage, pendingCommit: it.pendingCommit });
+      if (session.visitedHistory.length > 30) session.visitedHistory.shift();
       finalizeDetailOrWrongItem(it);
       startCurrentCard();
     },
+    revisitPrevCard() {
+      if (!session || session.screen !== 'card') return;
+      if (session.revisitItem) {
+        api.nextFromDetail();
+        return;
+      }
+      if (!session.visitedHistory || !session.visitedHistory.length) {
+        if (window.bbToast) window.bbToast('已是本轮第一个词');
+        return;
+      }
+      hideSynPop();
+      clearTimeout(rightQuizTimer);
+      session._savedPhase = session.phase;
+      session.revisitItem = session.visitedHistory[session.visitedHistory.length - 1];
+      session.phase = 'detail';
+      session.showSyllables = false;
+      markPhaseEnter();
+      renderStage();
+      if (session.revisitItem && session.revisitItem.card) {
+        speak(session.revisitItem.card.speak || session.revisitItem.card.word, session.revisitItem.card.word_audio_url);
+      }
+    },
+    toggleMoreMenu(ev) {
+      if (ev) ev.stopPropagation();
+      const pop = document.getElementById('bbs-more-pop');
+      if (pop) pop.classList.toggle('hidden');
+    },
+    quickTogglePref(key) {
+      if (!session || !session.prefs) return;
+      if (key === 'auto_audio') {
+        const nextVal = !(session.prefs.auto_audio !== false);
+        session.prefs.auto_audio = nextVal;
+        pycmd('bubei:toggle_auto_audio:' + (nextVal ? '1' : '0'));
+        if (window.bbToast) window.bbToast(nextVal ? '已开启自动发音' : '已关闭自动发音');
+      } else if (key === 'auto_example_audio') {
+        const nextVal = !session.prefs.auto_example_audio;
+        session.prefs.auto_example_audio = nextVal;
+        pycmd('bubei:toggle_auto_example_audio:' + (nextVal ? '1' : '0'));
+        if (window.bbToast) window.bbToast(nextVal ? '已开启例句自动发音' : '已关闭例句自动发音');
+      }
+      renderStage();
+    },
+    openCurrentWordDict() {
+      if (!session) return;
+      const it = session.revisitItem || currentItem();
+      if (!it || !it.card) return;
+      const w = String(it.card.word || '').split('=')[0].trim();
+      hideSynPop();
+      document.getElementById('bbs-more-pop')?.classList.add('hidden');
+      if (w && window.bbOpenSearchWithWord) window.bbOpenSearchWithWord(w);
+    },
+    openWordFullDetail(word) {
+      hideSynPop();
+      if (word && window.bbOpenSearchWithWord) {
+        window.bbOpenSearchWithWord(word);
+      }
+    },
 
-    // ---- Synonyms Popover ----
-    openSynPop(ev, word, el) {
+    // ---- Universal Word Lookup Popover (Click any word in example / collocation / synonym!) ----
+    openWordPop(ev, word, el) {
       if (ev) ev.stopPropagation();
       const pop = document.getElementById('bbs-syn-pop');
-      if (!pop || !el) return;
+      if (!pop || !el || !word) return;
       document.querySelectorAll('.bbs-syn-word.selected').forEach(x => x.classList.remove('selected'));
-      el.classList.add('selected');
+      document.querySelectorAll('.bbs-tap-word.active').forEach(x => x.classList.remove('active'));
+      if (el.classList.contains('bbs-tap-word')) el.classList.add('active');
+      else el.classList.add('selected');
       pendingSynWord = word;
 
+      const layerEl = document.getElementById('bb-study-layer');
+      const lRect = layerEl ? layerEl.getBoundingClientRect() : { left: 0, top: 0 };
       const rect = el.getBoundingClientRect();
-      const popW = 280;
-      let left = rect.left - 24;
-      if (left + popW > window.innerWidth - 16) left = window.innerWidth - popW - 16;
+      const popW = 286;
+      const viewW = layerEl ? layerEl.clientWidth : window.innerWidth;
+      const viewH = layerEl ? layerEl.clientHeight : window.innerHeight;
+      let left = (rect.left - lRect.left) - 14;
+      if (left + popW > viewW - 16) left = viewW - popW - 16;
       if (left < 16) left = 16;
-      let top = rect.bottom + 8;
-      if (top + 200 > window.innerHeight - 16) top = Math.max(16, rect.top - 190);
+      let top = (rect.bottom - lRect.top) + 8;
+      if (top + 210 > viewH - 16) top = Math.max(16, (rect.top - lRect.top) - 196);
       pop.style.left = left + 'px';
       pop.style.top = top + 'px';
       pop.classList.remove('hidden');
@@ -3875,6 +4118,9 @@ def render_study_overlay_js() -> str:
       renderSynPopContent(pop, word, null, false);
       speak(word);
       pycmd('bubei:dict_detail:' + encodeURIComponent(JSON.stringify({ word, target: 'syn' })));
+    },
+    openSynPop(ev, word, el) {
+      api.openWordPop(ev, word, el);
     },
     expandSynPop() {
       const pop = document.getElementById('bbs-syn-pop');
@@ -4020,7 +4266,7 @@ def render_study_overlay_js() -> str:
         api.confirmQuitSpelling();
         return;
       }
-      stopAudio();
+      // Do NOT call stopAudio() here — let the previous spelling word finish speaking in full!
       if (pending.length === 1) {
         const onlyIdx = pending[0];
         const cur = sp.items[onlyIdx];
@@ -4388,15 +4634,29 @@ def render_study_overlay_js() -> str:
         return true;
       }
 
+      if (e.altKey && e.code === 'Space') {
+        e.preventDefault();
+        if (!e.repeat) api.revisitPrevCard();
+        return true;
+      }
       if (e.metaKey || e.ctrlKey || e.altKey) return false;
       if (e.repeat) { e.preventDefault(); return true; }
       const k = e.key.toLowerCase();
 
       if (e.key === 'Escape') {
         e.preventDefault();
+        const more = document.getElementById('bbs-more-pop');
+        if (more && !more.classList.contains('hidden')) {
+          more.classList.add('hidden');
+          return true;
+        }
         const pop = document.getElementById('bbs-syn-pop');
         if (pop && !pop.classList.contains('hidden')) {
           hideSynPop();
+          return true;
+        }
+        if (session.revisitItem) {
+          api.nextFromDetail();
           return true;
         }
         api.exitToHome();
@@ -4407,6 +4667,7 @@ def render_study_overlay_js() -> str:
       if (k === 'v' && session.phase !== 'cn_to_en') { e.preventDefault(); api.speakWord(); return true; }
       if (k === 'c') { e.preventDefault(); api.toggleStar(); return true; }
       if (k === 'f') { e.preventDefault(); api.toggleInlineSpell(); return true; }
+      if (k === 'd' && (session.phase === 'detail' || isQuizRevealPhase(session.phase))) { e.preventDefault(); api.openCurrentWordDict(); return true; }
       if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); if (!isPhaseCooling(380)) api.markMastered(); return true; }
 
       if (session.phase === 'quiz') {
@@ -4478,25 +4739,39 @@ def render_study_overlay_js() -> str:
     },
   };
 
-  // Study & Review blank-area click -> immediately pronounce the current word!
+  // Study & Review click handler:
+  // 1) Clicking any English word token (.bbs-tap-word) opens floating lookup card!
+  // 2) Clicking blank area outside interactive controls immediately pronounces current word!
   document.addEventListener('click', function(e) {
     if (!api.isOpen() || !session) return;
     if (session.screen !== 'card') return;
     if (session.editingNote || session.quickNoteOpen || session.inlineSpellOpen) return;
-    if (session.phase === 'cn_to_en') return;
     const sd = document.getElementById('bb-search-drawer');
     if (sd && !sd.classList.contains('hidden')) return;
-    if (synPopJustDismissed) { synPopJustDismissed = false; return; }
     const stage = document.getElementById('bbs-stage');
     if (!stage || !stage.contains(e.target)) return;
+
+    const tapWord = e.target.closest('.bbs-tap-word');
+    if (tapWord && tapWord.dataset.w) {
+      try {
+        const sel = window.getSelection();
+        if (sel && sel.toString().trim().length > 0) return;
+      } catch (_) {}
+      e.stopPropagation();
+      api.openWordPop(e, tapWord.dataset.w, tapWord);
+      return;
+    }
+
+    if (session.phase === 'cn_to_en') return;
+    if (synPopJustDismissed) { synPopJustDismissed = false; return; }
     try {
       const sel = window.getSelection();
       if (sel && sel.toString().trim().length > 0) return;
     } catch (_) {}
     if (e.target.closest(
       'button, a, input, textarea, select, [onclick], ' +
-      '.bbs-choice, .bbs-word, .bbs-phonetic-row, .bbs-col-row, .bbs-syn-word, ' +
-      '.bbs-syn-pop, .bbs-k-tab, .bbs-modal-card, .bbs-dots-tip, .bbs-inline-spell'
+      '.bbs-tap-word, .bbs-choice, .bbs-word, .bbs-phonetic-row, .bbs-col-row, .bbs-syn-word, ' +
+      '.bbs-syn-pop, .bbs-more-wrap, .bbs-more-pop, .bbs-k-tab, .bbs-k-tool-pill, .bbs-modal-card, .bbs-dots-tip, .bbs-inline-spell'
     )) {
       return;
     }

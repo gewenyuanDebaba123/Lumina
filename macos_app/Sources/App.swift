@@ -146,8 +146,26 @@ final class WallpaperBlurCache {
 
     private let lock = NSLock()
     private var cache: [String: (data: Data, isLight: Bool)] = [:]
+    private var catalogToneByFile: [String: Bool]? = nil
     private let ciContext = CIContext(options: [.useSoftwareRenderer: false])
     private let srgb = CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB()
+
+    private func explicitToneLocked(forFilename safeName: String) -> Bool? {
+        if catalogToneByFile == nil {
+            var map: [String: Bool] = [:]
+            if let url = LuminaDB.resourceURL("wallpapers/wallpapers.json"),
+               let data = try? Data(contentsOf: url),
+               let arr = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] {
+                for item in arr {
+                    if let f = item["file"] as? String, let t = item["tone"] as? String {
+                        map[(f as NSString).lastPathComponent] = (t == "light")
+                    }
+                }
+            }
+            catalogToneByFile = map
+        }
+        return catalogToneByFile?[safeName]
+    }
 
     func isLight(forFilename name: String) -> Bool {
         return entry(forFilename: name)?.isLight ?? false
@@ -162,6 +180,7 @@ final class WallpaperBlurCache {
             lock.unlock()
             return hit
         }
+        let overrideTone = explicitToneLocked(forFilename: safeName)
         lock.unlock()
 
         guard let fileURL = LuminaDB.resourceURL("wallpapers/\(safeName)"),
@@ -170,7 +189,7 @@ final class WallpaperBlurCache {
             return nil
         }
 
-        let isLight = computeIsLight(srcImage)
+        let isLight = overrideTone ?? computeIsLight(srcImage)
         guard let pngData = renderBlurredPNG(srcImage, isLight: isLight) else {
             return nil
         }
@@ -214,7 +233,7 @@ final class WallpaperBlurCache {
             let b = Double(pixels[off + 2])
             sumY += 0.299 * r + 0.587 * g + 0.114 * b
         }
-        return (sumY / Double(max(1, count))) >= 156.0
+        return (sumY / Double(max(1, count))) >= 138.0
     }
 
     private func renderBlurredPNG(_ image: CGImage, isLight: Bool) -> Data? {
@@ -244,8 +263,8 @@ final class WallpaperBlurCache {
             .clampedToExtent()
             .applyingGaussianBlur(sigma: 32.0)
             .applyingFilter("CIColorControls", parameters: [
-                kCIInputSaturationKey: isLight ? 1.32 : 1.28,
-                kCIInputBrightnessKey: isLight ? 0.08 : -0.14
+                kCIInputSaturationKey: isLight ? 1.36 : 1.30,
+                kCIInputBrightnessKey: isLight ? 0.08 : -0.10
             ])
             .cropped(to: extent)
 
@@ -269,9 +288,9 @@ final class WallpaperBlurCache {
         outCtx.interpolationQuality = .high
         outCtx.draw(blurredCG, in: CGRect(x: 0, y: 0, width: ow, height: oh))
         if isLight {
-            outCtx.setFillColor(red: 1.0, green: 1.0, blue: 1.0, alpha: 0.18)
+            outCtx.setFillColor(red: 1.0, green: 250/255.0, blue: 248/255.0, alpha: 0.14)
         } else {
-            outCtx.setFillColor(red: 8/255.0, green: 12/255.0, blue: 20/255.0, alpha: 0.28)
+            outCtx.setFillColor(red: 8/255.0, green: 12/255.0, blue: 22/255.0, alpha: 0.22)
         }
         outCtx.fill(CGRect(x: 0, y: 0, width: ow, height: oh))
         guard let finalCG = outCtx.makeImage() else { return nil }
