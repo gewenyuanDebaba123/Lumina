@@ -129,25 +129,19 @@ def render_study_overlay_css() -> str:
   from { opacity: 0; transform: translateY(14px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-@keyframes bbsGateRise {
-  from { opacity: 0; transform: translate3d(0, 22px, 0); }
-  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+@keyframes bbsGateFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
-@keyframes bbsGateSealRise {
-  from { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.92); }
-  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+.bbs-gate-screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
-.bbs-gate-center.bbs-anim-screen .bbs-gold-seal-wrap {
-  animation: bbsGateSealRise 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.bbs-gate-center.bbs-anim-screen .bbs-gate-title {
-  animation: bbsGateRise 320ms cubic-bezier(0.22, 1, 0.36, 1) 45ms both;
-}
-.bbs-gate-center.bbs-anim-screen .bbs-gate-sub {
-  animation: bbsGateRise 300ms cubic-bezier(0.22, 1, 0.36, 1) 85ms both;
-}
-.bbs-gate-center.bbs-anim-screen .bbs-gate-btns {
-  animation: bbsGateRise 280ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+.bbs-gate-screen.bbs-anim-screen {
+  animation: bbsGateFadeIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .bbs-stage {
@@ -996,53 +990,71 @@ def render_study_overlay_css() -> str:
 .bbs-act.amber .bbs-act-bar { background: #f59e0b; }
 .bbs-act.coral .bbs-act-bar { background: #ef4444; }
 
-/* ---- SCREEN 1: Post-Recognition Spelling Gate ---- */
+/* ---- SCREEN 1: Post-Recognition Spelling Gate (BuBei Minimalist Wide-Pill Layout) ---- */
 .bbs-gate-skip-wrap { position: relative; display: inline-flex; align-items: center; }
 .bbs-gate-skip-btn {
-  display: inline-flex; align-items: center; gap: 6px; height: 30px;
-  padding: 0 12px !important; margin: 0 !important; border-radius: 8px !important;
-  border: none !important; background: rgba(255, 255, 255, 0.12) !important;
-  color: rgba(236, 238, 241, 0.86) !important; font-size: 13px !important;
+  display: inline-flex; align-items: center; gap: 6px; height: 32px;
+  padding: 0 13px !important; margin: 0 !important; border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: rgba(255, 255, 255, 0.13) !important;
+  color: rgba(236, 238, 241, 0.88) !important; font-size: 12.5px !important;
   font-weight: 400 !important; box-shadow: none !important; cursor: pointer;
   transition: background 150ms ease, color 150ms ease;
 }
-.bbs-gate-skip-btn:hover { background: rgba(255, 255, 255, 0.20) !important; color: #ffffff !important; }
-
-.bbs-skip-tip {
-  position: absolute; top: calc(100% + 12px); right: 0;
-  display: flex; align-items: flex-start; gap: 10px;
-  padding: 10px 12px 10px 14px; border-radius: 10px; background: #eceef1;
-  color: #1f2937; font-size: 12.5px; line-height: 1.55; white-space: nowrap;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36); z-index: 30;
-}
-.bbs-skip-tip::before {
-  content: ""; position: absolute; bottom: 100%; right: 18px;
-  border: 6px solid transparent; border-bottom-color: #eceef1;
-}
-.bbs-skip-tip-link {
-  color: #0f766e; font-weight: 600; cursor: pointer;
-  text-decoration: underline; text-underline-offset: 2px;
+.bbs-gate-skip-btn:hover { background: rgba(255, 255, 255, 0.22) !important; color: #ffffff !important; }
+.bbs-gate-skip-kbd {
+  font-size: 11px; font-weight: 400; opacity: 0.62; letter-spacing: 0.01em;
 }
 
 .bbs-gate-center {
   flex: 1; display: flex; flex-direction: column; align-items: center;
-  justify-content: center; padding: 0 24px 60px 24px; text-align: center;
+  justify-content: center; padding: 0 24px 68px 24px; text-align: center;
 }
-.bbs-gold-seal-wrap { display: inline-flex; }
-.bbs-gate-title { margin-top: 18px; font-size: 24px; font-weight: 600; color: #f3f4f6; letter-spacing: 0.01em; }
-.bbs-gate-sub { margin-top: 8px; font-size: 14px; color: rgba(236, 238, 241, 0.56); }
-.bbs-gate-btns { margin-top: 34px; display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.bbs-gold-seal-wrap {
+  display: inline-flex;
+  filter: drop-shadow(0 4px 12px rgba(239, 155, 24, 0.28));
+}
+.bbs-gate-title {
+  margin-top: 14px; font-size: 19px; font-weight: 600;
+  color: #f3f4f6; letter-spacing: 0.01em; line-height: 1.3;
+}
+.bbs-gate-sub {
+  margin-top: 6px; font-size: 12.5px; font-weight: 400;
+  color: rgba(236, 238, 241, 0.56); line-height: 1.4;
+}
+.bbs-gate-btns {
+  margin-top: 32px; width: min(940px, 88vw);
+  display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: nowrap;
+}
+.bbs-gate-btns.single { width: min(460px, 84vw); }
 .bbs-gate-pill {
-  min-width: 210px; padding: 13px 26px !important; margin: 0 !important;
-  border-radius: 10px !important; border: none !important;
+  flex: 1; min-width: 0; height: 50px; padding: 0 24px !important; margin: 0 !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
   background: rgba(255, 255, 255, 0.11) !important; color: #f3f4f6 !important;
   box-shadow: none !important; cursor: pointer; display: inline-flex;
-  flex-direction: column; align-items: center; gap: 3px;
-  transition: background 150ms ease;
+  flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  transition: background 150ms ease, border-color 150ms ease;
 }
-.bbs-gate-pill:hover { background: rgba(255, 255, 255, 0.18) !important; }
-.bbs-gate-pill-top { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 500; }
-.bbs-gate-pill-cnt { font-size: 12px; color: rgba(236, 238, 241, 0.52); }
+.bbs-gate-pill:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+.bbs-gate-pill-top {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13.5px; font-weight: 600; color: #f58c56; line-height: 1.25;
+}
+.bbs-gate-kbd {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 15px; height: 15px; padding: 0 4px; border-radius: 3.5px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(236, 238, 241, 0.52);
+  font-size: 9.5px; font-weight: 500; line-height: 1;
+}
+.bbs-gate-pill-cnt {
+  font-size: 11px; font-weight: 400; color: rgba(236, 238, 241, 0.50); line-height: 1.2;
+}
 
 /* ---- SCREEN 2: Minimalist Spelling Screen ---- */
 @keyframes bbsSpErrShake {
@@ -1125,17 +1137,21 @@ def render_study_overlay_css() -> str:
 
 .bbs-sp-bare-input {
   width: 100%; background: transparent; border: none; outline: none; text-align: center;
-  font-family: inherit;
-  color: #ffffff; caret-color: #f5a623; font-size: clamp(26px, 3.0vw, 34px);
-  font-weight: 700; letter-spacing: 0.01em; line-height: 1.25; padding: 4px 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+               "Hiragino Sans GB", "Helvetica Neue", sans-serif !important;
+  color: #ffffff; caret-color: #f5a623;
+  font-size: clamp(calc(26px * var(--bb-fs, 1)), 2.8vw, calc(34px * var(--bb-fs, 1)));
+  font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; padding: 4px 8px;
 }
 .bbs-sp-bare-input::placeholder { color: rgba(236, 238, 241, 0.14); font-weight: 400; }
 
 .bbs-sp-word-display {
   display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap;
   min-height: 48px; padding: 4px 8px;
-  font-size: clamp(26px, 3.0vw, 34px); font-weight: 700;
-  letter-spacing: 0.01em; line-height: 1.25; cursor: text;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+               "Hiragino Sans GB", "Helvetica Neue", sans-serif !important;
+  font-size: clamp(calc(26px * var(--bb-fs, 1)), 2.8vw, calc(34px * var(--bb-fs, 1)));
+  font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; cursor: text;
 }
 .bbs-sp-word-display.err-shake {
   animation: bbsSpErrShake 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
@@ -1170,8 +1186,10 @@ def render_study_overlay_css() -> str:
 
 .bbs-sp-answer-line {
   margin-top: 6px;
-  font-size: clamp(22px, 2.5vw, 28px);
-  font-weight: 700; letter-spacing: 0.01em; line-height: 1.25;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+               "Hiragino Sans GB", "Helvetica Neue", sans-serif !important;
+  font-size: clamp(calc(22px * var(--bb-fs, 1)), 2.4vw, calc(28px * var(--bb-fs, 1)));
+  font-weight: 700; letter-spacing: -0.015em; line-height: 1.18;
   color: #2fe0b2; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.22); cursor: pointer;
 }
 .bbs-sp-answer-line.fade-in {
@@ -1461,10 +1479,32 @@ def render_study_overlay_css() -> str:
   background: rgba(255, 255, 255, 0.72) !important;
   color: #111318 !important;
 }
+#bb-study-layer[data-tone="light"] .bbs-gate-skip-btn {
+  background: rgba(255, 255, 255, 0.54) !important;
+  border-color: rgba(255, 255, 255, 0.44) !important;
+  color: rgba(24, 27, 35, 0.78) !important;
+}
+#bb-study-layer[data-tone="light"] .bbs-gate-skip-btn:hover {
+  background: rgba(255, 255, 255, 0.76) !important;
+  color: #111318 !important;
+}
+#bb-study-layer[data-tone="light"] .bbs-gate-pill {
+  background: rgba(255, 255, 255, 0.42) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+  color: #1c1f26 !important;
+}
+#bb-study-layer[data-tone="light"] .bbs-gate-pill:hover {
+  background: rgba(255, 255, 255, 0.64) !important;
+  border-color: rgba(255, 255, 255, 0.50) !important;
+}
+#bb-study-layer[data-tone="light"] .bbs-gate-pill-top { color: #e86c3a; }
+#bb-study-layer[data-tone="light"] .bbs-gate-kbd {
+  border-color: rgba(24, 27, 35, 0.14);
+  background: rgba(24, 27, 35, 0.03);
+  color: rgba(24, 27, 35, 0.44);
+}
 #bb-study-layer[data-tone="light"] .bbs-ex-audio,
 #bb-study-layer[data-tone="light"] .bbs-hint-bulb-btn,
-#bb-study-layer[data-tone="light"] .bbs-gate-skip-btn,
-#bb-study-layer[data-tone="light"] .bbs-gate-pill,
 #bb-study-layer[data-tone="light"] .bbs-sp-pill,
 #bb-study-layer[data-tone="light"] .bbs-continue-pill,
 #bb-study-layer[data-tone="light"] .bbs-note-save {
@@ -1473,8 +1513,6 @@ def render_study_overlay_css() -> str:
 }
 #bb-study-layer[data-tone="light"] .bbs-ex-audio:hover,
 #bb-study-layer[data-tone="light"] .bbs-hint-bulb-btn:hover,
-#bb-study-layer[data-tone="light"] .bbs-gate-skip-btn:hover,
-#bb-study-layer[data-tone="light"] .bbs-gate-pill:hover,
 #bb-study-layer[data-tone="light"] .bbs-sp-pill:hover,
 #bb-study-layer[data-tone="light"] .bbs-continue-pill:hover {
   background: rgba(255, 255, 255, 0.64) !important;
@@ -1531,7 +1569,7 @@ def render_study_overlay_css() -> str:
 }
 #bb-study-layer[data-tone="light"] .bbs-act { color: #181b22 !important; }
 #bb-study-layer[data-tone="light"] .bbs-act:active { background: rgba(24, 27, 35, 0.07) !important; }
-#bb-study-layer[data-tone="light"] .bbs-gate-title,
+#bb-study-layer[data-tone="light"] .bbs-gate-title { color: #1a1d24; font-weight: 600; }
 #bb-study-layer[data-tone="light"] .bbs-sum-item-word { color: #111318; font-weight: 500; }
 #bb-study-layer[data-tone="light"] .bbs-sp-bare-input::placeholder { color: rgba(24, 27, 35, 0.20); }
 #bb-study-layer[data-tone="light"] .bbs-sp-fb-line { color: #b45309; }
@@ -1575,9 +1613,17 @@ def render_study_overlay_js() -> str:
     </svg>`;
 
   const GOLD_SEAL_SVG = `
-    <svg width="52" height="52" viewBox="0 0 24 24" fill="none">
-      <path d="M12 1.8l2.1 1.4 2.5-.3 1.2 2.2 2.3 1.1-.1 2.5 1.5 2-1.2 2.2.4 2.5-2.1 1.3-.9 2.3-2.5.1-1.9 1.6-2.3-1.1-2.3 1.1-1.9-1.6-2.5-.1-.9-2.3-2.1-1.3.4-2.5-1.2-2.2 1.5-2-.1-2.5 2.3-1.1 1.2-2.2 2.5.3L12 1.8z" fill="#f5a623"/>
-      <path d="M8.3 12.3l2.4 2.4 5-5.3" stroke="#181c26" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+      <defs>
+        <linearGradient id="bbsGoldSealGrad" x1="10" y1="6" x2="38" y2="42" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ffe169"/>
+          <stop offset="52%" stop-color="#f8b62c"/>
+          <stop offset="100%" stop-color="#ef9918"/>
+        </linearGradient>
+      </defs>
+      <path d="M24 3.4c2.1 0 3.7 1.9 5.7 2.4 2 .5 4.4-.2 6.1 1 1.7 1.3 1.9 3.8 3.2 5.4 1.3 1.6 3.7 2.4 4.3 4.4.6 2-.6 4.2-.6 6.3 0 2.1 1.2 4.3.6 6.3-.6 2-3 2.8-4.3 4.4-1.3 1.6-1.5 4.1-3.2 5.4-1.7 1.2-4.1.5-6.1 1-2 .5-3.6 2.4-5.7 2.4s-3.7-1.9-5.7-2.4c-2-.5-4.4.2-6.1-1-1.7-1.3-1.9-3.8-3.2-5.4-1.3-1.6-3.7-2.4-4.3-4.4-.6-2 .6-4.2.6-6.3 0-2.1-1.2-4.3-.6-6.3.6-2 3-2.8 4.3-4.4 1.3-1.6 1.5-4.1 3.2-5.4 1.7-1.2 4.1-.5 6.1-1 2-.5 3.6-2.4 5.7-2.4Z" fill="url(#bbsGoldSealGrad)"/>
+      <circle cx="24" cy="24" r="14.5" fill="rgba(255,255,255,0.14)"/>
+      <path d="M17.4 24.4l4.5 4.5 9.1-9.6" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`;
 
   const NOTE_PEN_SVG = `
@@ -2497,15 +2543,17 @@ def render_study_overlay_js() -> str:
 
     const centerHtml = opts.centerHtml ? `<div class="bbs-top-center">${opts.centerHtml}</div>` : '';
     const backAction = opts.backAction || 'window._bbStudy.exitToHome()';
-
-    return `
-      <div class="bbs-top">
+    const leftHtml = opts.hideBack ? '<div></div>' : `
         <button class="bbs-back-btn" onclick="${backAction}" title="返回首页（自动保存当前进度）">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="15 18 9 12 15 6"/>
           </svg>
           <span class="bbs-progress-txt">${esc(progressText)}</span>
-        </button>
+        </button>`;
+
+    return `
+      <div class="bbs-top">
+        ${leftHtml}
         ${centerHtml}
         ${rightHtml}
       </div>`;
@@ -3006,51 +3054,47 @@ def render_study_overlay_js() -> str:
     }, 20);
   }
 
-  // ---- SCREEN 1: Post-Recognition Spelling Gate ----
+  // ---- SCREEN 1: Post-Recognition Spelling Gate (BuBei Minimalist Fade-In Screen) ----
   function renderGateScreen(stage) {
     const isLearn = session.mode === 'learn';
     const allCount = session.completed.length;
     const mistakeList = session.completed.filter(it => it.hadMistake || it.hadFuzzy);
     const mistakeCount = mistakeList.length;
 
-    const tipHtml = session.showSkipTip ? `
-      <div id="bbs-skip-tip" class="bbs-skip-tip">
-        <div>
-          点击可跳过拼写<br>
-          若无拼写需求可在<span class="bbs-skip-tip-link" onclick="window._bbStudy.goPrefsFromTip()">「学习偏好」</span>关闭
-        </div>
-        <button class="bbs-dots-tip-x" onclick="window._bbStudy.dismissSkipTip(event)">×</button>
-      </div>` : '';
-
     const rightHtml = `
       <div class="bbs-gate-skip-wrap">
         <button class="bbs-gate-skip-btn" onclick="window._bbStudy.skipGateToSummary()" title="跳过拼写，直接查看本轮小结 (Esc)">
-          <span>→</span><span class="bbs-kbd">Esc</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="13 6 19 12 13 18"/>
+          </svg>
+          <span class="bbs-gate-skip-kbd">Esc</span>
         </button>
-        ${tipHtml}
       </div>`;
 
     const wrongBtnHtml = mistakeCount > 0 ? `
       <button class="bbs-gate-pill" onclick="window._bbStudy.startSpelling('mistakes')">
-        <span class="bbs-gate-pill-top"><span>拼错词</span><span class="bbs-kbd">⌥↵</span></span>
+        <span class="bbs-gate-pill-top"><span>拼错词</span><span class="bbs-gate-kbd">⌥↵</span></span>
         <span class="bbs-gate-pill-cnt">${mistakeCount} 词</span>
       </button>` : '';
 
     stage.innerHTML = `
-      ${renderTopBar('', null, { rightHtml })}
-      <div class="bbs-gate-center ${session._animMode === 'screen' ? 'bbs-anim-screen' : ''}">
-        <div class="bbs-gold-seal-wrap">${GOLD_SEAL_SVG}</div>
-        <div class="bbs-gate-title">${isLearn ? '本组新词学习完成' : '本组单词辨识完成'}</div>
-        <div class="bbs-gate-sub">继续拼写，加强记忆</div>
-        <div class="bbs-gate-btns">
-          <button class="bbs-gate-pill" onclick="window._bbStudy.startSpelling('all')">
-            <span class="bbs-gate-pill-top"><span>拼全部</span><span class="bbs-kbd">↵</span></span>
-            <span class="bbs-gate-pill-cnt">${allCount} 词</span>
-          </button>
-          ${wrongBtnHtml}
+      <div class="bbs-gate-screen ${session._animMode === 'screen' ? 'bbs-anim-screen' : ''}">
+        ${renderTopBar('', null, { rightHtml, hideBack: true })}
+        <div class="bbs-gate-center">
+          <div class="bbs-gold-seal-wrap">${GOLD_SEAL_SVG}</div>
+          <div class="bbs-gate-title">${isLearn ? '本组新词学习完成' : '本组单词辨识完成'}</div>
+          <div class="bbs-gate-sub">继续拼写，加强记忆</div>
+          <div class="bbs-gate-btns ${mistakeCount > 0 ? '' : 'single'}">
+            <button class="bbs-gate-pill" onclick="window._bbStudy.startSpelling('all')">
+              <span class="bbs-gate-pill-top"><span>拼全部</span><span class="bbs-gate-kbd">↵</span></span>
+              <span class="bbs-gate-pill-cnt">${allCount} 词</span>
+            </button>
+            ${wrongBtnHtml}
+          </div>
         </div>
-      </div>
-      <div></div>`;
+        <div></div>
+      </div>`;
   }
 
   // ---- SCREEN 2: Minimalist Spelling Screen ----
