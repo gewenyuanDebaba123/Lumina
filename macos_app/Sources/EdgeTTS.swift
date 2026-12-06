@@ -11,6 +11,9 @@ final class AudioEngine {
     private var currentPlayer: AVAudioPlayer?
     private var playGen: Int = 0
     private var clockSkew: Double = 0.0
+    private var leadTrimCache: [String: TimeInterval] = [:]
+    private var preparedPlayers: [String: (player: AVAudioPlayer, trimStart: TimeInterval)] = [:]
+    private let prepareQueue = DispatchQueue(label: "com.lumina.audio.prepare", qos: .userInitiated, attributes: .concurrent)
 
     private let usVoices = [
         "en-US-AvaMultilingualNeural",
@@ -52,7 +55,7 @@ final class AudioEngine {
         let u = cacheURL(for: clean, accent: accent)
         if let attrs = try? FileManager.default.attributesOfItem(atPath: u.path),
            let sz = attrs[.size] as? Int, sz > 1000 {
-            return "lumina://audio/\(u.lastPathComponent)"
+            return "lumina://app/audio/\(u.lastPathComponent)"
         }
         return ""
     }
@@ -89,7 +92,7 @@ final class AudioEngine {
         }
     }
 
-    func speakSequence(_ texts: [String], accent: String, gapSec: Double = 0.16) {
+    func speakSequence(_ texts: [String], accent: String, gapSec: Double = 0.09) {
         let cleaned = texts.map { cleanText($0) }.filter { !$0.isEmpty }
         guard !cleaned.isEmpty else { return }
         if cleaned.count == 1 {
@@ -100,9 +103,13 @@ final class AudioEngine {
         for extra in cleaned.dropFirst() {
             let u = cacheURL(for: extra, accent: accent)
             if !FileManager.default.fileExists(atPath: u.path) {
-                DispatchQueue.global(qos: .utility).async {
-                    _ = self.ensureCached(extra, accent: accent)
+                DispatchQueue.global(qos: .userInitiated).async {
+                    if let cached = self.ensureCached(extra, accent: accent) {
+                        self.preparePlayerAsync(url: cached)
+                    }
                 }
+            } else {
+                preparePlayerAsync(url: u)
             }
         }
         DispatchQueue.global(qos: .userInitiated).async {
@@ -113,34 +120,129 @@ final class AudioEngine {
                 guard let player = self.startAVPlayer(url: url, gen: gen) else { continue }
                 while self.isGenActive(gen) {
                     if !player.isPlaying { break }
-                    Thread.sleep(forTimeInterval: 0.025)
+                    Thread.sleep(forTimeInterval: 0.015)
                 }
                 if !self.isGenActive(gen) { return }
                 if idx < cleaned.count - 1 && gapSec > 0 {
                     let deadline = Date().timeIntervalSinceReferenceDate + gapSec
                     while Date().timeIntervalSinceReferenceDate < deadline {
                         if !self.isGenActive(gen) { return }
-                        Thread.sleep(forTimeInterval: 0.025)
+                        Thread.sleep(forTimeInterval: 0.015)
                     }
                 }
             }
         }
     }
 
+    /// Scans the initial portion of an MP3 to auto-trim leading silence so playback starts instantaneously.
+    func computeLeadingSilence(url: URL) -> TimeInterval {
+        let key = url.lastPathComponent
+        lock.lock()
+        if let hit = leadTrimCache[key] {
+            lock.unlock()
+            return hit
+        }
+        lock.unlock()
+
+        var trim: TimeInterval = 0.0
+        if let file = try? AVAudioFile(forReading: url) {
+            let sr = file.processingFormat.sampleRate
+            let totalFrames = Int(file.length)
+            if sr > 0 && totalFrames > 0 {
+                let inspectFrames = min(totalFrames, Int(sr * 0.85))
+                if let buf = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(inspectFrames)) {
+                    do {
+                        try file.read(into: buf, frameCount: AVAudioFrameCount(inspectFrames))
+                        let n = Int(buf.frameLength)
+                        if let ch = buf.floatChannelData?[0], n > 0 {
+                            var firstIdx = 0
+                            for i in 0..<n {
+                                if abs(ch[i]) > 0.012 {
+                                    firstIdx = i
+                                    break
+                                }
+                            }
+                            let rawLead = Double(firstIdx) / sr
+                            let dur = Double(totalFrames) / sr
+                            let maxTrim = min(0.75, dur * 0.45)
+                            trim = max(0.0, min(maxTrim, rawLead - 0.010))
+                        }
+                    } catch {}
+                }
+            }
+        }
+
+        lock.lock()
+        if leadTrimCache.count > 500 { leadTrimCache.removeAll() }
+        leadTrimCache[key] = trim
+        lock.unlock()
+        return trim
+    }
+
+    func preparePlayerAsync(url: URL) {
+        let key = url.lastPathComponent
+        lock.lock()
+        let already = preparedPlayers[key] != nil
+        lock.unlock()
+        if already { return }
+
+        prepareQueue.async {
+            let trim = self.computeLeadingSilence(url: url)
+            guard let p = try? AVAudioPlayer(contentsOf: url) else { return }
+            p.currentTime = trim
+            p.prepareToPlay()
+            self.lock.lock()
+            if self.preparedPlayers.count >= 28 {
+                if let firstKey = self.preparedPlayers.keys.first {
+                    self.preparedPlayers.removeValue(forKey: firstKey)
+                }
+            }
+            self.preparedPlayers[key] = (player: p, trimStart: trim)
+            self.lock.unlock()
+        }
+    }
+
     @discardableResult
     private func startAVPlayer(url: URL, gen: Int) -> AVAudioPlayer? {
-        guard let player = try? AVAudioPlayer(contentsOf: url) else { return nil }
-        player.prepareToPlay()
+        let key = url.lastPathComponent
+        var chosenPlayer: AVAudioPlayer?
+        var trimStart: TimeInterval = 0.0
+
         lock.lock()
-        defer { lock.unlock() }
-        guard gen == playGen else { return nil }
-        currentPlayer?.stop()
-        currentPlayer = player
-        guard player.play() else {
-            currentPlayer = nil
+        if let entry = preparedPlayers.removeValue(forKey: key) {
+            chosenPlayer = entry.player
+            trimStart = entry.trimStart
+        }
+        lock.unlock()
+
+        if chosenPlayer == nil {
+            trimStart = computeLeadingSilence(url: url)
+            guard let p = try? AVAudioPlayer(contentsOf: url) else { return nil }
+            p.currentTime = trimStart
+            p.prepareToPlay()
+            chosenPlayer = p
+        } else if let p = chosenPlayer {
+            p.currentTime = trimStart
+        }
+
+        guard let player = chosenPlayer else { return nil }
+
+        lock.lock()
+        guard gen == playGen else {
+            lock.unlock()
             return nil
         }
-        return player
+        currentPlayer?.stop()
+        currentPlayer = player
+        let started = player.play()
+        if !started {
+            currentPlayer = nil
+        }
+        lock.unlock()
+
+        // Replenish a fresh pre-prepared player in the background for instant zero-lag replays
+        preparePlayerAsync(url: url)
+        return started ? player : nil
     }
 
     func ensureCached(_ text: String, accent: String) -> URL? {
@@ -166,10 +268,29 @@ final class AudioEngine {
     }
 
     func precacheAsync(_ pairs: [(String, String)], accent: String) {
-        DispatchQueue.global(qos: .utility).async {
-            for (w, ex) in pairs.prefix(40) {
-                if !w.isEmpty { _ = self.ensureCached(w, accent: accent) }
-                if !ex.isEmpty { _ = self.ensureCached(ex, accent: accent) }
+        let batch = Array(pairs.prefix(40))
+        // Pass 1 (high priority, concurrent): cache & pre-prepare ALL words first so every word starts in <3ms!
+        DispatchQueue.global(qos: .userInitiated).async {
+            let sem = DispatchSemaphore(value: 5)
+            let group = DispatchGroup()
+            for (idx, (w, _)) in batch.enumerated() {
+                guard !w.isEmpty else { continue }
+                group.enter()
+                DispatchQueue.global(qos: .userInitiated).async {
+                    sem.wait()
+                    defer { sem.signal(); group.leave() }
+                    if let url = self.ensureCached(w, accent: accent), idx < 22 {
+                        self.preparePlayerAsync(url: url)
+                    }
+                }
+            }
+            group.wait()
+            // Pass 2 (background): cache example sentences without ever blocking word audio!
+            for (idx, (_, ex)) in batch.enumerated() {
+                guard !ex.isEmpty else { continue }
+                if let url = self.ensureCached(ex, accent: accent), idx < 6 {
+                    self.preparePlayerAsync(url: url)
+                }
             }
         }
     }

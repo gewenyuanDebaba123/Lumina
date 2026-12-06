@@ -6,7 +6,7 @@
 
 ## 1. Project Identity & Current State
 - **App Name**: **Lumina** (`com.gewenyuan.lumina`) — a 100% standalone native macOS vocabulary-learning app inspired by 不背单词 (BuBeiDanCi).
-- **Repository**: `https://github.com/gewenyuanDebaba123/Lumina` (branch `main`, latest verified release tag `v1.1.4` / Build `105`).
+- **Repository**: `https://github.com/gewenyuanDebaba123/Lumina` (branch `main`, latest verified release tag `v1.1.5` / Build `106`).
 - **Workspace Path**: `/Users/chentable/Antigravity default workplace/Lumina`
 - **Architecture**: **Pure native Swift (`AppKit` + `WKWebView` + `SQLite3` + `CoreImage` + `AVFoundation` + `Vision` + `PDFKit`)** wrapping a single-file HTML/CSS/JS SPA (`app/Resources/ui/index.html`) served over custom scheme `lumina://app/`.
 - **CRITICAL**: Lumina is **100% independent of Anki and Python at runtime**. Do **NOT** reintroduce AnkiWeb login, Anki desktop dependencies, or Python runtime requirements into the macOS app.
@@ -50,7 +50,7 @@
 
 ---
 
-## 3. Recently Completed Milestones (Up to `v1.1.4` Build `105`)
+## 3. Recently Completed Milestones (Up to `v1.1.5` Build `106`)
 1. Converted Lumina into 100% standalone native macOS Swift app with 14 bundled wordbooks, real study timer, and date-grouped `单词本` + bottom capsule bar.
 2. Added conflict-free 2-way iCloud Drive / Cloud Folder sync + hardened `.icloud` stub waiting, empty-DB overwrite guard, and fixed `scheduleCloudPush()` `syncQueue` deadlock.
 3. Eliminated horizontal push frame drops via native `CoreImage` `WallpaperBlurCache`, opaque `WKWebView`, single `.bb-home-fg` GPU wrapper, double-`rAF` + `transitionend`, and lazy drawer hydration.
@@ -60,6 +60,7 @@
 7. **v1.1.2 Backdrop & Spelling Contrast Overhaul**: Upgraded `WallpaperBlurCache` to `320×200` -> `CIFormat.RGBAh` 16-bit half-float `sigma: 32.0` -> `512×320` lossless PNG (`image/png`) with `isLight >= 156.0` eliminating gray dead-zone banding/noise; removed legacy CSS overrides on `.bbs-sp-meaning-line` / `.bbs-sp-bare-input`; boosted spelling typography (`font-weight: 700`) and dark/light emerald/red/orange contrast (`#2fe0b2`/`#047857`, `#ff5c6c`/`#dc2626`, `#ffad28`/`#d97706`); compacted `.bbs-word` (`<= 34px`).
 8. **v1.1.3 Spelling Motion/Audio Polish, Anti-Misclick Cooldowns & Study Pull-Down Search**: Rebuilt spelling word switch as true full-viewport (`100vw`) dual-stage outgoing+incoming glide; removed syllable expand animation and tightened syllable dot gaps (`-0.06em`); removed auto-pronunciation on entering/stepping spelling words (speaks only on Enter/submit or manual click); switched spelling display to taller `DIN Alternate` stack; slowed error shake by ~30% (`420ms`) with faster gentle fade-in (`240ms`) for bottom answer line; added global `e.repeat` filter and screen/phase navigation cooldowns (`850ms` summary, `800ms` gate, `360–420ms` spelling/study/review) to prevent accidental Enter double-triggering; added Study/Review pull-down search (blocks before detail with `答题后可下拉查词` toast; on detail page pre-fills current word live during pull-down motion).
 9. **v1.1.4 Spelling Font Sizing, Instant Enter Flow & Last-Word Auto-Summary Delay**: Reverted spelling font-family back to system default and scaled spelling sizes down overall (`26–34px` main word, `22–28px` answer line, `14.5px` meaning); removed per-word Enter/Space cooldown inside spelling so rapid Enter submission/advance responds instantly; aligned last-word completion with BuBeiDanCi (1st Enter shows green syllables + all dots green + speaks, then auto-transitions to `summary` after `650ms` delay while keeping `850ms` summary anti-misclick cooldown).
+10. **v1.1.5 Instant Zero-Silence Audio Start, Summary Button Hitbox & Blank-Click Speak**: Fixed cross-host audio fetch by serving cached MP3s on same-origin `lumina://app/audio/<file>`; upgraded Swift `AudioEngine` with `AVAudioFile` leading-silence auto-trim (`computeLeadingSilence`), in-memory pre-prepared `AVAudioPlayer` pool (`preparedPlayers`), and concurrent word-first `precacheAsync`; eliminated async Web Audio fallback stalls and shrank initial card audio defer (`180ms -> 40ms`) + preloaded spelling cards; enlarged `.bbs-sum-continue` hitbox (`min-width: 220px; min-height: 48px`); added Study/Review blank-area click-to-pronounce excluding interactive controls and `cn_to_en`.
 
 ---
 

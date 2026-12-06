@@ -1290,14 +1290,16 @@ def render_study_overlay_css() -> str:
 }
 .bbs-sum-count-line { font-size: 12.5px; color: rgba(245, 247, 250, 0.62); }
 .bbs-sum-continue {
-  display: inline-flex; flex-direction: column; align-items: center; gap: 5px;
-  padding: 6px 22px 4px 22px !important; margin: 0 !important;
-  border: none !important; border-radius: 10px !important;
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  min-width: 220px; min-height: 48px;
+  padding: 12px 48px 10px 48px !important; margin: 0 !important;
+  border: none !important; border-radius: 12px !important;
   background: transparent !important; box-shadow: none !important;
-  color: #f5f7fa !important; font-size: 15px !important; font-weight: 500 !important;
-  cursor: pointer; transition: background 120ms ease;
+  color: #f5f7fa !important; font-size: 15.5px !important; font-weight: 500 !important;
+  cursor: pointer; transition: background 140ms ease, transform 120ms ease;
 }
-.bbs-sum-continue:hover { background: rgba(255, 255, 255, 0.06) !important; }
+.bbs-sum-continue:hover { background: rgba(255, 255, 255, 0.08) !important; }
+.bbs-sum-continue:active { transform: scale(0.98); }
 .bbs-sum-continue-bar {
   width: 14px; height: 2.5px; border-radius: 999px; background: #2ea994;
 }
@@ -1628,11 +1630,14 @@ def render_study_overlay_js() -> str:
     pendingSynWord = '';
   }
 
+  let synPopJustDismissed = false;
   document.addEventListener('mousedown', function(e) {
     const pop = document.getElementById('bbs-syn-pop');
     if (!pop || pop.classList.contains('hidden')) return;
     if (!pop.contains(e.target) && !e.target.closest('.bbs-syn-word')) {
+      synPopJustDismissed = true;
       hideSynPop();
+      setTimeout(() => { synPopJustDismissed = false; }, 300);
     }
   });
 
@@ -1683,17 +1688,17 @@ def render_study_overlay_js() -> str:
         const n = ch.length;
         let first = 0;
         for (let i = 0; i < n; i++) {
-          if (Math.abs(ch[i]) > 0.014) { first = i; break; }
+          if (Math.abs(ch[i]) > 0.010) { first = i; break; }
         }
         let last = n - 1;
         for (let i = n - 1; i > first; i--) {
-          if (Math.abs(ch[i]) > 0.010) { last = i; break; }
+          if (Math.abs(ch[i]) > 0.009) { last = i; break; }
         }
         const rawLead = first / sr;
-        const maxTrim = Math.min(0.65, buffer.duration * 0.45);
-        // Back off 15ms before first loud sample so sharp consonants (s/t/p) never clip!
-        const trimStart = Math.max(0, Math.min(maxTrim, rawLead - 0.015));
-        const trimEnd = Math.min(buffer.duration, (last / sr) + 0.065);
+        const maxTrim = Math.min(0.75, buffer.duration * 0.45);
+        // Back off 10ms before first audible sample so sharp consonants (s/t/p) never clip!
+        const trimStart = Math.max(0, Math.min(maxTrim, rawLead - 0.010));
+        const trimEnd = Math.min(buffer.duration, (last / sr) + 0.055);
         const playDur = Math.max(0.08, trimEnd - trimStart);
         return { buffer, trimStart, playDur };
       } catch (_) {
@@ -1796,17 +1801,13 @@ def render_study_overlay_js() -> str:
       if (url && bufCache.has(url)) {
         if (startDecoded(bufCache.get(url), myToken, null)) return;
       }
+      // Don't block waiting for async fetch+decode on first play: warm Web Audio in background
+      // and fire native pre-trimmed AVAudioPlayer immediately (<3ms)!
       if (url && ensureCtx() && typeof fetch === 'function') {
-        preloadUrl(url).then(entry => {
-          if (myToken !== playToken) return;
-          if (entry && startDecoded(entry, myToken, null)) return;
-          pyFallbackActive = true;
-          pycmd('bubei:speak:' + clean);
-        });
-        return;
+        preloadUrl(url);
       }
       pyFallbackActive = true;
-      pycmd('bubei:speak:' + clean);
+      pycmd('bubei:speak:' + encodeURIComponent(clean));
     }
 
     function playSeq(items) {
@@ -1828,7 +1829,7 @@ def render_study_overlay_js() -> str:
       });
 
       const canWebAudio = !!ensureCtx() && typeof fetch === 'function';
-      if (!canWebAudio || resolved.some(r => !r.url)) {
+      if (!canWebAudio || resolved.some(r => !r.url) || !bufCache.has(resolved[0].url)) {
         pyFallbackActive = true;
         pycmd('bubei:speak_seq:' + encodeURIComponent(JSON.stringify(resolved.map(r => r.text).filter(Boolean))));
         return;
@@ -1839,19 +1840,14 @@ def render_study_overlay_js() -> str:
         const r = resolved[i];
         const nextCb = (i + 1 < resolved.length)
           ? () => {
-              seqTimer = setTimeout(() => step(i + 1), 150);
+              seqTimer = setTimeout(() => step(i + 1), 90);
             }
           : null;
         if (bufCache.has(r.url)) {
           if (startDecoded(bufCache.get(r.url), myToken, nextCb)) return;
         }
-        preloadUrl(r.url).then(entry => {
-          if (myToken !== playToken) return;
-          if (entry && startDecoded(entry, myToken, nextCb)) return;
-          // Graceful fallback for remaining clips
-          pyFallbackActive = true;
-          pycmd('bubei:speak_seq:' + encodeURIComponent(JSON.stringify(resolved.slice(i).map(x => x.text).filter(Boolean))));
-        });
+        pyFallbackActive = true;
+        pycmd('bubei:speak_seq:' + encodeURIComponent(JSON.stringify(resolved.slice(i).map(x => x.text).filter(Boolean))));
       }
       step(0);
     }
@@ -1871,9 +1867,16 @@ def render_study_overlay_js() -> str:
 
   function preloadUpcomingCards() {
     if (!session || !session.queue) return;
-    const lim = Math.min(4, session.queue.length);
+    const lim = Math.min(8, session.queue.length);
     for (let i = 0; i < lim; i++) {
       FastAudio.preloadCard(session.queue[i].card);
+    }
+  }
+  function preloadSpellingCards() {
+    if (!session || !session.spelling || !session.spelling.items) return;
+    const lim = Math.min(24, session.spelling.items.length);
+    for (let i = 0; i < lim; i++) {
+      FastAudio.preloadCard(session.spelling.items[i].card);
     }
   }
 
@@ -2227,19 +2230,18 @@ def render_study_overlay_js() -> str:
     renderStage();
     session._animMode = 'none';
     clearTimeout(audioDeferTimer);
+    preloadUpcomingCards();
     if (deferPreload) {
-      setTimeout(preloadUpcomingCards, 380);
       if (shouldAutoAudio) {
         audioDeferTimer = setTimeout(() => {
           if (session && currentItem() === item) {
             speak(item.card.speak || item.card.word, item.card.word_audio_url);
           }
-        }, 180);
+        }, 40);
       } else {
         stopAudio();
       }
     } else {
-      preloadUpcomingCards();
       if (shouldAutoAudio) {
         speak(item.card.speak || item.card.word, item.card.word_audio_url);
       } else {
@@ -3936,6 +3938,7 @@ def render_study_overlay_js() -> str:
         confirmQuit: false,
       };
       pycmd('bubei:ime_lock:1');
+      preloadSpellingCards();
       session._animMode = 'screen';
       renderStage();
       session._animMode = 'none';
@@ -4474,6 +4477,31 @@ def render_study_overlay_js() -> str:
       return true;
     },
   };
+
+  // Study & Review blank-area click -> immediately pronounce the current word!
+  document.addEventListener('click', function(e) {
+    if (!api.isOpen() || !session) return;
+    if (session.screen !== 'card') return;
+    if (session.editingNote || session.quickNoteOpen || session.inlineSpellOpen) return;
+    if (session.phase === 'cn_to_en') return;
+    const sd = document.getElementById('bb-search-drawer');
+    if (sd && !sd.classList.contains('hidden')) return;
+    if (synPopJustDismissed) { synPopJustDismissed = false; return; }
+    const stage = document.getElementById('bbs-stage');
+    if (!stage || !stage.contains(e.target)) return;
+    try {
+      const sel = window.getSelection();
+      if (sel && sel.toString().trim().length > 0) return;
+    } catch (_) {}
+    if (e.target.closest(
+      'button, a, input, textarea, select, [onclick], ' +
+      '.bbs-choice, .bbs-word, .bbs-phonetic-row, .bbs-col-row, .bbs-syn-word, ' +
+      '.bbs-syn-pop, .bbs-k-tab, .bbs-modal-card, .bbs-dots-tip, .bbs-inline-spell'
+    )) {
+      return;
+    }
+    api.speakWord();
+  });
 
   window._bbStudy = api;
 })();

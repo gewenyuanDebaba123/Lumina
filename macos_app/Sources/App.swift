@@ -308,6 +308,13 @@ final class LuminaSchemeHandler: NSObject, WKURLSchemeHandler {
                     mime = "image/png"
                     extraHeaders["X-Lumina-Tone"] = entry.isLight ? "light" : "dark"
                 }
+            } else if relPath.hasPrefix("audio/") {
+                let safeName = (String(relPath.dropFirst("audio/".count)) as NSString).lastPathComponent
+                let candidate = AudioEngine.shared.cacheDir.appendingPathComponent(safeName)
+                if FileManager.default.fileExists(atPath: candidate.path) {
+                    fileURL = candidate
+                }
+                mime = "audio/mpeg"
             } else {
                 let target = relPath.isEmpty ? "index.html" : relPath
                 fileURL = LuminaDB.resourceURL("ui/\(target)")
@@ -348,7 +355,7 @@ final class LuminaSchemeHandler: NSObject, WKURLSchemeHandler {
             return
         }
 
-        let isStaticAsset = (host != "app") || relPath.hasPrefix("wallpapers/") || relPath.hasPrefix("blur/")
+        let isStaticAsset = (host != "app") || relPath.hasPrefix("wallpapers/") || relPath.hasPrefix("blur/") || relPath.hasPrefix("audio/")
         var headers: [String: String] = [
             "Content-Type": mime,
             "Content-Length": "\(data.count)",

@@ -148,6 +148,9 @@ def patch_study_js_for_standalone(study_js: str) -> str:
       },
     };
     pycmd('bubei:ime_lock:1');
+    if (window._bbFastAudio && Array.isArray(payload.cards)) {
+      payload.cards.slice(0, 24).forEach(c => window._bbFastAudio.preloadCard(c));
+    }
     const panel = document.getElementById('bb-panel');
     if (panel) panel.classList.add('hidden');
     const cap = document.getElementById('bb-vb-capsule-anchor');
@@ -1359,7 +1362,7 @@ __STUDY_OVERLAY_JS__
   window._bbHydrate = function(data) {
     if (!data) return;
     APP = data;
-    const verTxt = `v${data.app_version || '1.1.4'} (Build ${data.app_build || '105'})`;
+    const verTxt = `v${data.app_version || '1.1.5'} (Build ${data.app_build || '106'})`;
     const vp1 = document.getElementById('bb-app-ver-prefs');
     const vp2 = document.getElementById('bb-app-ver-profile');
     if (vp1) vp1.textContent = verTxt;
