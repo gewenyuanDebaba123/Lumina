@@ -133,6 +133,10 @@ def render_study_overlay_css() -> str:
   from { opacity: 0; }
   to   { opacity: 1; }
 }
+@keyframes bbsStageFadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
 .bbs-gate-screen {
   width: 100%;
   height: 100%;
@@ -142,6 +146,20 @@ def render_study_overlay_css() -> str:
 }
 .bbs-gate-screen.bbs-anim-screen {
   animation: bbsGateFadeIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.bbs-spell-screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.bbs-spell-screen.bbs-anim-screen {
+  animation: bbsGateFadeIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.bbs-stage.bbs-stage-out {
+  animation: bbsStageFadeOut 170ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
 }
 
 .bbs-stage {
@@ -1737,6 +1755,7 @@ def render_study_overlay_js() -> str:
   let openRaf1 = 0;
   let openRaf2 = 0;
   let audioDeferTimer = null;
+  let spellEnterTimer = null;
   let spellFinishTimer = null;
   let bakedBackdropSrc = '';
 
@@ -3277,30 +3296,32 @@ def render_study_overlay_js() -> str:
       </div>` : '';
 
     stage.innerHTML = `
-      ${renderTopBar(progressTxt, null, {
-        centerHtml: dotsHtml,
-        rightHtml: starRightHtml,
-        backAction: 'window._bbStudy.requestQuitSpelling()',
-      })}
-      <div id="bbs-sp-canvas" class="bbs-sp-canvas">
-        <div class="bbs-sp-track">
-          ${outgoingStageHtml}
-          <div id="bbs-sp-active-stage" class="bbs-sp-word-stage ${inCls}">
-            ${wordAreaHtml}
-            ${subAreaHtml}
+      <div class="bbs-spell-screen ${session._animMode === 'screen' ? 'bbs-anim-screen' : ''}">
+        ${renderTopBar(progressTxt, null, {
+          centerHtml: dotsHtml,
+          rightHtml: starRightHtml,
+          backAction: 'window._bbStudy.requestQuitSpelling()',
+        })}
+        <div id="bbs-sp-canvas" class="bbs-sp-canvas">
+          <div class="bbs-sp-track">
+            ${outgoingStageHtml}
+            <div id="bbs-sp-active-stage" class="bbs-sp-word-stage ${inCls}">
+              ${wordAreaHtml}
+              ${subAreaHtml}
+            </div>
           </div>
         </div>
-      </div>
-      <div class="bbs-bottom" style="padding-bottom:28px;">
-        <div class="bbs-sp-bottom-pills">
-          <button class="bbs-sp-pill" onclick="window._bbStudy.requestQuitSpelling()" title="放弃拼写 (Esc)">
-            <span>×</span><span class="bbs-kbd">Esc</span>
-          </button>
-          ${middlePillHtml}
-          ${rightPillHtml}
+        <div class="bbs-bottom" style="padding-bottom:28px;">
+          <div class="bbs-sp-bottom-pills">
+            <button class="bbs-sp-pill" onclick="window._bbStudy.requestQuitSpelling()" title="放弃拼写 (Esc)">
+              <span>×</span><span class="bbs-kbd">Esc</span>
+            </button>
+            ${middlePillHtml}
+            ${rightPillHtml}
+          </div>
         </div>
-      </div>
-      ${confirmHtml}`;
+        ${confirmHtml}
+      </div>`;
 
     sp.slideDir = '';
     sp.outgoingHtml = '';
@@ -4190,7 +4211,7 @@ def render_study_overlay_js() -> str:
       session._animMode = 'none';
     },
     startSpelling(scope) {
-      if (!session) return;
+      if (!session || spellEnterTimer) return;
       const source = (scope === 'mistakes')
         ? session.completed.filter(it => it.hadMistake || it.hadFuzzy)
         : session.completed;
@@ -4205,26 +4226,46 @@ def render_study_overlay_js() -> str:
       stopAudio();
       clearTimeout(spellFinishTimer);
       spellFinishTimer = null;
-      session.screen = 'spelling';
-      markScreenEnter();
-      session.spelling = {
-        items: list.map(it => ({ card: it.card, passed: false, visitHadMistake: false, everMistake: false })),
-        curIdx: 0,
-        total: list.length,
-        phase: 'typing',
-        inputVal: '',
-        hintShown: false,
-        slideDir: '',
-        outgoingHtml: '',
-        justWrong: false,
-        finishing: false,
-        confirmQuit: false,
+      const enterNow = () => {
+        spellEnterTimer = null;
+        if (!session) return;
+        const stageEl = document.getElementById('bbs-stage');
+        if (stageEl) stageEl.classList.remove('bbs-stage-out');
+        session.screen = 'spelling';
+        markScreenEnter();
+        session.spelling = {
+          items: list.map(it => ({ card: it.card, passed: false, visitHadMistake: false, everMistake: false })),
+          curIdx: 0,
+          total: list.length,
+          phase: 'typing',
+          inputVal: '',
+          hintShown: false,
+          slideDir: '',
+          outgoingHtml: '',
+          justWrong: false,
+          finishing: false,
+          confirmQuit: false,
+        };
+        pycmd('bubei:ime_lock:1');
+        preloadSpellingCards();
+        session._animMode = 'screen';
+        renderStage();
+        session._animMode = 'none';
+        const firstCard = list[0] && list[0].card;
+        if (firstCard) {
+          speak(firstCard.speak || firstCard.word, firstCard.word_audio_url);
+        }
       };
-      pycmd('bubei:ime_lock:1');
-      preloadSpellingCards();
-      session._animMode = 'screen';
-      renderStage();
-      session._animMode = 'none';
+
+      const stageEl = document.getElementById('bbs-stage');
+      if (stageEl && (session.screen === 'gate' || session.screen === 'summary')) {
+        stageEl.classList.remove('bbs-stage-out');
+        void stageEl.offsetWidth;
+        stageEl.classList.add('bbs-stage-out');
+        spellEnterTimer = setTimeout(enterNow, 170);
+      } else {
+        enterNow();
+      }
     },
     toggleSpellStar() {
       if (!session || !session.spelling || !session.spelling.items.length) return;
@@ -4255,8 +4296,12 @@ def render_study_overlay_js() -> str:
     },
     confirmQuitSpelling() {
       if (!session) return;
+      clearTimeout(spellEnterTimer);
+      spellEnterTimer = null;
       clearTimeout(spellFinishTimer);
       spellFinishTimer = null;
+      const stageEl = document.getElementById('bbs-stage');
+      if (stageEl) stageEl.classList.remove('bbs-stage-out');
       pycmd('bubei:ime_lock:0');
       session.spelling = null;
       session.screen = 'summary';
@@ -4356,6 +4401,8 @@ def render_study_overlay_js() -> str:
       sp.justWrong = false;
       markPhaseEnter();
       renderStage();
+      // Auto-pronounce the new spelling word ONLY (never the example sentence)
+      speak(nxt.card.speak || nxt.card.word, nxt.card.word_audio_url);
     },
     confirmOrNextSpelling() {
       if (!session || !session.spelling) return;
@@ -4479,9 +4526,13 @@ def render_study_overlay_js() -> str:
       pycmd('bubei:ime_lock:0');
       clearTimeout(rightQuizTimer);
       clearTimeout(audioDeferTimer);
+      clearTimeout(spellEnterTimer);
       clearTimeout(spellFinishTimer);
+      spellEnterTimer = null;
       spellFinishTimer = null;
       audioDeferTimer = null;
+      const stageEl = document.getElementById('bbs-stage');
+      if (stageEl) stageEl.classList.remove('bbs-stage-out');
       cancelPendingOpenClose();
       hideSynPop();
       stopAudio();

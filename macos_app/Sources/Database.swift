@@ -115,6 +115,79 @@ final class LuminaDB {
             val TEXT NOT NULL
         );
         """)
+        repairMalformedCardsLocked()
+    }
+
+    /// Cleans any legacy compound/malformed card words like "innovative = original" or "accordingly=thus"
+    /// while preserving existing FSRS study history and deduplicating cleanly per deck.
+    private func repairMalformedCardsLocked() {
+        var stmt: OpaquePointer?
+        var dirtyRows: [(id: Int, deckId: Int, word: String, speak: String)] = []
+        let sql = """
+        SELECT id, deck_id, word, speak FROM cards
+        WHERE word LIKE '%=%' OR word LIKE '%＝%' OR word LIKE '%≈%' OR word LIKE '%~%'
+           OR word LIKE '%/%' OR word LIKE '%;%' OR word LIKE '%；%' OR word LIKE '%|%' OR word LIKE '%｜%'
+        """
+        if sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK {
+            while sqlite3_step(stmt) == SQLITE_ROW {
+                dirtyRows.append((
+                    Int(sqlite3_column_int64(stmt, 0)),
+                    Int(sqlite3_column_int64(stmt, 1)),
+                    colStr(stmt, 2),
+                    colStr(stmt, 3)
+                ))
+            }
+        }
+        sqlite3_finalize(stmt)
+        guard !dirtyRows.isEmpty else { return }
+
+        let seps = CharacterSet(charactersIn: "=＝≈~～/;；|｜")
+        for row in dirtyRows {
+            let parts = row.word.components(separatedBy: seps)
+            let cleanedPrimary = (parts.first ?? "")
+                .replacingOccurrences(of: #"[^A-Za-z\s'\-]"#, with: " ", options: .regularExpression)
+                .components(separatedBy: .whitespaces).filter { !$0.isEmpty }.joined(separator: " ")
+                .trimmingCharacters(in: CharacterSet(charactersIn: " -'"))
+            guard cleanedPrimary.count >= 2 else { continue }
+
+            // If another clean card with the same word already exists in this deck, skip renaming to avoid dupes
+            var existingCleanId = 0
+            var chk: OpaquePointer?
+            if sqlite3_prepare_v2(db, "SELECT id FROM cards WHERE deck_id = ? AND lower(word) = lower(?) AND id != ? LIMIT 1", -1, &chk, nil) == SQLITE_OK {
+                sqlite3_bind_int64(chk, 1, Int64(row.deckId))
+                bindText(chk, 2, cleanedPrimary)
+                sqlite3_bind_int64(chk, 3, Int64(row.id))
+                if sqlite3_step(chk) == SQLITE_ROW {
+                    existingCleanId = Int(sqlite3_column_int64(chk, 0))
+                }
+            }
+            sqlite3_finalize(chk)
+
+            if existingCleanId > 0 {
+                // Keep whichever has progress; if dirty row has no progress delete it, else preserve cleaned primary name
+                var repsDirty = 0
+                var rchk: OpaquePointer?
+                if sqlite3_prepare_v2(db, "SELECT reps FROM cards WHERE id = ?", -1, &rchk, nil) == SQLITE_OK {
+                    sqlite3_bind_int64(rchk, 1, Int64(row.id))
+                    if sqlite3_step(rchk) == SQLITE_ROW { repsDirty = Int(sqlite3_column_int(rchk, 0)) }
+                }
+                sqlite3_finalize(rchk)
+                if repsDirty == 0 {
+                    execLocked("DELETE FROM cards WHERE id = \(row.id)")
+                    continue
+                }
+            }
+
+            var upd: OpaquePointer?
+            if sqlite3_prepare_v2(db, "UPDATE cards SET word = ?, speak = ?, syllables = CASE WHEN syllables = '' OR syllables LIKE '%=%' THEN ? ELSE syllables END WHERE id = ?", -1, &upd, nil) == SQLITE_OK {
+                bindText(upd, 1, cleanedPrimary)
+                bindText(upd, 2, cleanedPrimary)
+                bindText(upd, 3, Self.autoSyllabify(cleanedPrimary))
+                sqlite3_bind_int64(upd, 4, Int64(row.id))
+                sqlite3_step(upd)
+            }
+            sqlite3_finalize(upd)
+        }
     }
 
     @discardableResult
@@ -732,10 +805,18 @@ final class LuminaDB {
         let starred = scalarIntLocked("SELECT COUNT(*) FROM cards WHERE deck_id = \(did) AND starred = 1")
         let learned = total - unseen
 
-        // Count how many new cards were already started today in this deck
-        let newToday = scalarIntLocked("SELECT COUNT(DISTINCT card_id) FROM revlog WHERE deck_id = \(did) AND ts >= \(todayStart)")
+        // Count ONLY cards whose VERY FIRST study/review occurred today (never count due reviews of older cards against new quota!)
+        let newToday = scalarIntLocked("""
+            SELECT COUNT(*) FROM (
+                SELECT card_id FROM revlog
+                WHERE deck_id = \(did)
+                GROUP BY card_id
+                HAVING MIN(ts) >= \(todayStart)
+            )
+            """)
         let newQuota = max(0, perDay - newToday)
         let newCount = min(unseen, newQuota)
+        let quotaReached = (unseen > 0 && newQuota == 0)
 
         // Due review = learning/review/relearning cards whose due_ts <= now + 1200s (20m collapse window)
         let dueCutoff = nowTs + 1200.0
@@ -766,6 +847,7 @@ final class LuminaDB {
             "color": color,
             "tag": tag,
             "new_count": newCount,
+            "quota_reached": quotaReached,
             "due_review": dueReview,
             "next_review_eta_mins": etaMins,
             "total_cards": total,
@@ -1050,13 +1132,17 @@ final class LuminaDB {
             }
 
             var cids: [Int] = []
+            var quotaReachedForLearn = false
             if let custom = customCids, !custom.isEmpty {
                 cids = Array(custom.prefix(roundSize))
             } else if mode == "learn" {
-                let avail = (summary["new_count"] as? Int) ?? 0
-                let limit = min(roundSize, avail)
-                if limit > 0 {
-                    cids = queryCidsLocked("SELECT id FROM cards WHERE deck_id = \(did) AND mastered = 0 AND state = 0 ORDER BY id ASC LIMIT \(limit)")
+                let unseenAvail = (summary["unseen_cards"] as? Int) ?? 0
+                let newAvail = (summary["new_count"] as? Int) ?? 0
+                // Even if today's custom daily target is already completed, tapping Learn allows continuing with remaining unseen words!
+                quotaReachedForLearn = (summary["quota_reached"] as? Bool) ?? false
+                let targetCount = newAvail > 0 ? min(roundSize, newAvail) : min(roundSize, unseenAvail)
+                if targetCount > 0 {
+                    cids = queryCidsLocked("SELECT id FROM cards WHERE deck_id = \(did) AND mastered = 0 AND state = 0 ORDER BY id ASC LIMIT \(targetCount)")
                 }
             } else {
                 let dueCutoff = Date().timeIntervalSince1970 + 1200.0
@@ -1065,7 +1151,7 @@ final class LuminaDB {
 
             if cids.isEmpty {
                 if mode == "learn" {
-                    return ["ok": false, "reason": "no_new", "message": "今日新词任务已全部学完！可在「个人中心」调高每日新学上限"]
+                    return ["ok": false, "reason": "no_new", "message": "本词书所有新词已全部学完！可在「词书库」切换或导入新词书"]
                 }
                 let eta = (summary["next_review_eta_mins"] as? Int) ?? 0
                 if eta > 0 {
@@ -1081,6 +1167,7 @@ final class LuminaDB {
             return [
                 "ok": true, "resumed": false, "did": did, "mode": mode,
                 "deck_name": summary["name"] ?? "", "round_size": roundSize,
+                "quota_reached": quotaReachedForLearn,
                 "cards": cards, "distractors": distractors,
                 "today_words": stats["today_words"] ?? 0,
                 "new_count": summary["new_count"] ?? 0,
@@ -1366,8 +1453,8 @@ final class LuminaDB {
             }
 
             let curFile = curWp["file"] ?? "cur_pastel_sky.jpg"
-            let appVer = (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "1.2.3"
-            let appBuild = (Bundle.main.infoDictionary?["CFBundleVersion"] as? String) ?? "110"
+            let appVer = (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "1.2.4"
+            let appBuild = (Bundle.main.infoDictionary?["CFBundleVersion"] as? String) ?? "111"
             return [
                 "app_version": appVer,
                 "app_build": appBuild,
@@ -2059,6 +2146,7 @@ final class LuminaDB {
                 sqlite3_finalize(remKV)
 
                 execLocked("COMMIT;")
+                if changedLocal { repairMalformedCardsLocked() }
                 return true
             }
 

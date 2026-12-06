@@ -498,8 +498,25 @@ final class DictAndImporter {
                 sem.wait()
                 defer { sem.signal(); group.leave() }
                 let w = (entries[i]["word"] as? String) ?? ""
-                let d = self.lookupWordDetail(w, useNetwork: true)
-                guard !(d["defs"] as? [String] ?? []).isEmpty || !(d["ipa"] as? String ?? "").isEmpty else { return }
+                var d = self.lookupWordDetail(w, useNetwork: true)
+                var hasEntry = !(d["defs"] as? [String] ?? []).isEmpty || !(d["ipa"] as? String ?? "").isEmpty
+                // Fallback for any unindexed compound phrase (e.g. accidental glued synonym/label): strip to clean primary token
+                if !hasEntry {
+                    let parts = w.components(separatedBy: CharacterSet(charactersIn: " \t=＝≈~～/;；|｜")).filter { !$0.isEmpty }
+                    if parts.count > 1, let firstToken = parts.first, firstToken.count >= 2 {
+                        let alt = self.lookupWordDetail(firstToken, useNetwork: true)
+                        if !(alt["defs"] as? [String] ?? []).isEmpty || !(alt["ipa"] as? String ?? "").isEmpty {
+                            d = alt
+                            hasEntry = true
+                            lock.lock()
+                            entries[i]["word"] = firstToken
+                            entries[i]["speak"] = firstToken
+                            entries[i]["syllables"] = LuminaDB.autoSyllabify(firstToken)
+                            lock.unlock()
+                        }
+                    }
+                }
+                guard hasEntry else { return }
                 lock.lock()
                 if (entries[i]["ipa"] as? String ?? "").isEmpty {
                     entries[i]["ipa"] = d["ipa"] ?? ""

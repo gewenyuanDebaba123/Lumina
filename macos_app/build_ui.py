@@ -96,7 +96,12 @@ def patch_study_js_for_standalone(study_js: str) -> str:
   const _origOnRoundLoaded = window._bbOnRoundLoaded;
   window._bbOnRoundLoaded = function(payload) {
     _origOnRoundLoaded(payload);
-    if (payload && payload.ok) _stStart();
+    if (payload && payload.ok) {
+      _stStart();
+      if (payload.quota_reached && payload.mode === 'learn' && window.bbToast) {
+        window.bbToast('今日新学目标已完成，继续加练下一轮');
+      }
+    }
   };
 
   const _origExitToHome = api.exitToHome;
@@ -166,6 +171,12 @@ def patch_study_js_for_standalone(study_js: str) -> str:
     renderStage();
     session._animMode = 'none';
     openStudyLayer();
+    const firstSp = payload.cards[0];
+    if (firstSp) {
+      setTimeout(() => {
+        if (window._bbFastAudio) window._bbFastAudio.playOne(firstSp.speak || firstSp.word, firstSp.word_audio_url || '');
+      }, 60);
+    }
   };
 
   window._bbStudy = api;
@@ -918,6 +929,7 @@ STANDALONE_BODY_AND_JS = r"""
           <span class="bb-kbd">L</span>
         </div>
         <div class="bb-action-count" id="bb-home-new-cnt">0</div>
+        <div id="bb-learn-eta" class="bb-action-eta"></div>
       </button>
       <button class="bb-action-card" onclick="bbStartStudy('review')" title="开始复习到期词汇 (R)">
         <div class="bb-action-head">
@@ -1079,7 +1091,7 @@ STANDALONE_BODY_AND_JS = r"""
           </div>
           <div id="bb-cal-row" class="bb-cal-row"></div>
         </div>
-        <div id="bb-app-ver-profile" style="text-align:center;margin-top:16px;font-size:11.5px;color:#6c748a;">当前版本：Lumina v1.2.3 (Build 110)</div>
+        <div id="bb-app-ver-profile" style="text-align:center;margin-top:16px;font-size:11.5px;color:#6c748a;">当前版本：Lumina v1.2.4 (Build 111)</div>
       </div>
 
       <!-- TAB 2: 单词本 / 生词本 (EXACT BuBei Screenshot Structure!) -->
@@ -1243,8 +1255,8 @@ STANDALONE_BODY_AND_JS = r"""
 
           <div class="bb-menu-row" style="cursor:default;">
             <div>
-              <div>每轮学习 / 复习词数</div>
-              <div class="bb-menu-hint">每完成一轮后进入小结与拼写巩固</div>
+              <div>每轮复习词汇</div>
+              <div class="bb-menu-hint">控制每轮复习及小结拆分的词数（每日新学量可在左下角个人中心自定义）</div>
             </div>
             <div id="bb-round-seg" class="bb-segmented compact" style="flex-shrink:0;">
               <span class="bb-seg-thumb"></span>
@@ -1312,7 +1324,7 @@ STANDALONE_BODY_AND_JS = r"""
               <div>应用版本</div>
               <div class="bb-menu-hint">用于核对两台 Mac 上的 Lumina 是否保持同一版本</div>
             </div>
-            <span id="bb-app-ver-prefs" style="font-size:12.5px;font-weight:600;color:#9aa3b8;">v1.2.3 (Build 110)</span>
+            <span id="bb-app-ver-prefs" style="font-size:12.5px;font-weight:600;color:#9aa3b8;">v1.2.4 (Build 111)</span>
           </div>
         </div>
       </div>
@@ -1438,7 +1450,7 @@ __STUDY_OVERLAY_JS__
   window._bbHydrate = function(data) {
     if (!data) return;
     APP = data;
-    const verTxt = `v${data.app_version || '1.2.3'} (Build ${data.app_build || '110'})`;
+    const verTxt = `v${data.app_version || '1.2.4'} (Build ${data.app_build || '111'})`;
     const vp1 = document.getElementById('bb-app-ver-prefs');
     const vp2 = document.getElementById('bb-app-ver-profile');
     if (vp1) vp1.textContent = verTxt;
@@ -1496,9 +1508,21 @@ __STUDY_OVERLAY_JS__
     if (actEl) actEl.classList.toggle('hidden', !hasDeck);
     const nEl = document.getElementById('bb-home-new-cnt');
     const rEl = document.getElementById('bb-home-rev-cnt');
+    const lEtaEl = document.getElementById('bb-learn-eta');
     const etaEl = document.getElementById('bb-rev-eta');
-    if (nEl) nEl.textContent = String(deck.new_count || 0);
+    const newCnt = deck.new_count || 0;
+    const unseenCnt = deck.unseen_cards || 0;
+    if (nEl) nEl.textContent = String(newCnt);
     if (rEl) rEl.textContent = String(deck.due_review || 0);
+    if (lEtaEl) {
+      if (newCnt === 0 && unseenCnt > 0) {
+        lEtaEl.textContent = '今日已学完 · 点击继续';
+      } else if (unseenCnt === 0 && (deck.total_cards || 0) > 0) {
+        lEtaEl.textContent = '本词书新词已学完';
+      } else {
+        lEtaEl.textContent = '';
+      }
+    }
     if (etaEl) {
       const em = deck.next_review_eta_mins || 0;
       if ((deck.due_review || 0) === 0 && em > 0) {
@@ -1585,6 +1609,14 @@ __STUDY_OVERLAY_JS__
       APP.deck.new_count = upd.new_count;
       const nEl = document.getElementById('bb-home-new-cnt');
       if (nEl) nEl.textContent = String(upd.new_count);
+      const lEtaEl = document.getElementById('bb-learn-eta');
+      if (lEtaEl) {
+        if (upd.new_count === 0 && (APP.deck.unseen_cards || 0) > 0) {
+          lEtaEl.textContent = '今日已学完 · 点击继续';
+        } else {
+          lEtaEl.textContent = '';
+        }
+      }
     }
     if (upd.due_review != null) {
       APP.deck.due_review = upd.due_review;
@@ -2370,7 +2402,7 @@ __STUDY_OVERLAY_JS__
       bbSyncSegThumb(seg, false);
     }
     pycmd('bubei:set_round_size:' + n);
-    bbToast('每轮词数已设为 ' + n + ' 词');
+    bbToast('每轮复习已设为 ' + n + ' 词');
   };
 
   window.bbSetAccent = function(acc) {

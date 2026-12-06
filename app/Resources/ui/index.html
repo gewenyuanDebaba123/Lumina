@@ -1404,6 +1404,10 @@ table, #studiedToday, .callout {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
+@keyframes bbsStageFadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
 .bbs-gate-screen {
   width: 100%;
   height: 100%;
@@ -1413,6 +1417,20 @@ table, #studiedToday, .callout {
 }
 .bbs-gate-screen.bbs-anim-screen {
   animation: bbsGateFadeIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.bbs-spell-screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.bbs-spell-screen.bbs-anim-screen {
+  animation: bbsGateFadeIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.bbs-stage.bbs-stage-out {
+  animation: bbsStageFadeOut 170ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
 }
 
 .bbs-stage {
@@ -3597,6 +3615,7 @@ html, body {
           <span class="bb-kbd">L</span>
         </div>
         <div class="bb-action-count" id="bb-home-new-cnt">0</div>
+        <div id="bb-learn-eta" class="bb-action-eta"></div>
       </button>
       <button class="bb-action-card" onclick="bbStartStudy('review')" title="开始复习到期词汇 (R)">
         <div class="bb-action-head">
@@ -3766,7 +3785,7 @@ html, body {
           </div>
           <div id="bb-cal-row" class="bb-cal-row"></div>
         </div>
-        <div id="bb-app-ver-profile" style="text-align:center;margin-top:16px;font-size:11.5px;color:#6c748a;">当前版本：Lumina v1.2.3 (Build 110)</div>
+        <div id="bb-app-ver-profile" style="text-align:center;margin-top:16px;font-size:11.5px;color:#6c748a;">当前版本：Lumina v1.2.4 (Build 111)</div>
       </div>
 
       <!-- TAB 2: 单词本 / 生词本 (EXACT BuBei Screenshot Structure!) -->
@@ -3930,8 +3949,8 @@ html, body {
 
           <div class="bb-menu-row" style="cursor:default;">
             <div>
-              <div>每轮学习 / 复习词数</div>
-              <div class="bb-menu-hint">每完成一轮后进入小结与拼写巩固</div>
+              <div>每轮复习词汇</div>
+              <div class="bb-menu-hint">控制每轮复习及小结拆分的词数（每日新学量可在左下角个人中心自定义）</div>
             </div>
             <div id="bb-round-seg" class="bb-segmented compact" style="flex-shrink:0;">
               <span class="bb-seg-thumb"></span>
@@ -3999,7 +4018,7 @@ html, body {
               <div>应用版本</div>
               <div class="bb-menu-hint">用于核对两台 Mac 上的 Lumina 是否保持同一版本</div>
             </div>
-            <span id="bb-app-ver-prefs" style="font-size:12.5px;font-weight:600;color:#9aa3b8;">v1.2.3 (Build 110)</span>
+            <span id="bb-app-ver-prefs" style="font-size:12.5px;font-weight:600;color:#9aa3b8;">v1.2.4 (Build 111)</span>
           </div>
         </div>
       </div>
@@ -4174,6 +4193,7 @@ html, body {
   let openRaf1 = 0;
   let openRaf2 = 0;
   let audioDeferTimer = null;
+  let spellEnterTimer = null;
   let spellFinishTimer = null;
   let bakedBackdropSrc = '';
 
@@ -5714,30 +5734,32 @@ html, body {
       </div>` : '';
 
     stage.innerHTML = `
-      ${renderTopBar(progressTxt, null, {
-        centerHtml: dotsHtml,
-        rightHtml: starRightHtml,
-        backAction: 'window._bbStudy.requestQuitSpelling()',
-      })}
-      <div id="bbs-sp-canvas" class="bbs-sp-canvas">
-        <div class="bbs-sp-track">
-          ${outgoingStageHtml}
-          <div id="bbs-sp-active-stage" class="bbs-sp-word-stage ${inCls}">
-            ${wordAreaHtml}
-            ${subAreaHtml}
+      <div class="bbs-spell-screen ${session._animMode === 'screen' ? 'bbs-anim-screen' : ''}">
+        ${renderTopBar(progressTxt, null, {
+          centerHtml: dotsHtml,
+          rightHtml: starRightHtml,
+          backAction: 'window._bbStudy.requestQuitSpelling()',
+        })}
+        <div id="bbs-sp-canvas" class="bbs-sp-canvas">
+          <div class="bbs-sp-track">
+            ${outgoingStageHtml}
+            <div id="bbs-sp-active-stage" class="bbs-sp-word-stage ${inCls}">
+              ${wordAreaHtml}
+              ${subAreaHtml}
+            </div>
           </div>
         </div>
-      </div>
-      <div class="bbs-bottom" style="padding-bottom:28px;">
-        <div class="bbs-sp-bottom-pills">
-          <button class="bbs-sp-pill" onclick="window._bbStudy.requestQuitSpelling()" title="放弃拼写 (Esc)">
-            <span>×</span><span class="bbs-kbd">Esc</span>
-          </button>
-          ${middlePillHtml}
-          ${rightPillHtml}
+        <div class="bbs-bottom" style="padding-bottom:28px;">
+          <div class="bbs-sp-bottom-pills">
+            <button class="bbs-sp-pill" onclick="window._bbStudy.requestQuitSpelling()" title="放弃拼写 (Esc)">
+              <span>×</span><span class="bbs-kbd">Esc</span>
+            </button>
+            ${middlePillHtml}
+            ${rightPillHtml}
+          </div>
         </div>
-      </div>
-      ${confirmHtml}`;
+        ${confirmHtml}
+      </div>`;
 
     sp.slideDir = '';
     sp.outgoingHtml = '';
@@ -6627,7 +6649,7 @@ html, body {
       session._animMode = 'none';
     },
     startSpelling(scope) {
-      if (!session) return;
+      if (!session || spellEnterTimer) return;
       const source = (scope === 'mistakes')
         ? session.completed.filter(it => it.hadMistake || it.hadFuzzy)
         : session.completed;
@@ -6642,26 +6664,46 @@ html, body {
       stopAudio();
       clearTimeout(spellFinishTimer);
       spellFinishTimer = null;
-      session.screen = 'spelling';
-      markScreenEnter();
-      session.spelling = {
-        items: list.map(it => ({ card: it.card, passed: false, visitHadMistake: false, everMistake: false })),
-        curIdx: 0,
-        total: list.length,
-        phase: 'typing',
-        inputVal: '',
-        hintShown: false,
-        slideDir: '',
-        outgoingHtml: '',
-        justWrong: false,
-        finishing: false,
-        confirmQuit: false,
+      const enterNow = () => {
+        spellEnterTimer = null;
+        if (!session) return;
+        const stageEl = document.getElementById('bbs-stage');
+        if (stageEl) stageEl.classList.remove('bbs-stage-out');
+        session.screen = 'spelling';
+        markScreenEnter();
+        session.spelling = {
+          items: list.map(it => ({ card: it.card, passed: false, visitHadMistake: false, everMistake: false })),
+          curIdx: 0,
+          total: list.length,
+          phase: 'typing',
+          inputVal: '',
+          hintShown: false,
+          slideDir: '',
+          outgoingHtml: '',
+          justWrong: false,
+          finishing: false,
+          confirmQuit: false,
+        };
+        pycmd('bubei:ime_lock:1');
+        preloadSpellingCards();
+        session._animMode = 'screen';
+        renderStage();
+        session._animMode = 'none';
+        const firstCard = list[0] && list[0].card;
+        if (firstCard) {
+          speak(firstCard.speak || firstCard.word, firstCard.word_audio_url);
+        }
       };
-      pycmd('bubei:ime_lock:1');
-      preloadSpellingCards();
-      session._animMode = 'screen';
-      renderStage();
-      session._animMode = 'none';
+
+      const stageEl = document.getElementById('bbs-stage');
+      if (stageEl && (session.screen === 'gate' || session.screen === 'summary')) {
+        stageEl.classList.remove('bbs-stage-out');
+        void stageEl.offsetWidth;
+        stageEl.classList.add('bbs-stage-out');
+        spellEnterTimer = setTimeout(enterNow, 170);
+      } else {
+        enterNow();
+      }
     },
     toggleSpellStar() {
       if (!session || !session.spelling || !session.spelling.items.length) return;
@@ -6692,8 +6734,12 @@ html, body {
     },
     confirmQuitSpelling() {
       if (!session) return;
+      clearTimeout(spellEnterTimer);
+      spellEnterTimer = null;
       clearTimeout(spellFinishTimer);
       spellFinishTimer = null;
+      const stageEl = document.getElementById('bbs-stage');
+      if (stageEl) stageEl.classList.remove('bbs-stage-out');
       pycmd('bubei:ime_lock:0');
       session.spelling = null;
       session.screen = 'summary';
@@ -6793,6 +6839,8 @@ html, body {
       sp.justWrong = false;
       markPhaseEnter();
       renderStage();
+      // Auto-pronounce the new spelling word ONLY (never the example sentence)
+      speak(nxt.card.speak || nxt.card.word, nxt.card.word_audio_url);
     },
     confirmOrNextSpelling() {
       if (!session || !session.spelling) return;
@@ -6916,9 +6964,13 @@ html, body {
       pycmd('bubei:ime_lock:0');
       clearTimeout(rightQuizTimer);
       clearTimeout(audioDeferTimer);
+      clearTimeout(spellEnterTimer);
       clearTimeout(spellFinishTimer);
+      spellEnterTimer = null;
       spellFinishTimer = null;
       audioDeferTimer = null;
+      const stageEl = document.getElementById('bbs-stage');
+      if (stageEl) stageEl.classList.remove('bbs-stage-out');
       cancelPendingOpenClose();
       hideSynPop();
       stopAudio();
@@ -7299,7 +7351,12 @@ html, body {
   const _origOnRoundLoaded = window._bbOnRoundLoaded;
   window._bbOnRoundLoaded = function(payload) {
     _origOnRoundLoaded(payload);
-    if (payload && payload.ok) _stStart();
+    if (payload && payload.ok) {
+      _stStart();
+      if (payload.quota_reached && payload.mode === 'learn' && window.bbToast) {
+        window.bbToast('今日新学目标已完成，继续加练下一轮');
+      }
+    }
   };
 
   const _origExitToHome = api.exitToHome;
@@ -7369,6 +7426,12 @@ html, body {
     renderStage();
     session._animMode = 'none';
     openStudyLayer();
+    const firstSp = payload.cards[0];
+    if (firstSp) {
+      setTimeout(() => {
+        if (window._bbFastAudio) window._bbFastAudio.playOne(firstSp.speak || firstSp.word, firstSp.word_audio_url || '');
+      }, 60);
+    }
   };
 
   window._bbStudy = api;
@@ -7467,7 +7530,7 @@ html, body {
   window._bbHydrate = function(data) {
     if (!data) return;
     APP = data;
-    const verTxt = `v${data.app_version || '1.2.3'} (Build ${data.app_build || '110'})`;
+    const verTxt = `v${data.app_version || '1.2.4'} (Build ${data.app_build || '111'})`;
     const vp1 = document.getElementById('bb-app-ver-prefs');
     const vp2 = document.getElementById('bb-app-ver-profile');
     if (vp1) vp1.textContent = verTxt;
@@ -7525,9 +7588,21 @@ html, body {
     if (actEl) actEl.classList.toggle('hidden', !hasDeck);
     const nEl = document.getElementById('bb-home-new-cnt');
     const rEl = document.getElementById('bb-home-rev-cnt');
+    const lEtaEl = document.getElementById('bb-learn-eta');
     const etaEl = document.getElementById('bb-rev-eta');
-    if (nEl) nEl.textContent = String(deck.new_count || 0);
+    const newCnt = deck.new_count || 0;
+    const unseenCnt = deck.unseen_cards || 0;
+    if (nEl) nEl.textContent = String(newCnt);
     if (rEl) rEl.textContent = String(deck.due_review || 0);
+    if (lEtaEl) {
+      if (newCnt === 0 && unseenCnt > 0) {
+        lEtaEl.textContent = '今日已学完 · 点击继续';
+      } else if (unseenCnt === 0 && (deck.total_cards || 0) > 0) {
+        lEtaEl.textContent = '本词书新词已学完';
+      } else {
+        lEtaEl.textContent = '';
+      }
+    }
     if (etaEl) {
       const em = deck.next_review_eta_mins || 0;
       if ((deck.due_review || 0) === 0 && em > 0) {
@@ -7614,6 +7689,14 @@ html, body {
       APP.deck.new_count = upd.new_count;
       const nEl = document.getElementById('bb-home-new-cnt');
       if (nEl) nEl.textContent = String(upd.new_count);
+      const lEtaEl = document.getElementById('bb-learn-eta');
+      if (lEtaEl) {
+        if (upd.new_count === 0 && (APP.deck.unseen_cards || 0) > 0) {
+          lEtaEl.textContent = '今日已学完 · 点击继续';
+        } else {
+          lEtaEl.textContent = '';
+        }
+      }
     }
     if (upd.due_review != null) {
       APP.deck.due_review = upd.due_review;
@@ -8399,7 +8482,7 @@ html, body {
       bbSyncSegThumb(seg, false);
     }
     pycmd('bubei:set_round_size:' + n);
-    bbToast('每轮词数已设为 ' + n + ' 词');
+    bbToast('每轮复习已设为 ' + n + ' 词');
   };
 
   window.bbSetAccent = function(acc) {
