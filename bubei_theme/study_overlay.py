@@ -1060,18 +1060,17 @@ def render_study_overlay_css() -> str:
 
 .bbs-sp-bare-input {
   width: 100%; background: transparent; border: none; outline: none; text-align: center;
-  font-family: 'DIN Alternate', 'SF Compact Display', 'Avenir Next', -apple-system, sans-serif;
-  color: #ffffff; caret-color: #f5a623; font-size: clamp(36px, 4.2vw, 48px);
-  font-weight: 700; letter-spacing: 0.01em; line-height: 1.2; padding: 6px 8px;
+  font-family: inherit;
+  color: #ffffff; caret-color: #f5a623; font-size: clamp(26px, 3.0vw, 34px);
+  font-weight: 700; letter-spacing: 0.01em; line-height: 1.25; padding: 4px 8px;
 }
 .bbs-sp-bare-input::placeholder { color: rgba(236, 238, 241, 0.14); font-weight: 400; }
 
 .bbs-sp-word-display {
   display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap;
-  min-height: 62px; padding: 6px 8px;
-  font-family: 'DIN Alternate', 'SF Compact Display', 'Avenir Next', -apple-system, sans-serif;
-  font-size: clamp(36px, 4.2vw, 48px); font-weight: 700;
-  letter-spacing: 0.01em; line-height: 1.2; cursor: text;
+  min-height: 48px; padding: 4px 8px;
+  font-size: clamp(26px, 3.0vw, 34px); font-weight: 700;
+  letter-spacing: 0.01em; line-height: 1.25; cursor: text;
 }
 .bbs-sp-word-display.err-shake {
   animation: bbsSpErrShake 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
@@ -1093,7 +1092,7 @@ def render_study_overlay_css() -> str:
 }
 
 .bbs-sp-meaning-line {
-  margin-top: 12px; font-size: 16.5px; font-weight: 500;
+  margin-top: 10px; font-size: 14.5px; font-weight: 500;
   color: rgba(255, 255, 255, 0.96); line-height: 1.55;
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.28);
   display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
@@ -1105,10 +1104,9 @@ def render_study_overlay_css() -> str:
 #bb-study-layer[data-tone="light"] .bbs-sp-meaning-line:hover { color: #000000; }
 
 .bbs-sp-answer-line {
-  margin-top: 8px;
-  font-family: 'DIN Alternate', 'SF Compact Display', 'Avenir Next', -apple-system, sans-serif;
-  font-size: clamp(30px, 3.5vw, 38px);
-  font-weight: 700; letter-spacing: 0.01em; line-height: 1.2;
+  margin-top: 6px;
+  font-size: clamp(22px, 2.5vw, 28px);
+  font-weight: 700; letter-spacing: 0.01em; line-height: 1.25;
   color: #2fe0b2; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.22); cursor: pointer;
 }
 .bbs-sp-answer-line.fade-in {
@@ -1566,6 +1564,7 @@ def render_study_overlay_js() -> str:
   let openRaf1 = 0;
   let openRaf2 = 0;
   let audioDeferTimer = null;
+  let spellFinishTimer = null;
   let bakedBackdropSrc = '';
 
   function markScreenEnter() {
@@ -2978,7 +2977,7 @@ def render_study_overlay_js() -> str:
     }
 
     const doneCount = sp.items.filter(x => x.passed).length;
-    if (doneCount >= sp.total) {
+    if (doneCount >= sp.total && !sp.finishing) {
       pycmd('bubei:ime_lock:0');
       session.spelling = null;
       session.screen = 'summary';
@@ -3919,6 +3918,8 @@ def render_study_overlay_js() -> str:
         return;
       }
       stopAudio();
+      clearTimeout(spellFinishTimer);
+      spellFinishTimer = null;
       session.screen = 'spelling';
       markScreenEnter();
       session.spelling = {
@@ -3931,6 +3932,7 @@ def render_study_overlay_js() -> str:
         slideDir: '',
         outgoingHtml: '',
         justWrong: false,
+        finishing: false,
         confirmQuit: false,
       };
       pycmd('bubei:ime_lock:1');
@@ -3967,6 +3969,8 @@ def render_study_overlay_js() -> str:
     },
     confirmQuitSpelling() {
       if (!session) return;
+      clearTimeout(spellFinishTimer);
+      spellFinishTimer = null;
       pycmd('bubei:ime_lock:0');
       session.spelling = null;
       session.screen = 'summary';
@@ -3980,7 +3984,7 @@ def render_study_overlay_js() -> str:
       session.spelling.inputVal = inp ? inp.value : '';
     },
     clearWrongSpelling(initialChar) {
-      if (!session || !session.spelling) return;
+      if (!session || !session.spelling || session.spelling.finishing) return;
       const sp = session.spelling;
       const cur = sp.items[sp.curIdx];
       if (!cur) return;
@@ -3992,7 +3996,7 @@ def render_study_overlay_js() -> str:
       renderStage();
     },
     focusSpellingEdit() {
-      if (!session || !session.spelling) return;
+      if (!session || !session.spelling || session.spelling.finishing) return;
       const sp = session.spelling;
       const cur = sp.items[sp.curIdx];
       if (!cur) return;
@@ -4003,7 +4007,7 @@ def render_study_overlay_js() -> str:
       renderStage();
     },
     stepSpellingWord(delta) {
-      if (!session || !session.spelling) return;
+      if (!session || !session.spelling || session.spelling.finishing) return;
       const sp = session.spelling;
       const pending = [];
       for (let k = 0; k < sp.total; k++) {
@@ -4070,11 +4074,14 @@ def render_study_overlay_js() -> str:
     confirmOrNextSpelling() {
       if (!session || !session.spelling) return;
       const sp = session.spelling;
+      if (sp.finishing) return;
       if (sp.phase === 'typing') {
         api.checkSpellingSubmit();
       } else if (sp.phase === 'correct') {
         const doneCount = sp.items.filter(x => x.passed).length;
         if (doneCount >= sp.total) {
+          clearTimeout(spellFinishTimer);
+          spellFinishTimer = null;
           pycmd('bubei:ime_lock:0');
           const firstRight = sp.items.filter(x => !x.everMistake).length;
           session.spelling = null;
@@ -4094,6 +4101,7 @@ def render_study_overlay_js() -> str:
     checkSpellingSubmit() {
       if (!session || !session.spelling || !session.spelling.items.length) return;
       const sp = session.spelling;
+      if (sp.finishing) return;
       const inp = document.getElementById('bbs-sp-input');
       const val = inp ? inp.value : sp.inputVal;
       sp.inputVal = val;
@@ -4107,6 +4115,26 @@ def render_study_overlay_js() -> str:
         }
         sp.phase = 'correct';
         sp.justWrong = false;
+        const doneCount = sp.items.filter(x => x.passed).length;
+        if (doneCount >= sp.total) {
+          sp.finishing = true;
+          renderStage();
+          clearTimeout(spellFinishTimer);
+          spellFinishTimer = setTimeout(() => {
+            spellFinishTimer = null;
+            if (!session || session.screen !== 'spelling' || session.spelling !== sp) return;
+            pycmd('bubei:ime_lock:0');
+            const firstRight = sp.items.filter(x => !x.everMistake).length;
+            session.spelling = null;
+            session.screen = 'summary';
+            markScreenEnter();
+            session._animMode = 'screen';
+            if (window.bbToast) window.bbToast(`拼写完成 · 一次拼对 ${firstRight}/${sp.total} 词`);
+            renderStage();
+            session._animMode = 'none';
+          }, 650);
+          return;
+        }
         renderStage();
       } else {
         cur.visitHadMistake = true;
@@ -4165,6 +4193,8 @@ def render_study_overlay_js() -> str:
       pycmd('bubei:ime_lock:0');
       clearTimeout(rightQuizTimer);
       clearTimeout(audioDeferTimer);
+      clearTimeout(spellFinishTimer);
+      spellFinishTimer = null;
       audioDeferTimer = null;
       cancelPendingOpenClose();
       hideSynPop();
@@ -4236,13 +4266,18 @@ def render_study_overlay_js() -> str:
         return true;
       }
 
-      // Minimalist Spelling shortcuts
+      // Minimalist Spelling shortcuts (instant Enter progression; finishing transition locked)
       if (session.screen === 'spelling') {
         const sp = session.spelling;
+        if (sp && sp.finishing) {
+          if (e.key === 'Escape') { e.preventDefault(); api.confirmQuitSpelling(); }
+          else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); }
+          return true;
+        }
         if (sp && sp.confirmQuit) {
           if (e.repeat) { e.preventDefault(); return true; }
           if (e.key === 'Escape') { e.preventDefault(); api.cancelQuitSpelling(); }
-          else if (e.key === 'Enter' && !isPhaseCooling(350)) { e.preventDefault(); api.confirmQuitSpelling(); }
+          else if (e.key === 'Enter') { e.preventDefault(); api.confirmQuitSpelling(); }
           return true;
         }
         if (e.altKey && e.code === 'KeyT') { e.preventDefault(); if (!e.repeat) api.spellHint(); return true; }
@@ -4250,15 +4285,6 @@ def render_study_overlay_js() -> str:
         if (e.key === 'Enter') {
           e.preventDefault();
           if (e.repeat) return true;
-          if (sp && sp.phase === 'typing') {
-            const inpEl = document.getElementById('bbs-sp-input');
-            const curTxt = inpEl ? inpEl.value : (sp.inputVal || '');
-            if (!curTxt && isPhaseCooling(380)) return true;
-          } else if (sp && sp.phase === 'correct') {
-            if (isPhaseCooling(360)) return true;
-          } else if (sp && sp.phase === 'wrong') {
-            if (isPhaseCooling(380)) return true;
-          }
           api.confirmOrNextSpelling();
           return true;
         }
@@ -4266,7 +4292,7 @@ def render_study_overlay_js() -> str:
         if (sp && sp.phase === 'wrong') {
           if (e.key === ' ' || e.key === 'Backspace') {
             e.preventDefault();
-            if (e.repeat || (e.key === ' ' && isPhaseCooling(380))) return true;
+            if (e.repeat) return true;
             api.clearWrongSpelling('');
             return true;
           }
@@ -4283,7 +4309,7 @@ def render_study_overlay_js() -> str:
         if (sp && sp.phase === 'correct') {
           if (e.key === ' ') {
             e.preventDefault();
-            if (e.repeat || isPhaseCooling(320)) return true;
+            if (e.repeat) return true;
             api.clearWrongSpelling('');
             return true;
           }
